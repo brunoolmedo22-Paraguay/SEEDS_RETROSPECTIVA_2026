@@ -8,15 +8,21 @@ python3 FERRAMENTAS/recuperar_referencias.py
 python3 -I FERRAMENTAS/preparar_assets.py
 # 3. Dados das bancadas (perfis de exemplo da aplicação → src/data/bancadas.json; já versionado)
 python3 -I FERRAMENTAS/preparar_dados_bancadas.py
+#    Dados do SEEDS (instantâneas C4/C5 → src/data/c4.json, c5.json; entradas e números oficiais C6 → c6.json; já versionados)
+python3 -I FERRAMENTAS/preparar_dados_seeds.py
 # 4. Dependências, pré-visualização e frames
 cd video && npm ci
 npx remotion studio
-npm run frames          # ENTREGAS/missao01_r02/frames/*.png (último frame de cada composição)
+npm run frames          # slides finais F* → ENTREGAS/missao02_slides_finais/frames/*.png
+# frames de direção R02: PAT='^[A-C]-' OUT=../ENTREGAS/missao01_r02/frames bash ../FERRAMENTAS/render_frames.sh
 ```
 Em ambiente sem download do Chrome Headless Shell, defina
 `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` (ou outro Chromium local).
 
 Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
+
+## Composições — slides finais (missão 02, 120 frames cada, entrada animada)
+`F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`; mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.
 
 ## Composições (R02 — frames de direção de arte, 120 frames cada, entrada animada)
 | ID | Conteúdo |
@@ -29,8 +35,10 @@ Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 ## Estrutura
 - `src/design/`: sistema visual compartilhado (tokens, movimento, fundo, tipografia, superfícies, janela macOS,
   ícones, gráficos, documentos, logotipos, Energy Multimodel vetorial). Ver `docs/DIRECAO_ARTISTICA.md` §2.
-- `src/frames/`: composições das direções A, B, C e frames adicionais (`AExtras.tsx`).
+- `src/final/`: slides finais do sistema híbrido (`kit.tsx` com widget C, filete B, janela do SEEDS; `Glyphs.tsx` com curvas qualitativas).
+- `src/frames/`: composições das direções A, B, C e frames adicionais (`AExtras.tsx`); A-Capa, B-TCC e A-Encerramento são reutilizados como finais.
 - `src/content.ts`: textos oficiais (títulos, nome, processo CNPq) com fonte documentada.
 - `src/data/bancadas.json`: perfis de exemplo das bancadas e curvas Solar digitalizadas (gerado).
+- `src/data/c4.json`, `c5.json`, `c6.json`: despacho gravado das rodadas C4/C5 (somente leitura das instantâneas) e entradas/números oficiais do C6 (gerados).
 - `src/cues.json`: marcações da prova de conceito rejeitada (usado só por `gerar_trilha.py`; será refeito).
 - Fontes em `public/fonts` (SIL OFL 1.1: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono); ícones `lucide-react` (ISC).

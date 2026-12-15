@@ -14,6 +14,20 @@
     "pagina": 1
   },
   {
+    "arquivo": "img/divulgacao/encom_slide_titulo.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf",
+    "nota": "apresentação ENCOM, slide 1 (título)",
+    "sha256": "e0f038b1d7ad03a0e8143ec7662fe4890461681db6b1f028b5e917dd363af37c",
+    "pagina": 1
+  },
+  {
+    "arquivo": "img/divulgacao/encom_slide_curvas.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf",
+    "nota": "apresentação ENCOM, slide 8 (curvas de polarização: modelo × referência)",
+    "sha256": "e477a99e9b012db0bbf4342829e20b27c2ec12ac7bf3302c8fb1ea9b6bab02aa",
+    "pagina": 8
+  },
+  {
     "arquivo": "img/divulgacao/cim_artigo_p1.png",
     "origem": "ACERVO/04_MODELOS_E_ARTIGOS/Olmedo_EnergiaSostenibleYEficienciaEnergetica_CIMUCAP2026.pdf",
     "nota": "artigo CIM26, página 1",

@@ -104,6 +104,9 @@ enc = AC / "04_MODELOS_E_ARTIGOS" / "ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf"
 if enc.exists():
     p1 = pdf_page(enc, 1, 200)
     guarda(p1.crop((2300, 30, 2615, 305)), "encom_logo.png", enc, "logotipo ENCOM (identidade do congresso)", pagina=1)
+    # slides oficiais da apresentação (sem equações): título e figura das curvas de polarização
+    guarda(pdf_page(enc, 1, 120), "encom_slide_titulo.png", enc, "apresentação ENCOM, slide 1 (título)", pagina=1)
+    guarda(pdf_page(enc, 8, 120), "encom_slide_curvas.png", enc, "apresentação ENCOM, slide 8 (curvas de polarização: modelo × referência)", pagina=8)
 cim = AC / "04_MODELOS_E_ARTIGOS" / "Olmedo_EnergiaSostenibleYEficienciaEnergetica_CIMUCAP2026.pdf"
 if cim.exists():
     guarda(pdf_page(cim, 1, 170), "cim_artigo_p1.png", cim, "artigo CIM26, página 1", pagina=1)

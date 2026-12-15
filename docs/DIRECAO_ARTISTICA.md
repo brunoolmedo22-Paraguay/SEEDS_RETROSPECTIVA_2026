@@ -4,6 +4,8 @@ A identidade CAMPO (fundo escuro, grade pontilhada, órbitas, Unbounded) foi **r
 integralmente (histórico em `DIRECAO_ARTISTICA_CAMPO_REJEITADA.md`). Ficam preservados a recuperação de
 materiais, a infraestrutura Remotion, a sequência narrativa aprovada e os desenvolvimentos técnicos.
 
+> **Decisão do responsável (após R02):** sistema **híbrido**. A "Luz" para títulos grandes (capa, abertura do SEEDS, encerramento); C "Widgets" para muito conteúdo e para mostrar aplicativos; B "Editorial" para imagem + texto (fundamentação, artigos, TCC, perspectivas). O mapa completo e a auditoria estão em `docs/SLIDES_FINAIS.md`.
+
 ## 1. Estudo de referências (Apple)
 Fontes consultadas (o domínio motion.so está bloqueado pela rede do ambiente):
 - Apple Human Interface Guidelines — *Materials*, *Windows*, *Typography*, *Motion*, *Color*.

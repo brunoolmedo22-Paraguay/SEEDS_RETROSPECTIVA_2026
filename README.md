@@ -10,5 +10,6 @@ Pacote de pré-produção aprovado por Bruno Manuel Olmedo Chávez, time de mode
 O acervo inclui documentos científicos para consulta, não para exposição integral ou publicação externa. Não exibir dados pessoais desnecessários. O documento de proposta original não foi duplicado no pacote; sua identificação e escopo estão documentados na matriz e no TCC. O número CNPq foi confirmado na apresentação da defesa.
 
 ## Estado da produção
-- **Revisão CT-001-R02 (em aprovação):** nova direção artística clara inspirada nas apresentações Apple; três propostas (A Luz, B Editorial, C Widgets) e frames adicionais em A. Ver `docs/DIRECAO_ARTISTICA.md`, `docs/R02_AUDITORIA_VISUAL.md` e `ENTREGAS/missao01_r02/`.
+- **Missão 02 — slides finais (em aprovação):** sistema híbrido aprovado (A títulos · C aplicativos e conteúdo denso · B imagem + texto); 17 stills finais de todos os momentos críticos, com dados reais das rodadas C4/C5 e números oficiais do C6. Ver `docs/SLIDES_FINAIS.md` e `ENTREGAS/missao02_slides_finais/`.
+- **Revisão CT-001-R02 (aprovada como híbrido A/C/B):** nova direção artística clara inspirada nas apresentações Apple; três propostas (A Luz, B Editorial, C Widgets) e frames adicionais em A. Ver `docs/DIRECAO_ARTISTICA.md`, `docs/R02_AUDITORIA_VISUAL.md` e `ENTREGAS/missao01_r02/`.
 - **Missão 01 (prova de conceito, direção CAMPO rejeitada):** ver `docs/MISSAO01_RELATORIO.md`, `docs/DIRECAO_ARTISTICA.md` e `docs/SEQUENCIA_RITMO.md`. Entregáveis em `ENTREGAS/missao01/`. Instruções de render em `video/README.md`.

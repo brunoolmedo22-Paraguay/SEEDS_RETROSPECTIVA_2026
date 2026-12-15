@@ -6,6 +6,7 @@ import { A_Capa, A_EM, A_TCC } from "./frames/A";
 import { B_Capa, B_EM, B_TCC } from "./frames/B";
 import { C_Capa, C_EM, C_TCC } from "./frames/C";
 import { A_Encerramento, A_MILP, A_CIM, A_ENCOM } from "./frames/AExtras";
+import { FINAL } from "./final";
 
 ensureFonts();
 
@@ -20,6 +21,9 @@ const FRAMES: [string, React.FC][] = [
 
 export const RemotionRoot: React.FC = () => (
   <>
+    {FINAL.map(([id, C]) => (
+      <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />
+    ))}
     {FRAMES.map(([id, C]) => (
       <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />
     ))}
