@@ -1,45 +1,80 @@
-# Direção artística — "CAMPO"
+# Direção artística — revisão CT-001-R02
 
-## Ideia central
-Uma retrospectiva de **conexões**. Cada desenvolvimento é um nó que se liga ao seguinte: artigos viram código, código vira bancada, bancadas viram módulos, módulos se ligam a um gerenciador, e o gerenciador vira o **SEEDS**. O próprio emblema do SEEDS é uma árvore de circuito, e o filme inteiro "cresce" assim.
+A identidade CAMPO (fundo escuro, grade pontilhada, órbitas, Unbounded) foi **rejeitada** e substituída
+integralmente (histórico em `DIRECAO_ARTISTICA_CAMPO_REJEITADA.md`). Ficam preservados a recuperação de
+materiais, a infraestrutura Remotion, a sequência narrativa aprovada e os desenvolvimentos técnicos.
 
-O fio condutor visual é um **campo de medição escuro** (grade de pontos com deriva lenta) atravessado por linhas de energia no gradiente do emblema SEEDS (verde → petróleo → azul). Nada surge do nada: janelas se abrem a partir de uma linha, abas se desprendem e viram módulos, ligações se desenham e conduzem pulsos.
+## 1. Estudo de referências (Apple)
+Fontes consultadas (o domínio motion.so está bloqueado pela rede do ambiente):
+- Apple Human Interface Guidelines — *Materials*, *Windows*, *Typography*, *Motion*, *Color*.
+- Cobertura editorial das apresentações de lançamento de macOS/iOS/iPadOS (9to5Mac, MacStories).
 
-Ruptura deliberada com o vídeo da curva de pato (preto puro, títulos digitados em branco): aqui há tipografia larga e cinética, cor por recurso, profundidade (perspectiva em documentos), interfaces vivas e sound design sincronizado.
-
-## Paleta
-| Papel | Cor |
+O que foi extraído e aplicado:
+| Princípio observado | Tradução no sistema R02 |
 |---|---|
-| Fundo (tinta) | `#06080C`, camadas `#0C1118` / `#131A24` |
-| Texto / secundário | `#EEF2F6` / `#7C8A9C` |
-| Gradiente SEEDS | `#7BC043` → `#1AA39A` → `#1F7FD0` |
-| Rede | `#E5484D` (vermelho, convenção Partitura) |
-| Fotovoltaica | `#F5A524` (âmbar) |
-| Bateria | `#8B5CF6` (violeta) |
-| Eólica | `#38A3E8` |
-| H₂ / PEMFC | `#14B8A6` |
-| Térmica | `#EA6A2A` |
-| Tarifa / custo | `#22D3EE` (ciano) / `#C8794A` (cobre) |
-| Placa institucional | `#FFFFFF` (coerente com o fundo opaco da marca UFPB) |
+| Translucidez (materiais, *Liquid Glass*) só na camada **funcional**: barras laterais, controles, cápsulas | `Glass` reservado à barra lateral da janela, ao núcleo EMS e à cápsula de logotipos; conteúdo sempre em material sólido (`Card`) |
+| Material mais espesso = texto mais legível | `Glass thick` (78 % branco) quando há texto sobre vidro |
+| Janelas com cantos amplos; janela inativa parece mais distante (sombra menor, semáforo cinza) | `Window` com raio ≥ 22 px, sombra em três camadas; prop `inactive` |
+| Hierarquia tipográfica forte e poucas famílias; segunda linha de título em cinza | Display 640–800, tracking −0,03 a −0,055 em; secundário `#86868B` |
+| Apresentações com um único foco por plano; transições contínuas | Um elemento principal por frame; entradas por mola criticamente amortecida, desfoque progressivo e escala (sem "quique") |
+| Ícones vetoriais de traço uniforme em placas arredondadas | `lucide-react` (ISC) + glifo H₂ próprio, placas `squircle` em tom suave ou sólido |
 
-As cores de recurso seguem as convenções da Partitura SEEDS, para que gráficos e interfaces reais conversem com o design do filme.
+## 2. Sistema visual compartilhado (`video/src/design/`)
+| Arquivo | Papel |
+|---|---|
+| `tokens.ts` | três conjuntos de tokens (A, B, C): fundo, tinta 1/2/3, filetes, superfícies, vidro, destaque, raios, sombras, famílias, peso/tracking do display; cores dos recursos (convenção da Partitura: rede vermelho, FV âmbar, bateria violeta, tarifa ciano, custo cobre, H₂ verde‑azulado, eólica azul, térmica laranja) |
+| `motion.ts` | molas `smooth`/`gentle`/`snappy`, `enter()` (subida + desfoque progressivo + opacidade), curvas de *easing* |
+| `Stage.tsx` | fundos: A luz difusa com lavagens pastel lentas; B papel quente; C cinza agrupado do iOS |
+| `Type.tsx` | Overline (uma por plano), Display, Title, Body, Label, Hair |
+| `Surface.tsx` | `Card` (sólido), `Glass` (funcional), `Pill` |
+| `Window.tsx` | janela macOS (semáforo, barra de título integrada, barra lateral translúcida), controle segmentado, cursor vetorial |
+| `Icons.tsx` | ícones de recurso e genéricos em placas |
+| `Charts.tsx` | linhas progressivas por máscara (dados nunca alterados; `null` quebra a linha), degraus, barras que crescem da base, legenda |
+| `Doc.tsx` | página real como papel físico (sombra natural, pilha) e página vetorial esquemática |
+| `Logos.tsx` | os seis logotipos oficiais com **tamanho ótico** (área visual equalizada, proporção preservada; UFPB com `multiply` por ter fundo branco opaco) |
+| `EMApp.tsx` | Energy Multimodel **reconstruído em vetor**: barra lateral com as cinco bancadas, seções em controle segmentado, KPIs e gráfico; dados em `src/data/bancadas.json` |
 
-## Tipografia
-- **Unbounded** (títulos): geométrica e larga, ecoa a palavra-marca SEEDS. Entra caractere por caractere, subindo de uma máscara com leve desfoque e mola.
-- **Inter** (texto e interfaces): legível em tela grande; usada no título do projeto, nos nomes e nas etiquetas.
-- **JetBrains Mono** (metadados, rótulos técnicos, legendas de procedência e terminais ilustrativos).
+Fontes (OFL, locais): Inter (A e textos), Manrope (B), Plus Jakarta Sans (C), JetBrains Mono (reserva para código ilustrativo).
 
-## Linguagem de movimento
-- **Molas** (spring) para entradas e **expo-out** para revelações. Nada linear, salvo deriva de fundo.
-- **Cortina (wipe)** para blocos de texto, **odômetro** para números de destaque (10,0) e **traço** (stroke-dashoffset) para ligações e diagramas.
-- **Continuidade espacial** entre capítulos: a capa se dissolve num traço que abre a janela; as abas da janela se tornam os módulos do EMS; as ligações convergem no emblema SEEDS.
-- **Interfaces navegáveis**: cursor com clique, indicador de aba com mola, cor da barra lateral interpolada entre bancadas, varredura de luz na troca e rolagem suave do conteúdo.
-- **Documentos em perspectiva** (artigos, slides, TCC) com sombra profunda, nunca em tela cheia estática.
+## 3. Três direções propostas
+As diferenças são de **composição, tipografia, superfície e ritmo**, não de cor.
 
-## Honestidade gráfica
-- As capturas reais aparecem como **recortes com pixels originais**, com legenda de procedência.
-- As curvas e barras **conceituais** levam rótulo explícito, não têm eixo numérico e nunca são atribuídas a rodadas ou artigos.
-- Os resultados concretos (se usados no bloco 08) virão dos dados reais, sempre com o rótulo "simulação".
+### A — "Luz" (palco de keynote)
+Fundo `#F5F6F8` com luz difusa; composições **centradas**; títulos Inter 640 com segunda parte em cinza; janela
+grande flutuando sobre o palco; vidro só na camada funcional (cápsula dos logotipos, barra lateral).
+Movimento previsto: câmera virtual sutil, janela que sobe e assenta por mola, elementos compartilhados entre planos.
+Frames: `A-Capa`, `A-EnergyMultimodel` (bancada Solar), `A-TCC`.
 
-## Som
-Trilha original sintetizada (Ré lídio, 100 BPM): colchão harmônico, pulso grave a partir do bloco 05 e efeitos sincronizados por `cues.json` (digitação, cliques de aba, whoosh, plucks nas ligações, ticks da janela MPC e "bloom" na revelação do SEEDS). No filme completo, cada capítulo terá uma variação de timbre, mas a mesma tonalidade, para dar coesão.
+### B — "Editorial" (papel, grade rígida)
+Fundo papel `#FAF9F6`; margens de 120 px; tudo **alinhado à esquerda**; Manrope 720; **filete vertical** de
+assinatura (como nas referências CIM26/TCC); índice numerado de capítulos; janela "plana" ancorada à direita.
+Movimento previsto: filete que cresce, colunas que se reorganizam, máscaras de revelação.
+Frames: `B-Capa`, `B-EnergyMultimodel` (bancada Térmica), `B-TCC` (mais próximo da referência aprovada).
+
+### C — "Widgets" (bento do iOS/iPadOS)
+Fundo cinza agrupado `#EEF0F4`; **blocos** brancos de raio 44; blocos de ênfase em azul-marinho; Plus Jakarta Sans
+800; números grandes. Movimento previsto: blocos que entram por escala e desfoque e se reorganizam (layout fluido).
+Frames: `C-Capa`, `C-EnergyMultimodel` (bancada Hidrogênio, KPIs como widgets), `C-TCC`.
+
+### Recomendação
+**A (Luz)** como direção principal: é a mais fiel ao vocabulário das apresentações Apple (palco claro, um foco,
+janela flutuante, vidro funcional) e acomoda bem planos editoriais alinhados à esquerda quando o conteúdo pede
+(Produção científica). Por isso os frames adicionais foram feitos em A:
+`A-Encerramento`, `A-MILP-MPC`, `A-Producao-CIM`, `A-Producao-ENCOM`.
+Se a banca preferir B, os mesmos componentes servem com os tokens B (o sistema é parametrizado).
+
+## 4. Integridade dos conteúdos nos frames
+- **Energy Multimodel:** KPIs transcritos das capturas reais; gráficos a partir dos **perfis de entrada de exemplo**
+  da própria aplicação (térmica 96 × 30 min, PEMFC 7 pontos, bateria 61 × 10 s) e, na Solar, das curvas de saída
+  **digitalizadas** da captura real (incerteza de leitura ±10 W). Nota discreta em tela: "Interface reconstruída a
+  partir das bancadas reais". Na produção, as curvas Solar devem ser regeneradas executando a bancada sobre
+  `PREVISAO_SOLAR_120min_12.csv` (ver `FERRAMENTAS/preparar_dados_bancadas.py`).
+- **CIM:** RMSE (18,07; 7,91; 7,89; 7,91 W) e tempos medianos (0,0125; 0,0204; 0,0381; 891,21 µs) do **resumo
+  publicado**; texto "Reconhecimento entre os melhores trabalhos" (sem colocação).
+- **ENCOM:** título publicado (matriz ABNT v5); etapas qualitativas (sem números do rascunho v3); curva de
+  polarização **ilustrativa, sem escala**, rotulada; apresentação oral atribuída a Jorge Javier Gimenez Ledesma;
+  "2º melhor artigo — ENCOM 2026".
+- **MILP–MPC:** esquema conceitual sem escala; térmica como "modelo disponível · não conectado" (M19/CVU não
+  implementado no motor V2); distinção explícita do EMS anterior com metaheurísticas (Marília).
+- **TCC:** capa verdadeira (página 1 do documento); 10,0 em cor sólida, vírgula na mesma cor e peso.
+- Nome público sempre "SEEDS"; nenhuma foto, certificado ou equação.

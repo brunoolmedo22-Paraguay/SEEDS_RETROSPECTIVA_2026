@@ -1,4 +1,5 @@
-# --- Repositório PÚBLICO: o acervo científico não é publicado (ver docs/MISSAO01_RELATORIO.md §4)
+# --- Repositório PÚBLICO por decisão do responsável. PDFs e acervo bruto não são versionados;
+# derivados destinados à divulgação ficam em video/public/img/divulgacao (ver docs/DIRECAO_ARTISTICA.md).
 ACERVO/**/*.pdf
 ACERVO/07_SEEDS_E_TCC/
 ACERVO/04_MODELOS_E_ARTIGOS/
@@ -12,6 +13,8 @@ video/out/
 video/public/audio/*.wav
 __pycache__/
 .DS_Store
-# frames de proposta que mostram material do acervo privado (capa do TCC, slides ENCOM)
-ENTREGAS/**/frames/*_proposta_encom.png
-ENTREGAS/**/frames/*_proposta_tcc_nota.png
+# perfis de exemplo copiados do repositório privado de origem (reextraíveis; ver FERRAMENTAS/preparar_dados_bancadas.py)
+ACERVO/05_ENERGY_MULTIMODEL/dados_exemplo/
+# frames da proposta CAMPO rejeitada com material do acervo (não necessários)
+ENTREGAS/missao01/frames/09_proposta_encom.png
+ENTREGAS/missao01/frames/10_proposta_tcc_nota.png

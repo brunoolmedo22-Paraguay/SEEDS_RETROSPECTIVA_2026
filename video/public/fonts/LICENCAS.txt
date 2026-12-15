@@ -1,2 +1,3 @@
-Unbounded (NaN Studio), Inter (Rasmus Andersson) e JetBrains Mono (JetBrains) — SIL Open Font License 1.1.
-Arquivos woff2 (subconjunto latin) obtidos de fonts.gstatic.com (Google Fonts). Texto da licença: https://openfontlicense.org
+Inter (Rasmus Andersson), Manrope (Mikhail Sharanda), Plus Jakarta Sans (Tokotype) e JetBrains Mono (JetBrains) — SIL Open Font License 1.1.
+Arquivos woff2 (subconjunto latin, fontes variáveis) obtidos de fonts.gstatic.com (Google Fonts). Texto da licença: https://openfontlicense.org
+(R02: Unbounded removida — direção CAMPO rejeitada.)

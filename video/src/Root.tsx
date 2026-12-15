@@ -1,21 +1,27 @@
 import React from "react";
-import { Composition, Still } from "remotion";
-import cues from "./cues.json";
+import { Composition } from "remotion";
 import { ensureFonts } from "./fonts";
-import { ProvaConceito } from "./ProvaConceito";
-import { FrameTCC } from "./scenes/FrameTCC";
-import { FrameEncerramento } from "./scenes/FrameEncerramento";
-import { FrameENCOM } from "./scenes/FrameENCOM";
-import { FPS, H, W } from "./theme";
+import { FPS, H, W } from "./design/tokens";
+import { A_Capa, A_EM, A_TCC } from "./frames/A";
+import { B_Capa, B_EM, B_TCC } from "./frames/B";
+import { C_Capa, C_EM, C_TCC } from "./frames/C";
+import { A_Encerramento, A_MILP, A_CIM, A_ENCOM } from "./frames/AExtras";
 
 ensureFonts();
 
+// R02 — frames de direção de arte (cada composição tem uma entrada curta; o still oficial é o último frame).
+const FRAMES: [string, React.FC][] = [
+  ["A-Capa", A_Capa], ["A-EnergyMultimodel", A_EM], ["A-TCC", A_TCC],
+  ["B-Capa", B_Capa], ["B-EnergyMultimodel", B_EM], ["B-TCC", B_TCC],
+  ["C-Capa", C_Capa], ["C-EnergyMultimodel", C_EM], ["C-TCC", C_TCC],
+  // extras na direção A
+  ["A-Encerramento", A_Encerramento], ["A-MILP-MPC", A_MILP], ["A-Producao-CIM", A_CIM], ["A-Producao-ENCOM", A_ENCOM],
+];
+
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="ProvaConceito" component={ProvaConceito} durationInFrames={cues.total} fps={FPS} width={W} height={H} defaultProps={{ trilha: true }} />
-    {/* Propostas visuais de blocos futuros (frames de direção de arte, animados) */}
-    <Composition id="PropostaENCOM" component={FrameENCOM} durationInFrames={150} fps={FPS} width={W} height={H} />
-    <Composition id="PropostaTCC" component={FrameTCC} durationInFrames={150} fps={FPS} width={W} height={H} />
-    <Composition id="PropostaEncerramento" component={FrameEncerramento} durationInFrames={180} fps={FPS} width={W} height={H} />
+    {FRAMES.map(([id, C]) => (
+      <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />
+    ))}
   </>
 );
