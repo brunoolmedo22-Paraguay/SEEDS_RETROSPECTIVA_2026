@@ -1,0 +1,17 @@
+# --- Repositório PÚBLICO: o acervo científico não é publicado (ver docs/MISSAO01_RELATORIO.md §4)
+ACERVO/**/*.pdf
+ACERVO/07_SEEDS_E_TCC/
+ACERVO/04_MODELOS_E_ARTIGOS/
+ACERVO/**/*.seeds2snapshot.zip
+*_PACOTE.zip
+video/public/privado/
+
+# --- Gerados / reproduzíveis
+video/node_modules/
+video/out/
+video/public/audio/*.wav
+__pycache__/
+.DS_Store
+# frames de proposta que mostram material do acervo privado (capa do TCC, slides ENCOM)
+ENTREGAS/**/frames/*_proposta_encom.png
+ENTREGAS/**/frames/*_proposta_tcc_nota.png

@@ -1,0 +1,13 @@
+# SEEDS — Retrospectiva de desenvolvimentos 2026
+Pacote de pré-produção aprovado por Bruno Manuel Olmedo Chávez, time de modelagem, projeto BOAT_H2. Produção audiovisual independente; não alterar os repositórios da plataforma nem o vídeo anterior. Leia primeiro CLAUDE.md e DIRECAO/BRIEFING.md, depois STORYBOARD_APROVADO.md, FATOS_VERIFICADOS.md e INVENTARIO.md.
+
+## Inicialização
+1. Descompactar o pacote na raiz do repositório privado de produção (não criar um subdiretório adicional).
+2. Executar `python FERRAMENTAS/recuperar_referencias.py` para obter as referências públicas já localizadas. Em caso de bloqueio de rede, usar o acesso GitHub do ambiente, respeitando os commits e caminhos do manifesto. Não substituir logos por aproximações.
+3. Criar branch de trabalho `claude/retrospectiva-2026`. Instalar Remotion no projeto de vídeo, aproveitar a infraestrutura anterior somente quando útil. Não copiar código-fonte científico para o vídeo.
+4. Primeira entrega: prova de conceito visual curta, 3–5 frames representativos e proposta de ritmo/animatic. Não renderizar o filme inteiro antes da aprovação da direção visual. Após aprovação, produzir a versão completa, testar e renderizar MP4.
+
+O acervo inclui documentos científicos para consulta, não para exposição integral ou publicação externa. Não exibir dados pessoais desnecessários. O documento de proposta original não foi duplicado no pacote; sua identificação e escopo estão documentados na matriz e no TCC. O número CNPq foi confirmado na apresentação da defesa.
+
+## Estado da produção
+- **Missão 01 (prova de conceito):** ver `docs/MISSAO01_RELATORIO.md`, `docs/DIRECAO_ARTISTICA.md` e `docs/SEQUENCIA_RITMO.md`. Entregáveis em `ENTREGAS/missao01/`. Instruções de render em `video/README.md`.

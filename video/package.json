@@ -1,0 +1,28 @@
+{
+  "name": "seeds-retrospectiva-2026",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SEEDS — Retrospectiva de desenvolvimentos 2026 (Remotion). Missão 01: prova de conceito.",
+  "scripts": {
+    "studio": "remotion studio",
+    "assets": "python3 -I ../FERRAMENTAS/preparar_assets.py",
+    "trilha": "python3 -I ../FERRAMENTAS/gerar_trilha.py",
+    "render:poc": "remotion render ProvaConceito ../ENTREGAS/missao01/SEEDS_retrospectiva_POC_v1.mp4",
+    "frames": "bash ../FERRAMENTAS/render_frames.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "@remotion/fonts": "4.0.540",
+    "@remotion/media": "4.0.540",
+    "@remotion/paths": "4.0.540",
+    "@remotion/transitions": "4.0.540",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.2"
+  }
+}

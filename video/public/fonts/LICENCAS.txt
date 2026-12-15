@@ -1,0 +1,2 @@
+Unbounded (NaN Studio), Inter (Rasmus Andersson) e JetBrains Mono (JetBrains) — SIL Open Font License 1.1.
+Arquivos woff2 (subconjunto latin) obtidos de fonts.gstatic.com (Google Fonts). Texto da licença: https://openfontlicense.org

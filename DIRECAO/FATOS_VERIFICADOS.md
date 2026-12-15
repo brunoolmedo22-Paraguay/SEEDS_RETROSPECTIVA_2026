@@ -1,0 +1,10 @@
+# Fatos e cuidados de atribuição
+- Projeto e processo CNPq: confirmados na matriz ABNT v5 e no agradecimento final da apresentação da defesa. Nome do integrante: Bruno Manuel Olmedo Chávez.
+- Escopo original MATLAB/Simulink, modelos FV, baterias e PEMFC; ampliação para Python, eólica/térmica, aplicações em rede/isoladas, ferramentas de parametrização, plataforma e EMS próprio: matriz ABNT v5.
+- ENCOM: artigo, apresentação, reprodutibilidade, identificação paramétrica, publicação e segundo melhor artigo: artigo, apresentação e matriz ABNT v5. O PDF do artigo disponível é v3 de trabalho: utilizar título publicado indicado na matriz, conferir apresentação e não assumir que o layout do rascunho é a versão publicada. A apresentação oral foi de Jorge Javier Gimenez Ledesma. Não usar prêmio de primeiro lugar.
+- CIM: artigo e relatórios confirmam estudo de quatro modelos FV com dados experimentais. O usuário aprovou a redação conservadora “reconhecimento entre os melhores trabalhos”; não especificar colocação sem confirmação. Branding enviado pelo usuário.
+- ModelLab v0.5.0: captura enviada, dois motores disponíveis. Validação experimental adicional permanece como perspectiva.
+- MILP–MPC: arquitetura no TCC; contribuição própria de Bruno, posterior à integração do EMS de Marília. Não confundir os métodos. TCC abrange o SEEDS completo.
+- TCC: título e autoria confirmados no documento; nota 10,0 informada e autorizada pelo usuário (não há comprovante no pacote e não é necessário exibi-lo).
+- C1–C6: usar as configurações aprovadas no storyboard. C6 é simulação offline com tarifa sintética; não afirmar suavização global de rampa ou economia real. Dados e referências no repositório de vídeo anterior. Não mencionar números se não necessários.
+- Comprovação visual: documentos e interfaces reais; não exibir certificados ou fotos. Curvas sintéticas somente como ilustração de comportamento, sem números falsos nem atribuição a artigo ou execução. A maturidade é computacional; não declarar validação em operação real.
