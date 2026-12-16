@@ -8,7 +8,7 @@ import { F05_ENCOM, F06_CIM, F07_ModelLab } from "./F_Producao";
 import { F08_EnergyMultimodel, F09_MILP } from "./F_Plataformas";
 import { F10_SEEDS, F11_SEEDS_Config, F12_SEEDS_Partitura, F13_SEEDS_Analise } from "./F_SEEDS";
 import { F14_TCC } from "./F14_TCC";
-import { F15_Resultados, F16_Perspectivas } from "./F_Final";
+import { F15_Resultados, F16_Resumo } from "./F_Final";
 
 export const FINAL: [string, React.FC][] = [
   ["F01-Capa", F01_Capa], // A
@@ -27,6 +27,6 @@ export const FINAL: [string, React.FC][] = [
   ["F14-SEEDS-Analise", F13_SEEDS_Analise], // C
   ["F15-TCC", F14_TCC], // B
   ["F16-Resultados", F15_Resultados], // C
-  ["F17-Perspectivas", F16_Perspectivas], // B
+  ["F17-Resumo", F16_Resumo], // C
   ["F18-Encerramento", A_Encerramento], // A
 ];

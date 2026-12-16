@@ -311,7 +311,7 @@ export const Embarcacao3D: React.FC<{
     { res: "pv", at: [-0.1, 0.05, z0 + H], dx: 40, dy: -150, txt: "Fotovoltaica" },
     { res: "h2", at: [-0.62, -0.115, zA + 0.08], dx: -40, dy: 170, txt: "Hidrogênio · PEMFC" },
     { res: "bat", at: [-0.7, 0.02, zA], dx: -210, dy: -130, txt: "Bateria" },
-    { res: "motor", at: [-1.0, 0, 0.07], dx: -250, dy: 70, txt: "Motor elétrico" },
+    { res: "motor", at: [-1.0, 0, 0.07], dx: -140, dy: 96, txt: "Motor elétrico" },
   ];
   const labEls = lab.map((l, i) => {
     const k = labels[i] ?? 0; if (k <= 0.01) return null;

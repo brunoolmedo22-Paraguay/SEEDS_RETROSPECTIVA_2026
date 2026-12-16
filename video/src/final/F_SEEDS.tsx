@@ -129,7 +129,7 @@ const Execucao: React.FC<{ k: number; q: number; done: boolean; f: number; fps: 
           {stat("Custo realizado", done ? `R$ ${fmtBR(C4.custo_acumulado_R[N - 1] as number)}` : "—")}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 16, fontFamily: TC.font.text, fontSize: 14, color: "#7E8592" }}>
-          <span>HiGHS · horizonte 24 h · 96 × 15 min</span><span>execução acelerada no vídeo</span>
+          <span>HiGHS · horizonte 24 h · 96 × 15 min</span>
         </div>
       </div>
     </AbsoluteFill>

@@ -24,7 +24,7 @@ Em ambiente sem download do Chrome Headless Shell, defina
 Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 
 ## Composição do filme
-`Filme` (6.924 frames ≈ 3 min 51 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
+`Filme` (7.410 frames ≈ 4 min 7 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
 
 ## Composições — slides finais (missão 02)
 `F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`, cada uma com a duração da cena correspondente do filme; o still é o último frame. Mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.

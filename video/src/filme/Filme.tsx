@@ -10,7 +10,7 @@ import { F05_ENCOM, F06_CIM, F07_ModelLab } from "../final/F_Producao";
 import { F09_MILP } from "../final/F_Plataformas";
 import { F10_SEEDS, F11_SEEDS_Config, F12_SEEDS_Partitura, F13_SEEDS_Analise } from "../final/F_SEEDS";
 import { F14_TCC } from "../final/F14_TCC";
-import { F15_Resultados, F16_Perspectivas } from "../final/F_Final";
+import { F15_Resultados, F16_Resumo } from "../final/F_Final";
 import { Nexo } from "../final/motion2";
 import { S_EM } from "./S_EM";
 import { CENAS, TOTAL, transDe } from "./timeline";
@@ -27,6 +27,7 @@ const CENA: Record<string, React.ReactNode> = {
   cim: <F06_CIM />,
   nexo_python: <Nexo dur={dur("nexo_python")} lines={["O uso de *Python* permitiu criar plataformas", "focadas na *experiência do usuário*."]} />,
   modellab: <F07_ModelLab />,
+  nexo_em: <Nexo dur={dur("nexo_em")} lines={["A primeira plataforma permitiu a simulação", "*individual* das bancadas, sem conversa entre elas."]} />,
   em: <S_EM />,
   milp: <F09_MILP film />,
   seeds: <F10_SEEDS film />,
@@ -36,7 +37,7 @@ const CENA: Record<string, React.ReactNode> = {
   nexo_tcc: <Nexo dur={dur("nexo_tcc")} lines={["O desenvolvimento do SEEDS tornou-se", "o meu *Trabalho de Conclusão de Curso*."]} />,
   tcc: <F14_TCC film />,
   resultados: <F15_Resultados />,
-  perspectivas: <F16_Perspectivas />,
+  resumo: <F16_Resumo />,
   encerramento: <A_Encerramento />,
 };
 

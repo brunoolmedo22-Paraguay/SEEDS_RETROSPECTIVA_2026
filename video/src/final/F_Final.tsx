@@ -1,15 +1,18 @@
 // Bloco 08: Resultados C1–C6 (C) e Síntese/Perspectivas (B). Encerramento usa A_Encerramento.
 import React from "react";
-import { Home, Ship, CheckCircle2, FlaskConical, Puzzle, Layers, Anchor } from "lucide-react";
+import { Home, Ship, CheckCircle2, FlaskConical, Puzzle, Layers, Anchor, AppWindow, Cpu } from "lucide-react";
+import { Img, staticFile } from "remotion";
 import { RES, ResId } from "../design/tokens";
 import { Stage } from "../design/Stage";
 import { Overline, Label, Body, Title } from "../design/Type";
-import { ResIcon } from "../design/Icons";
-import { enter, prog } from "../design/motion";
+import { ResIcon, Tile } from "../design/Icons";
+import { enter, prog, sp, mix } from "../design/motion";
+import { Words, place } from "./motion2";
 import { TB, TC, M, useE, Widget, HeadC, RuleB, Fonte, fmtBR } from "./kit";
 import C4 from "../data/c4.json";
 import C5 from "../data/c5.json";
 import C6 from "../data/c6.json";
+import C6I from "../data/c6_importacao.json";
 
 /* ================================================================== 07 · Resultados C1–C6 (C) */
 const Planta: React.FC<{ ids: ResId[]; ship?: boolean; size?: number; k?: number }> = ({ ids, ship, size = 50, k = 1 }) => {
@@ -68,9 +71,17 @@ export const F15_Resultados: React.FC = () => {
     { c: "C3", t: "Rede + bateria", s: "armazenamento com tarifa horária", ids: ["grid", "bat"] },
   ];
   const cw = W3 - 72, ch = 150;
-  const dm6 = C6.demanda_MW as number[];
-  const mn6 = Math.min(...dm6), mx6 = Math.max(...dm6);
-  const p6 = dm6.map((v, i) => `${i ? "L" : "M"}${(i / 95) * cw},${ch - ((v - mn6 * 0.9) / (mx6 - mn6 * 0.9)) * ch}`).join(" ");
+  // C6: importação no PCC sem BESS (C6-A) → com BESS (C6-B); séries gravadas, degrau por intervalo, sem alisamento
+  const iA = C6I.importacao_sem_bess_MW, iB = C6I.importacao_com_bess_MW;
+  const tar = C6.tarifa_R_kWh as number[], tmax = Math.max(...tar);
+  const ponta = tar.map((v, i) => (v === tmax ? i : -1)).filter((i) => i >= 0);
+  const p0 = ponta[0], p1 = ponta[ponta.length - 1] + 1;
+  const ymax = Math.max(...iA) * 1.03, ymin = Math.min(...iB) * 0.9;
+  const sx6 = (i: number) => (i / 96) * cw, sy6 = (v: number) => ch - ((v - ymin) / (ymax - ymin)) * ch;
+  const mq = prog(f, 246, 300);
+  const iM = iA.map((a, i) => a + (iB[i] - a) * Math.min(1, Math.max(0, mq * 1.6 - ((i - p0) / Math.max(1, p1 - p0)) * 0.6)));
+  const steps = (v: number[]) => v.reduce((d, y, i) => d + (i ? `V${sy6(y).toFixed(1)}` : `M0,${sy6(y).toFixed(1)}`) + `H${sx6(i + 1).toFixed(1)}`, "");
+  const band = prog(f, 226, 246);
   return (
     <Stage t={TC}>
       <HeadC n="07" cap="Resultados" title="Uma plataforma, seis configurações" sub="da rede à embarcação isolada" />
@@ -78,7 +89,6 @@ export const F15_Resultados: React.FC = () => {
         <Widget key={c.c} x={M + i * (W3 + 24)} y={Y1} w={W3} h={H1} d={6 + i * 18} pad={34}>
           <CasoHead c={c.c} t={c.t} s={c.s} />
           <div style={{ position: "absolute", left: 34, bottom: 34 }}><Planta ids={c.ids} size={70} k={e(18 + i * 18)} /></div>
-          <Label t={TC} size={14} color={TC.ink3} style={{ position: "absolute", right: 30, bottom: 34 }}>configuração</Label>
         </Widget>
       ))}
       {/* C4 — dados reais */}
@@ -89,7 +99,6 @@ export const F15_Resultados: React.FC = () => {
           <MiniStack id="m4" w={cw} h={ch} reveal={rv} max={150} dem={C4.demanda_kW as number[]}
             series={[{ c: RES.grid.cor, v: C4.rede_importacao_kW }, { c: RES.pv.cor, v: C4.fv_kW }, { c: RES.bat.cor, v: C4.bat_descarga_kW }]} />
         </div>
-        <Label t={TC} size={13.5} color={TC.ink3} style={{ position: "absolute", left: 36, bottom: 26 }}>despacho gravado da rodada · simulação offline</Label>
       </Widget>
       {/* C5 — dados reais */}
       <Widget x={M + W3 + 24} y={Y2} w={W3} h={H2} d={78} pad={34}>
@@ -99,7 +108,6 @@ export const F15_Resultados: React.FC = () => {
           <MiniStack id="m5" w={cw} h={ch} reveal={rv} max={65} dem={C5.demanda_kW as number[]}
             series={[{ c: RES.h2.cor, v: C5.pemfc_kW }, { c: RES.bat.cor, v: C5.bat_descarga_kW }, { c: RES.pv.cor, v: C5.fv_kW }]} />
         </div>
-        <Label t={TC} size={13.5} color={TC.ink3} style={{ position: "absolute", left: 36, bottom: 26 }}>embarcação hipotética · despacho gravado · sem rede</Label>
       </Widget>
       {/* C6 — entradas reais + números oficiais */}
       <Widget x={M + 2 * (W3 + 24)} y={Y2} w={W3} h={H2} d={96} pad={34}>
@@ -108,17 +116,19 @@ export const F15_Resultados: React.FC = () => {
           <Planta ids={["grid", "pv", "bat"]} size={44} k={e(104)} />
           <div style={{ marginLeft: "auto", textAlign: "right" }}>
             <div style={{ fontFamily: TC.font.display, fontSize: 34, fontWeight: 800, color: TC.accent, letterSpacing: "-0.03em", lineHeight: 1 }}>−{fmtBR(C6.economia_pct)} %</div>
-            <Label t={TC} size={13.5} color={TC.ink2}>custo com BESS · tarifa sintética</Label>
+            <Label t={TC} size={13.5} color={TC.ink2}>custo com BESS</Label>
           </div>
         </div>
         <div style={{ position: "absolute", left: 36, bottom: 56 }}>
           <svg width={cw} height={ch}>
             <defs><clipPath id="m6"><rect x={0} y={0} width={cw * rv} height={ch} /></clipPath></defs>
+            <rect x={sx6(p0)} y={0} width={sx6(p1) - sx6(p0)} height={ch} fill="#0FA6C8" opacity={0.1 * band} />
             <line x1={0} x2={cw} y1={ch} y2={ch} stroke="#D5D9E0" />
-            <path d={p6} fill="none" stroke={RES.load.cor} strokeWidth={2.6} clipPath="url(#m6)" />
+            {mq > 0 && <path d={`${steps(iA)}V${sy6(iM[95])}` + iM.map((y, i) => [95 - i, iM[95 - i]] as const).reduce((d, [k, y]) => d + `V${sy6(y).toFixed(1)}H${sx6(k).toFixed(1)}`, "") + "Z"} fill={RES.bat.cor} opacity={0.35} />}
+            {mq > 0 && <path d={steps(iA)} fill="none" stroke={RES.grid.cor} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.55} />}
+            <path d={steps(iM)} fill="none" stroke={RES.grid.cor} strokeWidth={2.8} strokeLinejoin="round" clipPath="url(#m6)" />
           </svg>
         </div>
-        <Label t={TC} size={13.5} color={TC.ink3} style={{ position: "absolute", left: 36, bottom: 26 }}>demanda de entrada (SIN ÷ 100) · simulação offline</Label>
       </Widget>
       <Fonte t={TC} style={{ bottom: 22 }}>C4 e C5: rodadas gravadas no SEEDS · C6: rodadas oficiais C6-A/C6-B · simulações, não operação física</Fonte>
     </Stage>
@@ -167,5 +177,86 @@ export const F16_Perspectivas: React.FC = () => {
       </div>
       <Fonte t={TB} right style={{ bottom: 60 }}>Perspectivas indicam trabalhos futuros, não resultados concluídos</Fonte>
     </Stage>
+  );
+};
+
+/* ================================================================== 08 · Resumo — cumprimos a meta e fomos além */
+const RESUMO: { k: string; t: string; img?: string; icon?: React.ReactNode; destaque?: boolean; nota?: boolean }[] = [
+  { k: "ENCOM 2026", t: "2º melhor artigo", img: "img/divulgacao/encom_logo.png" },
+  { k: "CIM 2026", t: "1º lugar", img: "img/divulgacao/cim26_emblema.png" },
+  { k: "PEMFC ModelLab", t: "células e bancadas", icon: <ResIcon id="h2" size={64} variant="solid" /> },
+  { k: "Energy Multimodel", t: "a primeira plataforma", icon: <Tile icon={AppWindow} size={64} color="#fff" bg={TC.accent} /> },
+  { k: "EMS hierárquico", t: "otimizador MILP–MPC", icon: <Tile icon={Cpu} size={64} color="#fff" bg="#1F2A44" /> },
+  { k: "SEEDS", t: "simulador modular", img: "img/seeds/emblema.png" },
+  { k: "TCC", t: "nota máxima", nota: true, destaque: true },
+];
+export const F16_Resumo: React.FC = () => {
+  const { e, f, fps } = useE();
+  const tp = sp(f, fps, 104, "smooth", 44); // título sobe
+  const hk = e(132, "smooth"), hp = sp(f, fps, 236, "smooth", 44); // cartão principal: destaque → lugar
+  const slot = { x: M, y: 236, w: 1680, h: 300 };
+  const ids: ResId[] = ["pv", "wind", "bat", "h2", "grid", "therm"];
+  const CW = (1680 - 6 * 20) / 7;
+  return (
+    <Stage t={TC}>
+      {/* título: centro → topo */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: mix(400, 70, tp), textAlign: "center", fontFamily: TC.font.display, fontSize: mix(104, 58, tp), fontWeight: 790, letterSpacing: "-0.045em", lineHeight: 1.06, color: TC.ink }}>
+        <Words text="Cumprimos a meta" d={6} st={3} />
+        {tp > 0.5 ? " " : <br />}
+        <Words text="e fomos *além!*" d={18} st={3} />
+      </div>
+      {/* cartão principal */}
+      <div style={{ ...place(hp, slot, { cx: 960, cy: 600, s: 1.04 }), opacity: Math.min(1, hk * 1.4), filter: hk < 1 ? `blur(${(1 - hk) * 10}px)` : undefined }}>
+        <div style={{ width: "100%", height: "100%", borderRadius: 40, background: TC.accent, boxShadow: `0 30px 80px ${TC.accent}45`, padding: "44px 56px", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 56, transform: `translateY(${(1 - hk) * 40}px)` }}>
+          <div style={{ flex: 1 }}>
+            <Label t={TC} size={17} weight={700} color="rgba(255,255,255,0.7)" style={{ letterSpacing: "0.12em", textTransform: "uppercase" }}>A meta</Label>
+            <div style={{ fontFamily: TC.font.display, fontSize: 46, fontWeight: 760, letterSpacing: "-0.03em", lineHeight: 1.14, color: "#fff", marginTop: 12 }}>
+              <Words text="Modelos implementados e *conversando entre si*, permitindo a simulação de sistemas elétricos configuráveis." d={142} st={1.8} hl="#FFD27A" />
+            </div>
+          </div>
+          <Rede ids={ids} d={170} />
+        </div>
+      </div>
+      {/* entregas */}
+      <Label t={TC} size={17} weight={700} color={TC.ink3} style={{ position: "absolute", left: M + 4, top: 568, letterSpacing: "0.12em", textTransform: "uppercase", ...enter(e(270)) }}>Entregas</Label>
+      {RESUMO.map((r, i) => {
+        const x = M + i * (CW + 20);
+        return (
+          <Widget key={r.k} x={x} y={604} w={CW} h={330} d={276 + i * 7} pad={26} bg={r.destaque ? TC.accent : "#fff"} style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ height: 110, display: "flex", alignItems: "center" }}>
+              {r.img && <Img src={staticFile(r.img)} style={{ maxHeight: 92, maxWidth: CW - 52, objectFit: "contain" }} />}
+              {r.icon}
+              {r.nota && <div style={{ fontFamily: TC.font.display, fontSize: 84, fontWeight: 820, letterSpacing: "-0.05em", color: "#fff", lineHeight: 1 }}>10,0</div>}
+            </div>
+            <div style={{ marginTop: "auto" }}>
+              <Label t={TC} size={15} weight={700} color={r.destaque ? "rgba(255,255,255,0.72)" : TC.ink3} style={{ letterSpacing: "0.06em", textTransform: "uppercase" }}>{r.k}</Label>
+              <div style={{ fontFamily: TC.font.display, fontSize: 27, fontWeight: 770, letterSpacing: "-0.025em", lineHeight: 1.12, color: r.destaque ? "#fff" : TC.ink, marginTop: 6 }}>{r.t}</div>
+            </div>
+          </Widget>
+        );
+      })}
+    </Stage>
+  );
+};
+
+/** Recursos ligados entre si (as fontes "conversam"): ícones em anel com conexões animadas. */
+const Rede: React.FC<{ ids: ResId[]; d: number }> = ({ ids, d }) => {
+  const { e, f } = useE();
+  const R = 92, C = 120, n = ids.length;
+  const pos = ids.map((_, i) => [C + R * Math.cos((i / n) * 2 * Math.PI - Math.PI / 2), C + R * Math.sin((i / n) * 2 * Math.PI - Math.PI / 2)]);
+  const lk = prog(f, d + 10, d + 50);
+  return (
+    <div style={{ position: "relative", width: C * 2, height: C * 2, flexShrink: 0 }}>
+      <svg width={C * 2} height={C * 2} style={{ position: "absolute", inset: 0 }}>
+        {pos.map((a, i) => pos.slice(i + 1).map((b, j) => (
+          <line key={`${i}-${j}`} x1={a[0]} y1={a[1]} x2={a[0] + (b[0] - a[0]) * lk} y2={a[1] + (b[1] - a[1]) * lk} stroke="rgba(255,255,255,0.35)" strokeWidth={1.6} strokeDasharray="2 6" strokeDashoffset={-f * 0.6} />
+        )))}
+        <circle cx={C} cy={C} r={22 * lk} fill="rgba(255,255,255,0.18)" />
+      </svg>
+      {ids.map((id, i) => {
+        const k = e(d + i * 4, "gentle");
+        return <div key={id} style={{ position: "absolute", left: pos[i][0] - 27, top: pos[i][1] - 27, opacity: Math.min(1, k * 1.4), transform: `scale(${0.6 + 0.4 * k})` }}><ResIcon id={id} size={54} variant="solid" /></div>;
+      })}
+    </div>
   );
 };

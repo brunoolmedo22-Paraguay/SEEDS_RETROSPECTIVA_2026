@@ -105,6 +105,79 @@ const Folha: React.FC<{ w: number; h: number; mark: (i: number) => number; lift:
   );
 };
 
+/* ------------------------------------------------------- painel da navegação (ilustrativo, sem escala) */
+// Demanda de propulsão ~ v³ + carga de bordo; FV constante; a PEMFC acompanha devagar (dinâmica lenta)
+// e a bateria cobre o transitório — por isso a participação da bateria sobe quando a embarcação acelera.
+type Hud = { t0: number; v: number[]; pv: number[]; pem: number[]; bat: number[] };
+const energia = (f: number, t0: number, speed: (q: number) => number): Hud => {
+  const out: Hud = { t0, v: [], pv: [], pem: [], bat: [] };
+  let pem = 0.06;
+  for (let q = t0; q <= f; q++) {
+    const v = speed(q), P = 0.1 + 0.9 * v * v * v, pv = 0.16;
+    pem += (Math.min(0.62, Math.max(0, P - pv)) - pem) / 46;
+    out.v.push(v); out.pv.push(Math.min(P, pv)); out.pem.push(Math.min(pem, Math.max(0, P - pv))); out.bat.push(Math.max(0, P - pv - pem));
+  }
+  return out;
+};
+const PainelEnergia: React.FC<{ f: number; k: number; h: Hud }> = ({ f, k, h }) => {
+  if (k <= 0.01) return null;
+  const W = 470, CH = 200, N = 320; // janela do gráfico em frames
+  const n = h.v.length, v = h.v[n - 1] ?? 0;
+  const xs = (i: number) => (i / N) * W;
+  const ys = (x: number) => CH - x * CH * 0.92;
+  const stack = (sel: (i: number) => [number, number]) => {
+    let top = "", bot = "";
+    for (let i = 0; i < n; i++) { const [a, b] = sel(i); top += `${i ? "L" : "M"}${xs(i).toFixed(1)},${ys(b).toFixed(1)}`; bot = `L${xs(i).toFixed(1)},${ys(a).toFixed(1)}` + bot; }
+    return top + bot + "Z";
+  };
+  const fontes: { id: ResId; nome: string; a: (i: number) => [number, number] }[] = [
+    { id: "pv", nome: "Fotovoltaica", a: (i) => [0, h.pv[i]] },
+    { id: "h2", nome: "PEMFC", a: (i) => [h.pv[i], h.pv[i] + h.pem[i]] },
+    { id: "bat", nome: "Bateria", a: (i) => [h.pv[i] + h.pem[i], h.pv[i] + h.pem[i] + h.bat[i]] },
+  ];
+  const tot = (h.pv[n - 1] ?? 0) + (h.pem[n - 1] ?? 0) + (h.bat[n - 1] ?? 0) || 1;
+  const share = [h.pv[n - 1] ?? 0, h.pem[n - 1] ?? 0, h.bat[n - 1] ?? 0].map((x) => x / tot);
+  const ang = -120 + 240 * v;
+  const G = 120;
+  const arc = (a0: number, a1: number, r: number) => { const p = (a: number) => [G + r * Math.sin((a * Math.PI) / 180), G - r * Math.cos((a * Math.PI) / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0},${y0} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1},${y1}`; };
+  const lab = (t: string) => <div style={{ fontFamily: TC.font.text, fontSize: 15, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.72)" }}>{t}</div>;
+  return (
+    <div style={{ position: "absolute", right: 64, top: 150, width: W + 56, padding: 28, boxSizing: "border-box", borderRadius: 30, background: "rgba(6,28,48,0.5)", backdropFilter: "blur(18px)", border: "1px solid rgba(255,255,255,0.16)",
+      boxShadow: "0 30px 80px rgba(2,16,30,0.35)", opacity: Math.min(1, k * 1.4), transform: `translateX(${(1 - k) * 60}px)`, filter: k < 1 ? `blur(${(1 - k) * 8}px)` : undefined }}>
+      {lab("Velocidade")}
+      <div style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 6 }}>
+        <svg width={G * 2} height={G * 1.55}>
+          <path d={arc(-120, 120, 96)} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={14} strokeLinecap="round" />
+          {v > 0.005 && <path d={arc(-120, ang, 96)} fill="none" stroke="url(#vel-g)" strokeWidth={14} strokeLinecap="round" />}
+          {Array.from({ length: 13 }, (_, i) => { const a = (-120 + 20 * i) * Math.PI / 180; return <line key={i} x1={G + 74 * Math.sin(a)} y1={G - 74 * Math.cos(a)} x2={G + 66 * Math.sin(a)} y2={G - 66 * Math.cos(a)} stroke="rgba(255,255,255,0.4)" strokeWidth={2} />; })}
+          <line x1={G} y1={G} x2={G + 82 * Math.sin(ang * Math.PI / 180)} y2={G - 82 * Math.cos(ang * Math.PI / 180)} stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+          <circle cx={G} cy={G} r={9} fill="#fff" />
+          <defs><linearGradient id="vel-g" x1="0" x2="1"><stop offset="0%" stopColor="#8EF0DC" /><stop offset="100%" stopColor="#FFC836" /></linearGradient></defs>
+        </svg>
+        <div style={{ flex: 1 }}>
+          {fontes.map((fo, i) => (
+            <div key={fo.id} style={{ marginBottom: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: TC.font.text, fontSize: 18, fontWeight: 650, color: "#fff" }}>
+                <div style={{ width: 12, height: 12, borderRadius: 4, background: RES[fo.id].cor }} />{fo.nome}
+              </div>
+              <div style={{ height: 8, borderRadius: 4, background: "rgba(255,255,255,0.14)", marginTop: 7 }}>
+                <div style={{ width: `${share[i] * 100}%`, height: 8, borderRadius: 4, background: RES[fo.id].cor }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ marginTop: 14 }}>{lab("Participação por fonte")}</div>
+      <svg width={W} height={CH + 8} style={{ marginTop: 12, display: "block" }}>
+        {[0.25, 0.5, 0.75, 1].map((g) => <line key={g} x1={0} x2={W} y1={ys(g)} y2={ys(g)} stroke="rgba(255,255,255,0.08)" />)}
+        <line x1={0} x2={W} y1={CH} y2={CH} stroke="rgba(255,255,255,0.3)" />
+        {fontes.map((fo) => <path key={fo.id} d={stack(fo.a)} fill={RES[fo.id].cor} opacity={0.9} />)}
+        {n > 1 && <line x1={xs(n - 1)} x2={xs(n - 1)} y1={0} y2={CH} stroke="rgba(255,255,255,0.5)" strokeDasharray="3 5" />}
+      </svg>
+    </div>
+  );
+};
+
 export const F04a_PapelVirtual: React.FC = () => {
   const { e, f, fps } = useE();
   const Y = 226, HH = 620;
@@ -125,18 +198,22 @@ export const F04a_PapelVirtual: React.FC = () => {
   // o ambiente virtual toma a tela inteira e a embarcação parte
   const XP = 318;
   const ex = sp(f, fps, XP, "smooth", 50);
-  const nav = prog(f, XP + 10, XP + 90, (x) => x * x * (3 - 2 * x));
+  // perfil de velocidade (ilustrativo): parte, cruza e depois acelera
+  const ss = (x: number) => x * x * (3 - 2 * x);
+  const ACC = XP + 168;
+  const speed = (q: number) => 0.55 * prog(q, XP + 10, XP + 90, ss) + 0.45 * prog(q, ACC, ACC + 56, ss);
+  const nav = speed(f);
   // distância percorrida = integral da velocidade (a água desliza sob o casco)
-  const vel = (q: number) => 0.0125 * prog(q, XP + 10, XP + 90, (x) => x * x * (3 - 2 * x));
-  let dist = 0; for (let q = XP + 10; q < f; q++) dist += vel(q);
+  let dist = 0; for (let q = XP + 10; q < f; q++) dist += 0.0135 * speed(q);
+  const hud = energia(f, XP, speed);
   const FL = XP + 74;
   const flow = [0, 1, 2, 3].map((i) => prog(f, FL + i * 18, FL + i * 18 + 30, (x) => x));
   const labels = [0, 1, 2, 3].map((i) => e(FL + 8 + i * 18));
   const vx = mix(VX, 0, ex), vy = mix(Y, 0, ex), vw = mix(VW, 1920, ex), vh = mix(HH, 1080, ex);
-  const orbit = interpolate(f, [176, 600], [0, 1], cl);
+  const orbit = interpolate(f, [176, 680], [0, 1], cl);
   const cam = {
     th: mix(-0.62, -0.22, orbit), ph: mix(0.6, 0.7, ex),
-    S: mix(VW * 0.36, 540, ex), cx: vw * mix(0.5, 0.58, ex), cy: vh * mix(0.52, 0.58, ex),
+    S: mix(VW * 0.36, 500, ex), cx: vw * mix(0.5, 0.42, ex), cy: vh * mix(0.52, 0.58, ex),
   };
   const back = 1 - ex;
   const cap = (x: number, w: number, txt: string, d: number) => (
@@ -187,7 +264,7 @@ export const F04a_PapelVirtual: React.FC = () => {
         <div style={{ position: "absolute", left: 120, top: 104, fontFamily: TC.font.display, fontSize: 64, fontWeight: 770, letterSpacing: "-0.035em", lineHeight: 1.06, color: "#fff", opacity: ex, width: 900, textShadow: "0 4px 30px rgba(4,30,52,0.35)" }}>
           <Words text="Simulando a embarcação movida a *hidrogênio verde*" d={XP + 30} st={2.6} hl="#8EF0DC" />
         </div>
-        <div style={{ position: "absolute", right: 64, bottom: 40, fontFamily: TC.font.text, fontSize: 15, color: "rgba(255,255,255,0.75)", opacity: ex }}>Embarcação, ambiente e fluxo de energia conceituais · sem escala · código ilustrativo</div>
+        <PainelEnergia f={f} k={e(XP + 62, "smooth") * ex} h={hud} />
       </div>
       <div style={{ opacity: back }}><Fonte t={TC} right style={{ bottom: 30 }}>Equações abstraídas · código ilustrativo · embarcação conceitual, sem escala</Fonte></div>
     </Stage>
@@ -196,7 +273,7 @@ export const F04a_PapelVirtual: React.FC = () => {
 
 /* ================================================================== 03b · De MATLAB/Simulink a Python */
 const CODE: Tok[][] = [
-  [["# simulação ilustrativa de recursos energéticos", Cm]],
+  [["# simulação de recursos energéticos", Cm]],
   [["from ", K], ["recursos ", D], ["import ", K], ["Fotovoltaica, Bateria, Eolica, PEMFC", D]],
   [],
   [["recursos ", D], ["= ", D], ["[", D]],
@@ -325,7 +402,7 @@ export const F04b_MatlabPython: React.FC = () => {
         </div>
       </Widget>
       <Widget x={EX} y={Y} w={720} h={HH} d={T0 + 4} pad={0} style={{ background: "#FBFBFC" }}>
-        <EditorChrome file="simulacao.py" icon={null} right={<Pill t={TC} size={14} bg="#FFF4DD" color="#8A5A00">código ilustrativo</Pill>}>
+        <EditorChrome file="simulacao.py" icon={null}>
           <div style={{ padding: "26px 0" }}><Codigo lines={CODE} typed={typed} size={18} /></div>
         </EditorChrome>
       </Widget>

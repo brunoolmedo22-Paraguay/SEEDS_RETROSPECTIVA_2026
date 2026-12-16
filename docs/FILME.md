@@ -1,7 +1,15 @@
 # Filme — SEEDS · Retrospectiva de desenvolvimentos 2026
 
-**Entrega:** `ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4`. Formato 1920×1080, 30 fps, H.264 (CRF 18), áudio AAC 192 kbit/s. **Versão 3** (segunda revisão de 16-12-2026): 6.924 frames, cerca de 3 min 51 s.
+**Entrega:** `ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4`. Formato 1920×1080, 30 fps, H.264 (CRF 18), áudio AAC 192 kbit/s. **Versão 4** (terceira revisão de 16-12-2026, candidata a final): 7.410 frames, cerca de 4 min 7 s.
 **Frames de controle:** `ENTREGAS/filme/frames_controle/` (um por cena, em repouso, pouco antes da transição de saída) e `ENTREGAS/filme/contato_filme.png`.
+
+## Revisão v4 — fechamento
+- **Sem notas de rodapé:** a pedido do responsável, o filme não exibe mais nenhuma nota cinza de fonte ou natureza do dado. O componente `Fonte` não desenha nada, e as etiquetas "ilustrativo", "simulação offline" e "execução acelerada" foram retiradas. A natureza de cada elemento continua registrada abaixo, em "Integridade do conteúdo animado". Os selos de status que fazem parte da interface do SEEDS (por exemplo "físico não validado") foram mantidos, porque são da aplicação.
+- **Novo nexo antes do Energy Multimodel:** "A primeira plataforma permitiu a simulação *individual* das bancadas, sem conversa entre elas."
+- **Otimizador → EMS:** a frase "Por isso, o escopo foi ampliado ao desenvolvimento de um *otimizador*." fica na tela para leitura. Depois, os ícones das fontes lançam linhas de energia até um núcleo central, que pulsa e cresce até virar o cartão "EMS hierárquico MILP–MPC" da cena seguinte, na mesma posição.
+- **Embarcação:** painel com velocímetro e participação por fonte (FV, PEMFC, bateria), sem números. A embarcação parte, cruza e depois acelera. A demanda segue ~v³, a PEMFC acompanha devagar e a bateria cobre o transitório, por isso a participação da bateria sobe na aceleração. É um perfil ilustrativo, não um resultado de simulação.
+- **Resumo** no lugar de "Entregas e próximos passos": "Cumprimos a meta e fomos *além!*". O cartão da meta diz "Modelos implementados e conversando entre si, permitindo a simulação de sistemas elétricos configuráveis". Seguem as entregas: ENCOM 2º melhor artigo · CIM 1º lugar · PEMFC ModelLab · Energy Multimodel · EMS hierárquico MILP–MPC · SEEDS · TCC 10,0.
+- **C6 nos resultados:** a curva de importação no PCC passa da rodada sem BESS (C6-A `6f164853`) para a rodada com BESS (C6-B `4713c3e1`). As séries são as gravadas, em degrau por intervalo e sem alisamento (`video/src/data/c6_importacao.json`, com os SHA-256 das planilhas de origem). A faixa da ponta tarifária fica destacada, e a diferença (= descarga da bateria, −200 MW na ponta) aparece em violeta. O eixo vertical do mini gráfico começa em 90 % do mínimo da série com BESS, para a diferença ser legível; não há valores no eixo.
 
 ## Revisão v3 — ritmo de leitura e cenas mais orgânicas
 - **Pausas:** cada frase fica na tela o tempo de ser lida. Os nexos passaram de 4 s para 6–7 s, os objetivos ganharam tempo em cada cartão, e a capa passou a 7 s. As pausas sem sentido foram retiradas: na literatura, as três linhas e as colunas entram em fluxo contínuo, e o ModelLab sai da captura mais cedo.
@@ -44,21 +52,22 @@ Ela é lida pelo Remotion (`src/filme/Filme.tsx`) e pelo gerador da trilha.
 | 1 | Capa | 210 | apple | título palavra por palavra, "2026" no gradiente das fontes |
 | 2 | Objetivos | 480 | apple | escopo original em destaque ("por quê?") → encolhe; ampliação (otimizador) em destaque → encolhe; ampliações ao longo do caminho |
 | 3 | O que a literatura oferece | 420 | apple | ampla variedade de modelos FV, eólicos e de redes; alguns de baterias (tema recente); quase nada de PEMFC (empíricos). Foco: modelos implementáveis em simulação, que cresce como protagonista |
-| 4 | Do papel ao ambiente virtual | 560 | apple | blocos de equação (abstratos) → código ilustrativo → embarcação renderizada → ambiente em tela cheia, navegação e fluxo de energia conceitual |
+| 4 | Do papel ao ambiente virtual | 640 | apple | blocos de equação (abstratos) → código ilustrativo → embarcação renderizada → ambiente em tela cheia, navegação, fluxo de energia conceitual, velocímetro e participação por fonte |
 | 5 | De MATLAB/Simulink a Python | 480 | apple | "A implementação passou de MATLAB a Python." + partículas MATLAB → Python; o logotipo voa até a aba do editor; código e curvas geradas |
 | 6 | Nexo | 200 | apple | "Estas implementações geraram resultados e produções positivas. Destacamos:" |
 | 7 | ENCOM | 300 | apple | cartão "2º melhor artigo" destacado |
 | 8 | CIM | 300 | apple | roseta "1º lugar" e reconhecimento ampliado |
 | 9 | Nexo | 190 | apple | "O uso de Python permitiu criar plataformas focadas na experiência do usuário." |
 | 10 | PEMFC ModelLab | 300 | apple | janela em destaque → curvas de polarização, calibração (Motor 1), bancadas virtuais (Motor 2), base: artigo ENCOM |
-| 11 | Energy Multimodel | 760 | cross | o cursor percorre as bancadas; os ícones vão aos cartões do MILP–MPC; frases "simular de forma *individual*" → "por isso… um *otimizador*", e a palavra voa até o título seguinte |
-| 12 | MILP–MPC | 480 | apple | "otimizador" dá lugar ao título "EMS hierárquico MILP–MPC" |
+| 10b | Nexo | 200 | apple | "A primeira plataforma permitiu a simulação individual das bancadas, sem conversa entre elas." |
+| 11 | Energy Multimodel | 720 | cross | o cursor percorre as bancadas; os ícones vão aos cartões do MILP–MPC; "por isso… um *otimizador*"; as fontes se conectam a um núcleo que vira o cartão do EMS |
+| 12 | MILP–MPC | 480 | apple | o cartão do EMS e as conexões já estão no lugar; o restante se monta ao redor |
 | 13 | SEEDS | 370 | apple | "Para permitir que as fontes conversem entre si, integrando os modelos físicos e o otimizador, foi desenvolvido o [logotipo]" → o logotipo cresce até o slide |
 | 14–16 | SEEDS: configurar, Partitura, análise | 330 / 330 / 300 | cross / cross / apple | sem alteração |
 | 17 | Nexo | 190 | apple | "O desenvolvimento do SEEDS tornou-se o meu Trabalho de Conclusão de Curso." |
 | 18 | TCC | 270 | apple | odômetro 10,0 |
-| 19 | Resultados | 360 | apple | C1–C6 |
-| 20 | Perspectivas | 270 | apple | entregas e próximos passos |
+| 19 | Resultados | 420 | apple | C1–C6; no C6, a importação sem BESS passa a com BESS (séries gravadas) |
+| 20 | Resumo | 480 | apple | "Cumprimos a meta e fomos além!", cartão da meta e sete entregas |
 | 21 | Encerramento | 300 | — | fade para preto |
 
 **Transições** (`Filme.tsx`):

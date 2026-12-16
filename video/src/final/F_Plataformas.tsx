@@ -46,7 +46,7 @@ export const F09_MILP: React.FC<{ film?: boolean }> = ({ film = false }) => {
   const core = { x: 640, y: 380, w: 320, h: 300 };
   const cy = core.y + core.h / 2;
   const HX = 1020;
-  const wire = prog(f, 20, 56);
+  const wire = film ? 1 : prog(f, 20, 56);
   const objs = [
     { i: Home, l: "Atendimento à demanda" },
     { i: ShieldCheck, l: "Restrições operacionais" },
@@ -55,12 +55,7 @@ export const F09_MILP: React.FC<{ film?: boolean }> = ({ film = false }) => {
   ];
   return (
     <Stage t={TC}>
-      <HeadC n="05" cap="Gerenciamento energético" title="EMS hierárquico MILP–MPC" sub="das bancadas a recursos coordenados" d={film ? 22 : 0} />
-      {film && f < 40 && (
-        <div style={{ position: "absolute", left: M, top: 104, whiteSpace: "nowrap", fontFamily: TC.font.display, fontSize: 52, fontWeight: 780, letterSpacing: "-0.035em", lineHeight: 1.1 }}>
-          <Words text="*otimizador*" d={-40} hl={TC.accent} out={20} />
-        </div>
-      )}
+      <HeadC n="05" cap="Gerenciamento energético" title="EMS hierárquico MILP–MPC" sub="das bancadas a recursos coordenados" d={film ? 8 : 0} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {RECS.map((r, i) => {
           const y = Y0 + i * (RH + RG) + RH / 2, x1 = M + RW, x2 = core.x;
@@ -80,7 +75,7 @@ export const F09_MILP: React.FC<{ film?: boolean }> = ({ film = false }) => {
           </div>
         </Widget>
       ))}
-      <Widget x={core.x} y={core.y} w={core.w} h={core.h} d={18} bg={TC.accent} pad={34}>
+      <Widget x={core.x} y={core.y} w={core.w} h={core.h} d={film ? -60 : 18} bg={TC.accent} pad={34}>
         <Tile icon={Cpu} size={62} color="#fff" bg="rgba(255,255,255,0.14)" />
         <div style={{ fontFamily: TC.font.display, fontSize: 30, fontWeight: 780, letterSpacing: "-0.025em", color: "#fff", marginTop: 26, lineHeight: 1.1 }}>EMS hierárquico</div>
         <div style={{ fontFamily: TC.font.display, fontSize: 30, fontWeight: 780, letterSpacing: "-0.025em", color: "rgba(255,255,255,0.62)", lineHeight: 1.1 }}>MILP–MPC</div>
@@ -171,7 +166,6 @@ const Horizonte: React.FC<{ W: number }> = ({ W }) => {
             </div>
           ))}
           <div style={{ flex: 1 }} />
-          <Label t={TC} size={14} color={TC.ink3}>proporções ilustrativas</Label>
         </div>
       </Row>
     </div>

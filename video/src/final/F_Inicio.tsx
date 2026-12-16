@@ -283,9 +283,6 @@ export const F03_Literatura: React.FC = () => {
           <Words text="Modelos que possam ser *implementados* em um ambiente de simulação." d={FOCO + 10} st={2.6} hl={GRAD} />
         </div>
       </AbsoluteFill>
-      <Label t={t} size={15} color={t.ink3} style={{ position: "absolute", left: X0, bottom: 44, opacity: Math.min(1, Math.max(0, (f - 200) / 30)) * (1 - 0.5 * foco) }}>
-        Representação qualitativa · sem contagem de publicações · curvas típicas sem escala
-      </Label>
     </Stage>
   );
 };

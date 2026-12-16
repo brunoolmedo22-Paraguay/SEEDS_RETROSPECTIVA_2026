@@ -6,7 +6,7 @@ Saída padrão: video/public/audio/trilha_filme.wav (48 kHz, estéreo, 16 bits).
 
 Lê video/src/filme/timeline.json — a mesma fonte de tempos que o Remotion usa — e gera:
   · colchão harmônico em Ré lídio (Dmaj9 → Bm9 → Gmaj7♯11 → Aadd9), dois compassos por acorde, 100 BPM;
-  · arpejo de "plucks" (colcheias) da abertura até as perspectivas, mais brilhante nas plataformas;
+  · arpejo de "plucks" (colcheias) da abertura até o resumo, mais brilhante nas plataformas;
   · pulso grave + baixo + marcação leve das plataformas (Energy Multimodel) até a análise do SEEDS;
     respiro no TCC; pulso leve nos resultados; resolução no encerramento;
   · efeitos de interface sincronizados: whoosh em cada transição, cliques do cursor, ticks, digitação,
@@ -140,7 +140,7 @@ KICK = kick()
 hat_n = int(0.05 * SR)
 p0, p1 = START["em"] + 40, START["tcc"] - 6
 g_kick = curve([(p0 - 1, 0), (p0, 0.36), (START["analise"] + 200, 0.36), (p1, 0.0), (START["resultados"] + 30, 0.0),
-                (START["resultados"] + 31, 0.22), (START["perspectivas"] + 200, 0.22), (START["encerramento"], 0.0)])
+                (START["resultados"] + 31, 0.22), (START["resumo"] + 200, 0.22), (START["encerramento"], 0.0)])
 k = int(np.ceil(p0 / FPS / BEAT))
 while k * BEAT * FPS < START["encerramento"]:
     t0 = k * BEAT; s = int(t0 * SR); g = g_kick[min(s, N - 1)]

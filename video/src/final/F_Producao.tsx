@@ -71,9 +71,6 @@ export const F05_ENCOM: React.FC = () => {
       <div style={{ position: "absolute", left: 900, top: 448, opacity: Math.min(1, c2 * 1.5), transform: `translateY(${(1 - c2) * 50}px)` }}>
         <Paper src="img/divulgacao/encom_slide_curvas.png" w={880} ratio={0.5625} rot={-1.2} elev={1.2} />
       </div>
-      <Label t={TB} size={15} color={TB.ink3} style={{ position: "absolute", right: M, bottom: 30, opacity: Math.min(1, f / fps) }}>
-        Slides da apresentação oficial · curvas de polarização: modelo implementado × referência
-      </Label>
     </Stage>
   );
 };
@@ -159,7 +156,6 @@ export const F06_CIM: React.FC = () => {
               </div>
             </div>
           </div>
-          <Label t={t} size={13} color={t.ink3} style={{ marginTop: 12 }}>Fonte: resumo do artigo publicado no CIM 2026 (M1 irradiância · M2 PVWatts · M3 Huld/PVGIS · M4 um diodo)</Label>
         </Card>
       </div>
     </Stage>

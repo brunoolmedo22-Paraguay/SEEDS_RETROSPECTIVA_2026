@@ -57,9 +57,9 @@ export const RuleB: React.FC<{ x: number; y: number; h: number; d?: number; colo
 };
 
 /** Nota de fonte/natureza do dado (sempre presente quando há números ou curvas). */
-export const Fonte: React.FC<{ t: Tokens; children: React.ReactNode; style?: React.CSSProperties; right?: boolean }> = ({ t, children, style, right }) => (
-  <Label t={t} size={15} color={t.ink3} style={{ position: "absolute", bottom: 40, ...(right ? { right: M } : { left: M }), ...style }}>{children}</Label>
-);
+// Retirada a pedido do responsável (revisão v4): o filme não exibe notas de fonte no rodapé.
+// A natureza de cada dado (simulação, ilustração, fonte) continua documentada em docs/FILME.md.
+export const Fonte: React.FC<{ t: Tokens; children: React.ReactNode; style?: React.CSSProperties; right?: boolean }> = () => null;
 
 /* ------------------------------------------------------------------ Janela do SEEDS (reconstrução vetorial) */
 // Coerente com a aplicação real: fundo cinza-claro, trilho lateral de ícones com item ativo em pílula preta,
