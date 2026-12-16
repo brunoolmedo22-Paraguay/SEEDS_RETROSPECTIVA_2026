@@ -9,6 +9,7 @@ import { A_Encerramento, A_MILP, A_CIM, A_ENCOM } from "./frames/AExtras";
 import { FINAL } from "./final";
 import { Filme, FILME_TOTAL } from "./filme/Filme";
 import { durDoStill } from "./filme/timeline";
+import { PropAssinatura, PropCapa } from "./propostas/Propostas";
 
 ensureFonts();
 
@@ -29,6 +30,9 @@ export const RemotionRoot: React.FC = () => (
     {FINAL.map(([id, C]) => (
       <Composition key={id} id={id} component={C} durationInFrames={durDoStill(id)} fps={FPS} width={W} height={H} />
     ))}
+    {/* propostas para aprovação (assinatura e capa) */}
+    <Composition id="Prop-Assinatura" component={PropAssinatura} durationInFrames={7410} fps={FPS} width={W} height={H} defaultProps={{ v: "limpo" as const }} />
+    <Composition id="Prop-Capa" component={PropCapa} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{ nomeV: 1 }} />
     {FRAMES.map(([id, C]) => (
       <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />
     ))}

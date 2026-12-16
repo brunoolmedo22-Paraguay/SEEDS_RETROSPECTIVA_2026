@@ -10,16 +10,31 @@ import { Overline, Label, Body } from "../design/Type";
 import { ResIcon, Tile } from "../design/Icons";
 import { Pill, Glass } from "../design/Surface";
 import { LogoRow } from "../design/Logos";
-import { enter, sp, mix } from "../design/motion";
+import { enter, sp, mix, prog } from "../design/motion";
 import { TXT } from "../content";
 import { TA, TB, TC, M, useE, Widget, HeadC, RuleB, Fonte } from "./kit";
 import { Words, GRAD, gradText, place } from "./motion2";
 import { Glyph, Tech } from "./Glyphs";
 
 /* ================================================================== 01 · Capa (A) — 7 s */
-export const F01_Capa: React.FC = () => {
+/** Nome em destaque: entra em preto e ganha a cor do gradiente da esquerda para a direita, crescendo levemente. */
+const NomeCor: React.FC<{ size: number; d: number; weight?: number }> = ({ size, d, weight = 740 }) => {
+  const { e, f } = useE();
+  const k = e(d, "smooth");
+  const p = prog(f, d + 26, d + 74, (x) => x * x * (3 - 2 * x));
+  const st: React.CSSProperties = { fontFamily: TA.font.display, fontSize: size, fontWeight: weight, letterSpacing: "-0.035em", lineHeight: 1.08, whiteSpace: "nowrap" };
+  return (
+    <div style={{ position: "relative", display: "inline-block", opacity: Math.min(1, k * 1.4), transform: `translateY(${(1 - k) * 24}px) scale(${0.92 + 0.08 * (0.4 * k + 0.6 * p)})`, filter: k < 1 ? `blur(${(1 - k) * 10}px)` : undefined }}>
+      <div style={{ ...st, color: TA.ink }}>{TXT.nome}</div>
+      <div style={{ ...st, ...gradText(GRAD), position: "absolute", inset: 0, clipPath: `inset(-20% ${(1 - p) * 100}% -20% 0)` }}>{TXT.nome}</div>
+    </div>
+  );
+};
+
+export const F01_Capa: React.FC<{ nomeV?: number }> = ({ nomeV = 0 }) => {
   const { e, f } = useE();
   const t = TA;
+  if (nomeV) return <CapaNome v={nomeV} />;
   return (
     <Stage t={t}>
       <AbsoluteFill style={{ alignItems: "center", textAlign: "center" }}>
@@ -42,6 +57,48 @@ export const F01_Capa: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 70, display: "flex", justifyContent: "center", ...enter(e(28), 20, 8) }}>
         <Glass t={t} r={40} thick style={{ padding: "16px 26px" }}>
           <LogoRow t={t} variant="bare" bw={262} bh={160} gap={6} fill={0.74} reveal={[0, 1, 2, 3, 4, 5].map((i) => e(30 + i * 2.5))} />
+        </Glass>
+      </div>
+    </Stage>
+  );
+};
+
+/** Variantes da capa com o nome em destaque (propostas v5). */
+const CapaNome: React.FC<{ v: number }> = ({ v }) => {
+  const { e, f } = useE();
+  const t = TA;
+  const big = v === 2;
+  const ano = (
+    <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", padding: "0.06em 0.04em 0.16em", margin: "-0.06em -0.04em -0.16em" }}>
+      <span style={{ display: "inline-block", ...gradText(GRAD), backgroundSize: "220% 100%", backgroundPosition: `${mix(100, 0, Math.min(1, f / 110))}% 0`, transform: `translateY(${(1 - e(14, "smooth")) * 105}%)` }}>{TXT.ano}</span>
+    </span>
+  );
+  return (
+    <Stage t={t}>
+      <AbsoluteFill style={{ alignItems: "center", textAlign: "center" }}>
+        <Overline t={t} style={{ marginTop: big ? 150 : 170, ...enter(e(0)) }}>{TXT.time} · {TXT.projeto}</Overline>
+        <div style={{ fontFamily: t.font.display, fontSize: big ? 88 : 100, fontWeight: 700, letterSpacing: "-0.045em", lineHeight: 1.04, color: t.ink, marginTop: 26 }}>
+          <Words text="Retrospectiva de" d={3} st={3} />
+          {big ? " " : <br />}
+          <Words text="desenvolvimentos" d={9} st={3} />{" "}{ano}
+        </div>
+        {big ? (
+          <>
+            <div style={{ marginTop: 46 }}><NomeCor size={92} d={22} weight={780} /></div>
+            <Body t={t} size={24} style={{ marginTop: 30, maxWidth: 1180, ...enter(e(40)) }}>{TXT.tituloProjeto}</Body>
+            <div style={{ fontSize: 22, fontWeight: 450, color: t.ink2, marginTop: 14, ...enter(e(46)) }}>{TXT.cnpq}</div>
+          </>
+        ) : (
+          <>
+            <Body t={t} size={24} style={{ marginTop: 30, maxWidth: 1180, ...enter(e(20)) }}>{TXT.tituloProjeto}</Body>
+            <div style={{ marginTop: 34 }}><NomeCor size={60} d={24} /></div>
+            <div style={{ fontSize: 22, fontWeight: 450, color: t.ink2, marginTop: 12, ...enter(e(34)) }}>{TXT.cnpq}</div>
+          </>
+        )}
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 60, display: "flex", justifyContent: "center", ...enter(e(28), 20, 8) }}>
+        <Glass t={t} r={40} thick style={{ padding: "14px 24px" }}>
+          <LogoRow t={t} variant="bare" bw={big ? 220 : 236} bh={big ? 130 : 140} gap={6} fill={0.74} reveal={[0, 1, 2, 3, 4, 5].map((i) => e(30 + i * 2.5))} />
         </Glass>
       </div>
     </Stage>
