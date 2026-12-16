@@ -1,0 +1,11 @@
+# Missão: retrospectiva técnica animada 2026
+Você é responsável pela direção artística e execução audiovisual. A direção de conteúdo está aprovada. Surpreenda-nos.
+
+- Leia integralmente os arquivos de DIRECAO e consulte os materiais do ACERVO antes de produzir. A sequência de oito blocos é obrigatória; os frames, layouts, paletas, fontes, efeitos, tempos e composição são referências, não restrições.
+- Vídeo integralmente animado, em português, gerencial, técnico, direto. Sem fotos de pessoas, reuniões, congressos ou defesa; sem certificados, comprovantes, slides estáticos convencionais, romantização, equacionamento ou cronologia mensal. Sem narração obrigatória. A música, se utilizada, deve ter licença apropriada.
+- Usar SEEDS (sem 2) no conteúdo público, ainda que os caminhos históricos contenham SEEDS2. Energy Multimodel é a primeira plataforma. TCC e nota 10,0 apenas no final do bloco SEEDS.
+- Use logos oficiais, artigos reais e fatos confirmados. Códigos ilustrativos são livres e não devem expor código-fonte. Curvas ilustrativas podem ser sintéticas e sem escala exata, mas não devem parecer dados publicados ou desempenho validado. Se apresentar resultados concretos, usar os dados reais e distinguir simulação de operação física. Não inventar bibliometria, premiação, certificado, validação, atribuição ou métrica.
+- Preferir uma janela de software com navegação animada entre abas; não mosaico permanente de quatro janelas. As interfaces podem ser simplificadas, mas coerentes com a aplicação verdadeira.
+- Trabalhe em branch própria, commits incrementais e PR. Preserve todos os repositórios de origem; não modifique nem publique código científico. Documente limitações e materiais não disponíveis.
+- Proposta de fluxo: (1) inventário e prova de conceito; (2) aprovação artística; (3) animatic completo; (4) produção; (5) revisão factual e visual, render e entrega. Não aguarde aprovação de cada cena após aprovação artística, salvo alteração substancial de conteúdo.
+- Entregue arquivos fonte Remotion, instruções reproduzíveis, MP4 1920×1080, 30 fps de referência, e frames de controle. Duração desejada perto de 3 min, flexível. Não depender de arquivos temporários do ambiente de nuvem para a entrega.

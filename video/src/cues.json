@@ -1,0 +1,110 @@
+{
+  "_doc": "Marcações (frames @30 fps) da prova de conceito. Fonte única para a animação (TS) e para a trilha sintetizada (FERRAMENTAS/gerar_trilha.py).",
+  "fps": 30,
+  "total": 690,
+  "capa": {
+    "from": 0,
+    "dur": 214
+  },
+  "em": {
+    "from": 196,
+    "dur": 262,
+    "tabs": [
+      22,
+      66,
+      110,
+      154,
+      198
+    ]
+  },
+  "integ": {
+    "from": 440,
+    "dur": 250
+  },
+  "hits": [
+    {
+      "f": 0,
+      "tipo": "swell"
+    },
+    {
+      "f": 14,
+      "tipo": "type"
+    },
+    {
+      "f": 92,
+      "tipo": "soft"
+    },
+    {
+      "f": 150,
+      "tipo": "rise"
+    },
+    {
+      "f": 196,
+      "tipo": "whoosh"
+    },
+    {
+      "f": 262,
+      "tipo": "click"
+    },
+    {
+      "f": 306,
+      "tipo": "click"
+    },
+    {
+      "f": 350,
+      "tipo": "click"
+    },
+    {
+      "f": 394,
+      "tipo": "click"
+    },
+    {
+      "f": 440,
+      "tipo": "whoosh"
+    },
+    {
+      "f": 484,
+      "tipo": "pluck"
+    },
+    {
+      "f": 490,
+      "tipo": "pluck"
+    },
+    {
+      "f": 496,
+      "tipo": "pluck"
+    },
+    {
+      "f": 502,
+      "tipo": "pluck"
+    },
+    {
+      "f": 508,
+      "tipo": "pluck"
+    },
+    {
+      "f": 530,
+      "tipo": "tick"
+    },
+    {
+      "f": 548,
+      "tipo": "tick"
+    },
+    {
+      "f": 566,
+      "tipo": "tick"
+    },
+    {
+      "f": 584,
+      "tipo": "tick"
+    },
+    {
+      "f": 602,
+      "tipo": "tick"
+    },
+    {
+      "f": 618,
+      "tipo": "bloom"
+    }
+  ]
+}

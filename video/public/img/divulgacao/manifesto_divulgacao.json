@@ -1,0 +1,67 @@
+[
+  {
+    "arquivo": "img/divulgacao/tcc_capa.png",
+    "origem": "ACERVO/07_SEEDS_E_TCC/TCC_BRUNO_OLMEDO_COMPLETO.pdf",
+    "nota": "capa do TCC (página 1)",
+    "sha256": "452fb510c8b905ea431ebc2c0e036f9e0c54bf149a764d079cbee3a18ba7b1f7",
+    "pagina": 1
+  },
+  {
+    "arquivo": "img/divulgacao/encom_logo.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf",
+    "nota": "logotipo ENCOM (identidade do congresso)",
+    "sha256": "2c5f7399e3fe1f338bbcc06a308f89c02fd428f5b424cbd9004938a186d28387",
+    "pagina": 1
+  },
+  {
+    "arquivo": "img/divulgacao/encom_slide_titulo.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf",
+    "nota": "apresentação ENCOM, slide 1 (título)",
+    "sha256": "e0f038b1d7ad03a0e8143ec7662fe4890461681db6b1f028b5e917dd363af37c",
+    "pagina": 1
+  },
+  {
+    "arquivo": "img/divulgacao/encom_slide_curvas.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/ENCOM26_BRUNO_M_O_CHAVEZ_PEMFC.pdf",
+    "nota": "apresentação ENCOM, slide 8 (curvas de polarização: modelo × referência)",
+    "sha256": "e477a99e9b012db0bbf4342829e20b27c2ec12ac7bf3302c8fb1ea9b6bab02aa",
+    "pagina": 8
+  },
+  {
+    "arquivo": "img/divulgacao/cim_artigo_p1.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/Olmedo_EnergiaSostenibleYEficienciaEnergetica_CIMUCAP2026.pdf",
+    "nota": "artigo CIM26, página 1",
+    "sha256": "305478b46d801ddaf80ec45685f602615a1ca9fbc5a2b95d698f6341a64c6324",
+    "pagina": 1
+  },
+  {
+    "arquivo": "img/divulgacao/cim26_emblema.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/CIM26_branding.png",
+    "nota": "emblema CIM26 (recorte da identidade oficial)",
+    "sha256": "6e45808c1abd0565ce9d970052f7ef410964f2b97cb49515e7384db6ca3daa80",
+    "recorte": [
+      40,
+      44,
+      160,
+      170
+    ]
+  },
+  {
+    "arquivo": "img/divulgacao/cim26_palavra.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/CIM26_branding.png",
+    "nota": "palavra cim26 (recorte da identidade oficial)",
+    "sha256": "23d5c721860b71dc236fce3be838bbd811262c4c49f239494e585ff4c2edd996",
+    "recorte": [
+      200,
+      52,
+      585,
+      166
+    ]
+  },
+  {
+    "arquivo": "img/divulgacao/modellab_v050.png",
+    "origem": "ACERVO/04_MODELOS_E_ARTIGOS/PEMFC_ModelLab_v0.5.0.png",
+    "nota": "captura real do PEMFC ModelLab v0.5.0 (referência de conteúdo)",
+    "sha256": "bcc1b1bf06393664574b947aca9de51d628d06df4beb7f1fed9369cd282a7b5b"
+  }
+]

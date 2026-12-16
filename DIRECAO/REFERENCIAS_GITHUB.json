@@ -1,0 +1,260 @@
+[
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/01_CEAR.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/01_CEAR.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/02_Programa_verde.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/02_Programa_verde.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/03_LACA.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/03_LACA.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/04_GPEnSE.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/04_GPEnSE.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/05_UFPB.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/05_UFPB.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/06_UNILA.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/06_UNILA.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/LEIA.txt",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/LEIA.txt"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logo_oficial/SEEDS_logo_oficial.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/SEEDS_logo_oficial.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "video/public/logo/oficial/emblema.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logo_partes/emblema.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "video/public/logo/oficial/palavra.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logo_partes/palavra.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-solar-comparison-three-models.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-solar-comparison-three-models.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-battery-2rc-result-tablet.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-battery-2rc-result-tablet.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-wind-result-tablet.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-wind-result-tablet.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-h2-result.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-h2-result.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-thermal-result.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-thermal-result.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2a_01_gestor_barra_expandida.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2a_01_gestor_barra_expandida.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2a_02_microrrede_barra_expandida.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2a_02_microrrede_barra_expandida.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2b_02_planta_selecao.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2b_02_planta_selecao.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2b_05_catalogo.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2b_05_catalogo.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2d_01_folha_estado_inicial.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2d_01_folha_estado_inicial.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2d_02_folha_execucao.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2d_02_folha_execucao.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/fin_05_caderno_indicadores.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/fin_05_caderno_indicadores.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/fin_06_folha_execucao_regua.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/fin_06_folha_execucao_regua.jpg"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_operacao_claro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_operacao_claro.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_operacao_escuro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_operacao_escuro.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_carga_liquida_claro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_carga_liquida_claro.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_relatorio_pdf_operacao.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_relatorio_pdf_operacao.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/01_visao_geral_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/01_visao_geral_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/02_operacao_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/02_operacao_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/03_explorador_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/03_explorador_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/06_ems_desempenho_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/06_ems_desempenho_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/07_relatorios_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/07_relatorios_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/08_estudo_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/08_estudo_1920.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C4_1_resumo_computacional.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C4_1_resumo_computacional.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C4_4_convergencia_real.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C4_4_convergencia_real.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C5_1_resumo_computacional.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C5_1_resumo_computacional.png"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "seeds2/exemplos/C4_Carga_CT046_Solar_Bateria_Rede.seeds2snapshot.zip",
+    "destination": "ACERVO/08_RESULTADOS/C4_Carga_CT046_Solar_Bateria_Rede.seeds2snapshot.zip"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "seeds2/exemplos/C5_EMB_H2_120_Embarcacao_hibrida.seeds2snapshot.zip",
+    "destination": "ACERVO/08_RESULTADOS/C5_EMB_H2_120_Embarcacao_hibrida.seeds2snapshot.zip"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_parametros_validados.json",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_parametros_validados.json"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_demanda_SIN_escalada_100_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_demanda_SIN_escalada_100_96x15min.csv"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_tarifa_final_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_tarifa_final_96x15min.csv"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_clima_C4_Foz_2026-10-02_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_clima_C4_Foz_2026-10-02_96x15min.csv"
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "docs/FILME_v11.md",
+    "destination": "ACERVO/08_RESULTADOS/C6/FILME_v11.md"
+  }
+]

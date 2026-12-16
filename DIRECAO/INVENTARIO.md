@@ -1,0 +1,8 @@
+# Acervo e recuperação
+Incluídos fisicamente: matriz de resultados, dois relatórios semanais, artigo e apresentação do ENCOM, artigo do CIM, TCC e slides da defesa, captura real do ModelLab e branding do CIM (10 arquivos). A proposta original foi localizada mas não incluída integralmente por não ser necessária e poder conter dados de terceiros. Não há necessidade de fotos/certificados.
+
+Referências externas: caminhos localizados via árvores GitHub; o manifesto JSON lista os arquivos selecionados. As imagens do repositório ainda não foram copiadas para este pacote devido à indisponibilidade de acesso de rede no ambiente de preparação. Execute o recuperador, valide os downloads e confira visualmente antes do uso. `main` no repositório atual é referência móvel: registre o commit efetivamente utilizado. Capturas de bancadas podem representar versão posterior à Energy Multimodel original; se necessário recuperar histórico ou reconstruir de forma ilustrativa. Não substituir marcas originais por desenhos.
+
+Infraestrutura audiovisual anterior: https://github.com/brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO/tree/claude/storyboard-prototipo (commit cdfffa45d637fa0917420acce974b7dd8f19a0d5). Consultar `video/`, `ferramentas/`, `.agents/skills/remotion-best-practices/`, `docs/FILME_v11.md`. Reusar processo e componentes quando úteis, não a estética obrigatoriamente. Não copiar código-fonte da plataforma para a retrospectiva.
+
+Plano individual: https://drive.google.com/file/d/1jVpAN_KWCPgV3w0mmfBROYBomrPSCj3M/view. Relatórios semanais: https://drive.google.com/drive/folders/1vWLkWPtCJIO0_9gYdQ83ZT9usvz4il1m. Links constam da matriz, não são dependência obrigatória do vídeo. O material suficiente já está no pacote e manifesto.

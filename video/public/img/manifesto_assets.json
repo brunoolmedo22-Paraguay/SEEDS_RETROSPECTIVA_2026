@@ -1,0 +1,157 @@
+[
+  {
+    "arquivo": "img/logos/01_CEAR.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/01_CEAR.png",
+    "sha256_origem": "526b6f2a9f0ad1bda8044428acfe350296c34edce0166f9f89592bbbbe11ee3f",
+    "recorte_px": [
+      18,
+      0,
+      163,
+      137
+    ],
+    "tamanho": [
+      145,
+      137
+    ],
+    "nota": "logotipo original; só margens transparentes recortadas"
+  },
+  {
+    "arquivo": "img/logos/02_Programa_verde.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/02_Programa_verde.png",
+    "sha256_origem": "769ac1dc0c6f62e2f2345921872fde2e0c6207a07f57c7b056e6ef4c36ffd726",
+    "recorte_px": [
+      37,
+      12,
+      260,
+      91
+    ],
+    "tamanho": [
+      223,
+      79
+    ],
+    "nota": "logotipo original; só margens transparentes recortadas"
+  },
+  {
+    "arquivo": "img/logos/03_LACA.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/03_LACA.png",
+    "sha256_origem": "f679cf31c8a65fc5797cc227b4635c148a79ca56f6331cc0887180e7becf89d0",
+    "recorte_px": [
+      0,
+      0,
+      221,
+      63
+    ],
+    "tamanho": [
+      221,
+      63
+    ],
+    "nota": "logotipo original; só margens transparentes recortadas"
+  },
+  {
+    "arquivo": "img/logos/04_GPEnSE.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/04_GPEnSE.png",
+    "sha256_origem": "94d20ff4bb1b5e69816c9304237882061e471bee81afceae8aea3ebcd906100c",
+    "recorte_px": [
+      104,
+      14,
+      254,
+      164
+    ],
+    "tamanho": [
+      150,
+      150
+    ],
+    "nota": "logotipo original; só margens transparentes recortadas"
+  },
+  {
+    "arquivo": "img/logos/06_UNILA.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/06_UNILA.png",
+    "sha256_origem": "d7bb1eeae4c5cf9ea40824b315ade67e05772e032d00b13a02d347b676287795",
+    "recorte_px": [
+      369,
+      296,
+      1159,
+      784
+    ],
+    "tamanho": [
+      790,
+      488
+    ],
+    "nota": "logotipo original; só margens transparentes recortadas"
+  },
+  {
+    "arquivo": "img/logos/05_UFPB.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logos/05_UFPB.png",
+    "sha256_origem": "6a1f807eacf2bb81a49bd811e12cd2a1934d0a7e00889a5588894053fdcd09d6",
+    "recorte_px": [
+      173,
+      7,
+      458,
+      468
+    ],
+    "tamanho": [
+      285,
+      461
+    ],
+    "nota": "logotipo original; margens brancas recortadas"
+  },
+  {
+    "arquivo": "img/seeds/emblema.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logo_partes/emblema.png",
+    "sha256_origem": "827eb2fe69388a58844c6e8bd5ab57eb11d2cd62d8009076cb90b4726e8ae78b",
+    "recorte_px": [
+      0,
+      0,
+      287,
+      309
+    ],
+    "tamanho": [
+      287,
+      309
+    ],
+    "nota": "emblema oficial SEEDS"
+  },
+  {
+    "arquivo": "img/seeds/palavra.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/logo_partes/palavra.png",
+    "sha256_origem": "22f685ceab290213693e234dbd304c0912bd6808649cae265475e64e034267f2",
+    "recorte_px": [
+      0,
+      0,
+      671,
+      131
+    ],
+    "tamanho": [
+      671,
+      131
+    ],
+    "nota": "palavra oficial SEEDS"
+  },
+  {
+    "arquivo": "img/seeds/SEEDS_logo_oficial.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/SEEDS_logo_oficial.png",
+    "sha256_origem": "74032537b19c851f8f50cd6f7b67bb77204feee1999a832cc0a1e1ad90a2ec04",
+    "recorte_px": null,
+    "tamanho": [
+      1071,
+      352
+    ],
+    "nota": "logo oficial completo"
+  },
+  {
+    "arquivo": "img/seeds/SEEDS_logo_transparente.png",
+    "origem": "ACERVO/01_INSTITUCIONAL/SEEDS_logo_oficial.png",
+    "sha256_origem": "74032537b19c851f8f50cd6f7b67bb77204feee1999a832cc0a1e1ad90a2ec04",
+    "recorte_px": [
+      15,
+      35,
+      1012,
+      346
+    ],
+    "tamanho": [
+      997,
+      311
+    ],
+    "nota": "logo oficial; fundo branco convertido em transparência"
+  }
+]

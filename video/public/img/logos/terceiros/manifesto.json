@@ -1,0 +1,17 @@
+{
+  "_doc": "Logotipos de terceiros usados de forma nominativa (identificam as ferramentas de implementação). Arquivos oficiais, sem modificação.",
+  "arquivos": [
+    {
+      "arquivo": "python.svg",
+      "origem": "https://raw.githubusercontent.com/python/cpython/main/PC/icons/logo.svg",
+      "titular": "Python Software Foundation (marca Python)",
+      "sha256": "29517011c8b56c98377379b5f06bcd4a0ebdba9b0c928d65f87b77b177a69b03"
+    },
+    {
+      "arquivo": "matlab_membrane.png",
+      "origem": "https://raw.githubusercontent.com/mathworks/MATLAB-extension-for-vscode/main/public/L-Membrane_RGB_128x128.png",
+      "titular": "The MathWorks, Inc. (marca MATLAB)",
+      "sha256": "7244dd10bc8ade05ae1f67f43f4c6d17b1c0c69269c3071ba0f5d6782d83fca7"
+    }
+  ]
+}

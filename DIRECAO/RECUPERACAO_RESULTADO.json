@@ -1,0 +1,435 @@
+[
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/01_CEAR.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/01_CEAR.png",
+    "status": "ok",
+    "sha256": "526b6f2a9f0ad1bda8044428acfe350296c34edce0166f9f89592bbbbe11ee3f",
+    "bytes": 22084
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/02_Programa_verde.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/02_Programa_verde.png",
+    "status": "ok",
+    "sha256": "769ac1dc0c6f62e2f2345921872fde2e0c6207a07f57c7b056e6ef4c36ffd726",
+    "bytes": 9054
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/03_LACA.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/03_LACA.png",
+    "status": "ok",
+    "sha256": "f679cf31c8a65fc5797cc227b4635c148a79ca56f6331cc0887180e7becf89d0",
+    "bytes": 15402
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/04_GPEnSE.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/04_GPEnSE.png",
+    "status": "ok",
+    "sha256": "94d20ff4bb1b5e69816c9304237882061e471bee81afceae8aea3ebcd906100c",
+    "bytes": 38201
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/05_UFPB.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/05_UFPB.png",
+    "status": "ok",
+    "sha256": "6a1f807eacf2bb81a49bd811e12cd2a1934d0a7e00889a5588894053fdcd09d6",
+    "bytes": 108944
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/06_UNILA.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/06_UNILA.png",
+    "status": "ok",
+    "sha256": "d7bb1eeae4c5cf9ea40824b315ade67e05772e032d00b13a02d347b676287795",
+    "bytes": 120512
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logos_instituicoes/LEIA.txt",
+    "destination": "ACERVO/01_INSTITUCIONAL/logos/LEIA.txt",
+    "status": "ok",
+    "sha256": "0c7b5b2b2e2e2b80434b47c6b258cc0f6802c5a8574933672f67bc1e6673aab5",
+    "bytes": 965
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/logo_oficial/SEEDS_logo_oficial.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/SEEDS_logo_oficial.png",
+    "status": "ok",
+    "sha256": "74032537b19c851f8f50cd6f7b67bb77204feee1999a832cc0a1e1ad90a2ec04",
+    "bytes": 318295
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "video/public/logo/oficial/emblema.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logo_partes/emblema.png",
+    "status": "ok",
+    "sha256": "827eb2fe69388a58844c6e8bd5ab57eb11d2cd62d8009076cb90b4726e8ae78b",
+    "bytes": 81415
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "video/public/logo/oficial/palavra.png",
+    "destination": "ACERVO/01_INSTITUCIONAL/logo_partes/palavra.png",
+    "status": "ok",
+    "sha256": "22f685ceab290213693e234dbd304c0912bd6808649cae265475e64e034267f2",
+    "bytes": 62426
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-solar-comparison-three-models.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-solar-comparison-three-models.png",
+    "status": "ok",
+    "sha256": "f6fe35ce4571f9f70e176d39f73730deb9e5e49f4729e7de1bc0973782078eae",
+    "bytes": 183356
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-battery-2rc-result-tablet.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-battery-2rc-result-tablet.png",
+    "status": "ok",
+    "sha256": "928bd92ba033937d7fe127c86c58f8a84c4e05ac7fe33be7903565db35d11584",
+    "bytes": 159505
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-wind-result-tablet.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-wind-result-tablet.png",
+    "status": "ok",
+    "sha256": "26490234c0ed0bfdc59c58478d44bad627a8c7df9e6d171b4eda0a34cfaee8c4",
+    "bytes": 204997
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-h2-result.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-h2-result.png",
+    "status": "ok",
+    "sha256": "02aca0ec854b5e5def3fc5d4951b2302ecd1a844e0fdfa5ca9396d977171976b",
+    "bytes": 171486
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/EnergyMultimodelv1.5",
+    "ref": "507a4bd598bf07cad62b78f038a32e8b96201780",
+    "path": "docs/estabilizacao/evidencias/capturas/benches-thermal-result.png",
+    "destination": "ACERVO/05_ENERGY_MULTIMODEL/benches-thermal-result.png",
+    "status": "ok",
+    "sha256": "035f1a43f931e6f0b134ee7b4fe2e11c3262286afeadd0f3864bb4db8b6b239b",
+    "bytes": 218947
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2a_01_gestor_barra_expandida.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2a_01_gestor_barra_expandida.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "de5a9be366cd29341a0938c6807e09d71cf5e2a9ae426cd47aab9c6d60943c98",
+    "bytes": 77778
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2a_02_microrrede_barra_expandida.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2a_02_microrrede_barra_expandida.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "c50715fc629fafe1a468f9bb3edd4d152c721c602b2152b8afb000bc2e0706be",
+    "bytes": 94775
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2b_02_planta_selecao.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2b_02_planta_selecao.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "97c0c0824a228269f939c6897c61a536f1254257d1f7dbc8258d54ad362462fc",
+    "bytes": 77348
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2b_05_catalogo.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2b_05_catalogo.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "f3d0f845d0e4f6bf66f02d7c6f37f2f3280a871db8adeca100ff7f117c366181",
+    "bytes": 88677
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2d_01_folha_estado_inicial.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2d_01_folha_estado_inicial.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "d4e5ebc9f95fa8264df607a2e91280c2681f5c711ab7e5f00afdd00a9f28299c",
+    "bytes": 74525
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/b2d_02_folha_execucao.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/b2d_02_folha_execucao.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "0ec3cbf197bc471c0f913d525e8dbaa7c4d1ec1f29cd983551fc419eb6d538a5",
+    "bytes": 90904
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/fin_05_caderno_indicadores.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/fin_05_caderno_indicadores.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "d33188c25b3d59d2e7abccfd5af819a1dd5b7af1fe892f24fccccab8ff93661f",
+    "bytes": 126366
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencia_3db/capturas/fin_06_folha_execucao_regua.jpg",
+    "destination": "ACERVO/07_SEEDS_E_TCC/gestor/fin_06_folha_execucao_regua.jpg",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "958be5d1e6c2b814df5bc3708fec979df12ff77cd976499e8e72ab0e9adad164",
+    "bytes": 153576
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_operacao_claro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_operacao_claro.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "e8e8e856906eeaaf4a697e19cc3abbd3c0c4035e35b2a70cab31695964eb8648",
+    "bytes": 210129
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_operacao_escuro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_operacao_escuro.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "23c321d34bcf68dd93b0b04affabc07b5970c83e638f0e91c371e0281d518f1a",
+    "bytes": 198257
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_carga_liquida_claro.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_carga_liquida_claro.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "661e5792116808771f2968611f7a49336bd38b6fc83e04aa8be5ef9ef0755a58",
+    "bytes": 218522
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/UI_VISUAL_01/c4_relatorio_pdf_operacao.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/resultados/c4_relatorio_pdf_operacao.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "75dfb5892bf8db3893dbeeaa65dee2c9d71fb8d4acd2ffbebd977c9dca5812f5",
+    "bytes": 177140
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/01_visao_geral_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/01_visao_geral_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "5482491d388a4d25c1cd5dd8edefff90d6fcd94414fd3b71beb967902d47064b",
+    "bytes": 140301
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/02_operacao_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/02_operacao_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "280d6e58a0423044ac225e589a163609c50b14922abe19a723a61b2087478aea",
+    "bytes": 134746
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/03_explorador_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/03_explorador_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "0e8da6bf8b21aa4c821b1d9fed45071786dec95adf8ec96f62a743c7505d5c56",
+    "bytes": 152579
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/06_ems_desempenho_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/06_ems_desempenho_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "9ea0dd306330e879bda73e00047982d9dfd1058d88e03edf4468661c6a497202",
+    "bytes": 160569
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/07_relatorios_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/07_relatorios_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "a8d46ae8d87e3e3d0e3ba79decc6ff6d46ac2a69524d1ee94f74bf3e8ac0096e",
+    "bytes": 112251
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/COMPARADOR_01/08_estudo_1920.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/comparador/08_estudo_1920.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "c4d12ad807a4bb9a13aeee27173923a08ae6ee680ade3647e536a45f117c6a72",
+    "bytes": 138046
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C4_1_resumo_computacional.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C4_1_resumo_computacional.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "4eed25d136dc50a5cc051eaf6ca87a69ca85bd77d190b354328ada1c98ec64b6",
+    "bytes": 130384
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C4_4_convergencia_real.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C4_4_convergencia_real.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "14b0d8f8136a6af50b4e6f1956fd4c7dc3fd688f2adf023fcb3f1e1e0748ed31",
+    "bytes": 179348
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "docs/seeds2/evidencias/DESEMPENHO_COMPUTACIONAL_01/capturas_finais/C5_1_resumo_computacional.png",
+    "destination": "ACERVO/07_SEEDS_E_TCC/desempenho/C5_1_resumo_computacional.png",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "ebd132a3d95a4864f5ffe2b33aedd9b2fc4620a17a1a4b09d90e32e2f1ca7f98",
+    "bytes": 129518
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "seeds2/exemplos/C4_Carga_CT046_Solar_Bateria_Rede.seeds2snapshot.zip",
+    "destination": "ACERVO/08_RESULTADOS/C4_Carga_CT046_Solar_Bateria_Rede.seeds2snapshot.zip",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "aa0f3c68ee6bd66afbb3b901b83d07a08089ed8a70109195fdc76ea0ca5a9bfd",
+    "bytes": 15801397
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS_Energy_multimodel",
+    "ref": "main",
+    "path": "seeds2/exemplos/C5_EMB_H2_120_Embarcacao_hibrida.seeds2snapshot.zip",
+    "destination": "ACERVO/08_RESULTADOS/C5_EMB_H2_120_Embarcacao_hibrida.seeds2snapshot.zip",
+    "status": "ok",
+    "via": "git clone esparso",
+    "commit": "ce5cc33240901550895cd8448c0e0e4861ea823e",
+    "sha256": "f68fe983ca7359298181e163769604863b40f4ffe6576e05fc4fe330cb7ac047",
+    "bytes": 905865
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_parametros_validados.json",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_parametros_validados.json",
+    "status": "ok",
+    "sha256": "cdfdd669cb3a02549d2ad9d70f65c768cdada49680b933ae0d04638ed82b8a82",
+    "bytes": 1584
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_demanda_SIN_escalada_100_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_demanda_SIN_escalada_100_96x15min.csv",
+    "status": "ok",
+    "sha256": "b57295f1eea34d681868268cc21a8102698c7d692ed236497954a3e719575923",
+    "bytes": 3009
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_tarifa_final_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_tarifa_final_96x15min.csv",
+    "status": "ok",
+    "sha256": "acf2773dfb7bdf6caacefe258887346ec041d3e853f38239dbad328a8d172083",
+    "bytes": 2427
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "assets/dados/C6_clima_C4_Foz_2026-10-02_96x15min.csv",
+    "destination": "ACERVO/08_RESULTADOS/C6/C6_clima_C4_Foz_2026-10-02_96x15min.csv",
+    "status": "ok",
+    "sha256": "d8ac2223fff3bc2233696a82fdc6c925dfda258d7ba60f8f49786fc01d33e3fc",
+    "bytes": 3105
+  },
+  {
+    "repo": "brunoolmedo22-Paraguay/SEEDS2_C6_VIDEO",
+    "ref": "cdfffa45d637fa0917420acce974b7dd8f19a0d5",
+    "path": "docs/FILME_v11.md",
+    "destination": "ACERVO/08_RESULTADOS/C6/FILME_v11.md",
+    "status": "ok",
+    "sha256": "210a55b7c3225d51f5b19855cead1e805e0bea32a4952cce717297e108479e3e",
+    "bytes": 1046
+  }
+]
