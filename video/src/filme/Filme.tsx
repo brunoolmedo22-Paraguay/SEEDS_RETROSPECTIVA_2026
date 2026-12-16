@@ -13,11 +13,12 @@ import { F14_TCC } from "../final/F14_TCC";
 import { F15_Resultados, F16_Resumo } from "../final/F_Final";
 import { Nexo } from "../final/motion2";
 import { S_EM } from "./S_EM";
-import { CENAS, TOTAL, transDe } from "./timeline";
+import { CENAS, INICIOS, TOTAL, transDe } from "./timeline";
+import { Assinatura } from "../final/Assinatura";
 
 const dur = (id: string) => CENAS.find((c) => c.id === id)!.dur;
 const CENA: Record<string, React.ReactNode> = {
-  capa: <F01_Capa />,
+  capa: <F01_Capa nomeV={1} />,
   objetivos: <F02_Objetivos />,
   literatura: <F03_Literatura />,
   papel: <F04a_PapelVirtual />,
@@ -75,6 +76,14 @@ export const Filme: React.FC = () => {
     interpolate(f, [0, 18], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
     interpolate(f, [durationInFrames - 50, durationInFrames - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }),
   );
+  // assinatura de autoria: entra na transição capa → objetivos e sai na transição resumo → encerramento
+  const at = (id: string) => INICIOS[CENAS.findIndex((c) => c.id === id)];
+  const a1 = at("objetivos"), a2 = at("encerramento"), tr = (id: string) => transDe(CENAS[CENAS.findIndex((c) => c.id === id)]);
+  const cl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+  const assO = interpolate(f, [a1, a1 + tr("capa"), a2, a2 + tr("resumo")], [0, 1, 1, 0], cl);
+  // sobre a água em tela cheia da cena da embarcação (escura) a assinatura clareia
+  const p0 = at("papel"), p1 = at("matlab");
+  const assC = interpolate(f, [p0 + 318, p0 + 352, p1 - 4, p1 + 12], [0, 1, 1, 0], cl);
   return (
     <AbsoluteFill style={{ background: "#F2F3F5" }}>
       <TransitionSeries>
@@ -90,6 +99,7 @@ export const Filme: React.FC = () => {
           )];
         })}
       </TransitionSeries>
+      <Assinatura v="limpo" o={assO} claro={assC} />
       <Audio src={staticFile("audio/trilha_filme.wav")} />
       <AbsoluteFill style={{ background: "#000", opacity: preto, pointerEvents: "none" }} />
     </AbsoluteFill>

@@ -167,26 +167,43 @@ export const Embarcacao3D: React.FC<{
 
   /* água */
   const water: React.ReactNode[] = [];
-  const sh = dist; // deslocamento da água (a embarcação avança em +x)
+  const sh = dist; // deslocamento da água (a embarcação avança em +x): a própria malha desliza sob o casco
+  const CW = 11.2 / NX, k0 = Math.floor(sh / CW), fr = sh - k0 * CW;
+  const XS = Array.from({ length: NX + 2 }, (_, i) => -5.6 + CW * i - fr); // colunas que escorregam para a popa
   if (faces > 0.001) {
-    const Hm = WX.map((x) => WY.map((y) => wave(x + sh, y, tt)));
-    for (let j = NY - 1; j >= 0; j--) for (let i = 0; i < NX; i++) {
-      const v00: V3 = [WX[i], WY[j], Hm[i][j]], v10: V3 = [WX[i + 1], WY[j], Hm[i + 1][j]], v11: V3 = [WX[i + 1], WY[j + 1], Hm[i + 1][j + 1]], v01: V3 = [WX[i], WY[j + 1], Hm[i][j + 1]];
-      const tris: V3[][] = (i + j) % 2 ? [[v00, v10, v11], [v00, v11, v01]] : [[v00, v10, v01], [v10, v11, v01]];
+    const Hm = XS.map((x) => WY.map((y) => wave(x + sh, y, tt)));
+    for (let j = NY - 1; j >= 0; j--) for (let i = 0; i <= NX; i++) {
+      const I = i + k0; // índice no mundo: cor e padrão viajam com o triângulo
+      const v00: V3 = [XS[i], WY[j], Hm[i][j]], v10: V3 = [XS[i + 1], WY[j], Hm[i + 1][j]], v11: V3 = [XS[i + 1], WY[j + 1], Hm[i + 1][j + 1]], v01: V3 = [XS[i], WY[j + 1], Hm[i][j + 1]];
+      const tris: V3[][] = (((I + j) % 2) + 2) % 2 ? [[v00, v10, v11], [v00, v11, v01]] : [[v00, v10, v01], [v10, v11, v01]];
       tris.forEach((q, ti) => {
         const n = norm(cross(sub(q[1], q[0]), sub(q[2], q[0])));
         const nn: V3 = n[2] < 0 ? [-n[0], -n[1], -n[2]] : n;
         const c = avg(q), V = norm(sub(camPos, c)), Hh = norm([SUN[0] + V[0], SUN[1] + V[1], SUN[2] + V[2]]);
         const lam = cl01(dot(nn, SUN)), spec = Math.pow(cl01(dot(nn, Hh)), 46);
-        let col = mixc(DEEP, SHAL, cl01((lam - 0.6) * 2.0 + (hash(i * 2 + ti, j) - 0.5) * 0.1));
+        let col = mixc(DEEP, SHAL, cl01((lam - 0.6) * 2.0 + (hash(I * 2 + ti, j) - 0.5) * 0.16));
         col = mixc(col, [236, 248, 255], cl01(spec * 1.3));
         const dpt = P(c).z;
         col = mixc(col, FOG, cl01((dpt - 1.2) / 5.5));
         const r = Math.hypot(c[0] / 5.4, (c[1] + 0.6) / 9.5);
         const o = faces * cl01((1 - r) * 5);
         if (o <= 0.01) return;
-        water.push(<polygon key={`w${i}-${j}-${ti}`} points={pts(q)} fill={rgb(col)} stroke={rgb(col)} strokeWidth={0.6} opacity={o} />);
+        water.push(<polygon key={`w${I}-${j}-${ti}`} points={pts(q)} fill={rgb(col)} stroke={rgb(col)} strokeWidth={0.6} opacity={o} />);
       });
+    }
+    // flocos de espuma presos à água: passam pela embarcação e se esticam em riscos com a velocidade
+    const NF = 140, LX = 11.2;
+    for (let k = 0; k < NF; k++) {
+      const x = ((((hash(k, 41) * LX - sh) % LX) + LX) % LX) - LX / 2;
+      const y = -2.6 + Math.pow(hash(k, 43), 1.3) * 9.5;
+      if (Math.abs(y) < 0.42 && x > -1.15 && x < 1.1) continue; // sob o casco
+      const len = 0.03 + 0.2 * nav * (0.6 + 0.6 * hash(k, 47)), wd = 0.008 + 0.01 * hash(k, 53);
+      const r = Math.hypot(x / 5.4, (y + 0.6) / 9.5);
+      const o = faces * cl01((1 - r) * 4) * (0.25 + 0.35 * hash(k, 59)) * (0.55 + 0.45 * Math.sin(tt * 2.1 + k));
+      if (o <= 0.02) continue;
+      const z = wave(x + sh, y, tt) + 0.004;
+      const ps: V3[] = [[x - len, y, z], [x - len * 0.5, y + wd, z], [x + 0.02, y + wd * 0.6, z], [x + 0.03, y, z], [x + 0.02, y - wd * 0.6, z], [x - len * 0.5, y - wd, z]];
+      water.push(<polygon key={`fl${k}`} points={pts(ps)} fill="#F2FAFF" opacity={o} />);
     }
   }
   /* grade do ambiente virtual (fase de wireframe) */
@@ -215,7 +232,7 @@ export const Embarcacao3D: React.FC<{
     vband(1); vband(-1);
     const NK = 64;
     for (let i = 0; i < NK; i++) {
-      const ph0 = ((i / NK) + dist * 0.42) % 1, age = ph0 * 3.2;
+      const ph0 = ((i / NK) + dist * 0.31) % 1, age = ph0 * 3.2;
       for (const sg of [1, -1]) {
         const jit = (hash(i, sg) - 0.5) * (0.05 + 0.08 * ph0), jx = (hash(sg, i) - 0.5) * 0.06;
         blob(-1.02 - age + jx, sg * (0.2 + 0.34 * age) + jit, (0.012 + 0.02 * age) * (0.6 + 0.8 * hash(i, 7 + sg)), fo * Math.pow(1 - ph0, 1.6) * (0.35 + 0.4 * hash(i, 3 + sg)), `k${i}${sg}`);

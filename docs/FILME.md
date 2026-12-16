@@ -3,6 +3,11 @@
 **Entrega:** `ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4`. Formato 1920×1080, 30 fps, H.264 (CRF 18), áudio AAC 192 kbit/s. **Versão 4** (terceira revisão de 16-12-2026, candidata a final): 7.410 frames, cerca de 4 min 7 s.
 **Frames de controle:** `ENTREGAS/filme/frames_controle/` (um por cena, em repouso, pouco antes da transição de saída) e `ENTREGAS/filme/contato_filme.png`.
 
+## Revisão v5 — assinatura, capa e água
+- **Assinatura de autoria** em todas as cenas, menos a capa e o encerramento (`video/src/final/Assinatura.tsx`, variante "limpa", escolhida entre três propostas em `ENTREGAS/propostas_v5/`). À esquerda ficam os logotipos oficiais do LACA e do GPEnSE, à direita "Eng. Bruno Olmedo" em cinza-escuro. Ela entra na transição capa → objetivos e sai na transição resumo → encerramento. Sobre a água em tela cheia da embarcação, o único fundo escuro do filme, o nome passa a claro e os logotipos ganham um halo claro, para continuarem legíveis.
+- **Capa:** o nome cresce (de 28 px para 60 px), entra em preto e se preenche com o gradiente da esquerda para a direita, crescendo levemente. A ordem dos elementos da capa foi mantida (proposta 1).
+- **Embarcação:** a malha da água desliza sob o casco, com a cor de cada triângulo presa à água, e o avanço ficou cerca de 3,5× mais rápido. Flocos de espuma passam pela embarcação e se esticam em riscos quando ela acelera. As partículas da esteira acompanham a velocidade da água.
+
 ## Revisão v4 — fechamento
 - **Sem notas de rodapé:** a pedido do responsável, o filme não exibe mais nenhuma nota cinza de fonte ou natureza do dado. O componente `Fonte` não desenha nada, e as etiquetas "ilustrativo", "simulação offline" e "execução acelerada" foram retiradas. A natureza de cada elemento continua registrada abaixo, em "Integridade do conteúdo animado". Os selos de status que fazem parte da interface do SEEDS (por exemplo "físico não validado") foram mantidos, porque são da aplicação.
 - **Novo nexo antes do Energy Multimodel:** "A primeira plataforma permitiu a simulação *individual* das bancadas, sem conversa entre elas."

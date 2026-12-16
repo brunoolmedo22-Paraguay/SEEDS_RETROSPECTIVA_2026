@@ -204,7 +204,7 @@ export const F04a_PapelVirtual: React.FC = () => {
   const speed = (q: number) => 0.55 * prog(q, XP + 10, XP + 90, ss) + 0.45 * prog(q, ACC, ACC + 56, ss);
   const nav = speed(f);
   // distância percorrida = integral da velocidade (a água desliza sob o casco)
-  let dist = 0; for (let q = XP + 10; q < f; q++) dist += 0.0135 * speed(q);
+  let dist = 0; for (let q = XP + 10; q < f; q++) dist += 0.048 * speed(q);
   const hud = energia(f, XP, speed);
   const FL = XP + 74;
   const flow = [0, 1, 2, 3].map((i) => prog(f, FL + i * 18, FL + i * 18 + 30, (x) => x));
