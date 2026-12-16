@@ -50,8 +50,8 @@ export const Assinatura: React.FC<{ v: AssV; o?: number; claro?: number }> = ({ 
     );
   }
   return (
-    <div style={{ position: "absolute", left: 48, right: 52, bottom: 30, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: o, zIndex: 100 }}>
-      <Logos h={44} claro={claro} />
+    <div style={{ position: "absolute", left: 48, right: 52, bottom: 24, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: o, zIndex: 100 }}>
+      <Logos h={40} claro={claro} />
       <Nome size={20} color={mixHex([58, 63, 71], [246, 249, 252], claro)} />
     </div>
   );
