@@ -1,0 +1,24 @@
+{
+  "_doc": "Fonte única de tempos do filme (frames a 30 fps). 'dur' = duração da cena; 'saida' = transição para a cena seguinte (apple: dissolução com desfoque e leve escala; cross: dissolução pura, usada quando a mesma janela continua); 'drift' = aproximação lenta da câmera; 'hits' = efeitos sonoros relativos ao início da cena. Lido por src/filme/Filme.tsx e por FERRAMENTAS/gerar_trilha_filme.py.",
+  "fps": 30,
+  "trans": 24,
+  "cenas": [
+    { "id": "capa",          "still": "F01-Capa",               "dur": 260, "saida": "apple", "drift": 0.016, "hits": [{ "f": 8, "tipo": "bloom" }] },
+    { "id": "objetivos",     "still": "F02-Objetivos",          "dur": 360, "saida": "apple", "drift": 0.012, "hits": [{ "f": 36, "tipo": "tick" }, { "f": 80, "tipo": "tick" }, { "f": 90, "tipo": "tick" }, { "f": 100, "tipo": "tick" }, { "f": 110, "tipo": "tick" }, { "f": 120, "tipo": "tick" }] },
+    { "id": "fundamentacao", "still": "F03-Fundamentacao",      "dur": 390, "saida": "apple", "drift": 0.012, "hits": [{ "f": 96, "tipo": "click" }, { "f": 112, "tipo": "click" }] },
+    { "id": "computacional", "still": "F04-Computacional",      "dur": 330, "saida": "apple", "drift": 0.012, "hits": [{ "f": 24, "tipo": "typing", "ate": 110 }, { "f": 120, "tipo": "tick" }, { "f": 138, "tipo": "tick" }, { "f": 156, "tipo": "tick" }, { "f": 174, "tipo": "tick" }] },
+    { "id": "encom",         "still": "F05-ENCOM",              "dur": 330, "saida": "apple", "drift": 0.012, "hits": [{ "f": 130, "tipo": "bell" }] },
+    { "id": "cim",           "still": "F06-CIM",                "dur": 300, "saida": "apple", "drift": 0.012, "hits": [{ "f": 62, "tipo": "tick" }, { "f": 82, "tipo": "tick" }, { "f": 96, "tipo": "bell" }] },
+    { "id": "modellab",      "still": "F07-ModelLab",           "dur": 300, "saida": "apple", "drift": 0.012, "hits": [{ "f": 56, "tipo": "tick" }, { "f": 82, "tipo": "tick" }, { "f": 108, "tipo": "tick" }, { "f": 134, "tipo": "tick" }] },
+    { "id": "em",            "still": "F08-EnergyMultimodel",   "dur": 480, "saida": "cross", "trans": 20, "drift": 0, "hits": [{ "f": 142, "tipo": "click" }, { "f": 210, "tipo": "click" }, { "f": 278, "tipo": "click" }, { "f": 346, "tipo": "click" }, { "f": 404, "tipo": "riser" }, { "f": 450, "tipo": "bloom" }] },
+    { "id": "milp",          "still": "F09-MILP-MPC",           "dur": 480, "saida": "apple", "drift": 0.010, "hits": [{ "f": 80, "tipo": "tick" }, { "f": 100, "tipo": "tick" }, { "f": 120, "tipo": "tick" }, { "f": 140, "tipo": "tick" }, { "f": 160, "tipo": "tick" }, { "f": 180, "tipo": "tick" }, { "f": 200, "tipo": "tick" }, { "f": 220, "tipo": "tick" }, { "f": 240, "tipo": "tick" }, { "f": 260, "tipo": "tick" }, { "f": 280, "tipo": "tick" }, { "f": 300, "tipo": "tick" }, { "f": 320, "tipo": "tick" }, { "f": 340, "tipo": "tick" }, { "f": 360, "tipo": "tick" }, { "f": 380, "tipo": "tick" }] },
+    { "id": "seeds",         "still": "F10-SEEDS",              "dur": 200, "saida": "apple", "drift": 0.018, "hits": [{ "f": 4, "tipo": "bloom" }] },
+    { "id": "config",        "still": "F11-SEEDS-Configuracao", "dur": 330, "saida": "cross", "drift": 0, "hits": [{ "f": 92, "tipo": "click" }, { "f": 208, "tipo": "click" }, { "f": 290, "tipo": "bell" }] },
+    { "id": "partitura",     "still": "F12-SEEDS-Partitura",    "dur": 330, "saida": "cross", "drift": 0, "hits": [{ "f": 150, "tipo": "click" }] },
+    { "id": "analise",       "still": "F13-SEEDS-Analise",      "dur": 300, "saida": "apple", "drift": 0, "hits": [] },
+    { "id": "tcc",           "still": "F14-TCC",                "dur": 270, "saida": "apple", "drift": 0.012, "hits": [{ "f": 34, "tipo": "roll", "ate": 116 }, { "f": 112, "tipo": "bloom" }] },
+    { "id": "resultados",    "still": "F15-Resultados",         "dur": 360, "saida": "apple", "drift": 0.010, "hits": [{ "f": 6, "tipo": "tick" }, { "f": 24, "tipo": "tick" }, { "f": 42, "tipo": "tick" }, { "f": 60, "tipo": "tick" }, { "f": 78, "tipo": "tick" }, { "f": 96, "tipo": "tick" }] },
+    { "id": "perspectivas",  "still": "F16-Perspectivas",       "dur": 270, "saida": "apple", "drift": 0.012, "hits": [] },
+    { "id": "encerramento",  "still": "F17-Encerramento",       "dur": 300, "saida": null,    "drift": 0.016, "hits": [{ "f": 6, "tipo": "bloom" }] }
+  ]
+}

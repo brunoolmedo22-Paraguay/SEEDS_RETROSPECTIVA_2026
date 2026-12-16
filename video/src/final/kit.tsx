@@ -36,12 +36,12 @@ export const Widget: React.FC<{
 };
 
 /** Cabeçalho de capítulo do papel C (número + capítulo, título em Plus Jakarta). */
-export const HeadC: React.FC<{ n: string; cap: string; title: string; sub?: string; y?: number }> = ({ n, cap, title, sub, y = 70 }) => {
+export const HeadC: React.FC<{ n: string; cap: string; title: string; sub?: string; y?: number; d?: number; o?: number }> = ({ n, cap, title, sub, y = 70, d = 0, o = 1 }) => {
   const { e } = useE();
   return (
-    <div style={{ position: "absolute", left: M, top: y, right: M }}>
-      <Overline t={TC} color={TC.accent} style={enter(e(0))}>{n} · {cap}</Overline>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 10, ...enter(e(3), 20, 8) }}>
+    <div style={{ position: "absolute", left: M, top: y, right: M, opacity: o }}>
+      <Overline t={TC} color={TC.accent} style={enter(e(d))}>{n} · {cap}</Overline>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 10, ...enter(e(d + 3), 20, 8) }}>
         <div style={{ fontFamily: TC.font.display, fontSize: 52, fontWeight: 780, letterSpacing: "-0.035em", color: TC.ink, whiteSpace: "nowrap" }}>{title}</div>
         {sub && <div style={{ fontFamily: TC.font.text, fontSize: 23, color: TC.ink2, letterSpacing: "-0.01em" }}>{sub}</div>}
       </div>

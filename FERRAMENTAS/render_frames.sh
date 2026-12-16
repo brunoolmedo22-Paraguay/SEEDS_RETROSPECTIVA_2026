@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Renderiza stills Full HD (último frame de cada composição de 120 frames).
+# Renderiza stills Full HD: o último frame de cada composição.
+# As composições F* (slides finais) têm a duração da cena correspondente do filme (video/src/filme/timeline.json);
+# as demais (frames de direção R02) têm 120 frames.
 # Uso (a partir de video/):
 #   bash ../FERRAMENTAS/render_frames.sh                 → slides finais F* em ENTREGAS/missao02_slides_finais/frames
 #   bash ../FERRAMENTAS/render_frames.sh F12-SEEDS-Partitura …
@@ -13,7 +15,9 @@ COMPS=("$@")
 if [ ${#COMPS[@]} -eq 0 ]; then
   COMPS=($(npx remotion compositions src/index.ts 2>/dev/null | awk -v p="$PAT" '$1 ~ p {print $1}'))
 fi
+ultimo() { python3 -I -c "import json,sys; t=json.load(open('src/filme/timeline.json')); d={c['still']:c['dur'] for c in t['cenas']}; print(d.get(sys.argv[1],120)-1)" "$1"; }
 for c in "${COMPS[@]}"; do
-  echo "→ $c"
-  npx remotion still src/index.ts "$c" "$OUT/$c.png" --frame=119 >/dev/null 2>&1 || { echo "falhou: $c"; npx remotion still src/index.ts "$c" "$OUT/$c.png" --frame=119 2>&1 | tail -15; }
+  fr=$(ultimo "$c")
+  echo "→ $c (frame $fr)"
+  npx remotion still src/index.ts "$c" "$OUT/$c.png" --frame="$fr" >/dev/null 2>&1 || { echo "falhou: $c"; npx remotion still src/index.ts "$c" "$OUT/$c.png" --frame="$fr" 2>&1 | tail -15; }
 done

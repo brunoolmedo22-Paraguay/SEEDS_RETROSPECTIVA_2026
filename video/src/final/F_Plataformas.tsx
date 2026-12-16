@@ -83,7 +83,7 @@ export const F09_MILP: React.FC = () => {
       <Widget x={HX} y={Y0} w={1800 - HX} h={500} d={24} pad={34}>
         <Horizonte W={1800 - HX - 68} />
       </Widget>
-      <Widget x={HX} y={Y0 + 524} w={1800 - HX} h={132} d={30} pad={26} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", rowGap: 14, columnGap: 20 }}>
+      <Widget x={HX} y={Y0 + 524} w={1800 - HX} h={132} d={100} pad={26} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", rowGap: 14, columnGap: 20 }}>
         {objs.map((o) => (
           <div key={o.l} style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <Tile icon={o.i} size={40} color={TC.accent} bg="#E6EDF7" />
@@ -92,7 +92,7 @@ export const F09_MILP: React.FC = () => {
         ))}
       </Widget>
       {/* atribuição: EMS anterior (Marília) → contribuição própria */}
-      <div style={{ position: "absolute", left: M, top: 908, display: "flex", alignItems: "center", gap: 16, ...enter(e(36)) }}>
+      <div style={{ position: "absolute", left: M, top: 908, display: "flex", alignItems: "center", gap: 16, ...enter(e(150)) }}>
         <Pill t={TC} size={18} bg="#E4E7EC" color={TC.ink2}>EMS anterior com metaheurísticas · desenvolvido por Marília</Pill>
         <ArrowRight size={24} color={TC.ink3} strokeWidth={2.2} />
         <Pill t={TC} size={18} bg={TC.accent} color="#fff">EMS hierárquico MILP–MPC · contribuição própria</Pill>
@@ -105,7 +105,8 @@ export const F09_MILP: React.FC = () => {
 /** Planejamento longo → sinal de valor futuro → MPC de janelas sucessivas → despacho coordenado (conceitual). */
 const Horizonte: React.FC<{ W: number }> = ({ W }) => {
   const { f } = useE();
-  const N = 24, cw = W / N, k = 9, win = 6;
+  const N = 24, cw = W / N, win = 6;
+  const k = Math.min(17, Math.max(2, Math.floor((f - 60) / 20)));
   const p = prog(f, 34, 90);
   const stack = (i: number): [ResId, number][] => {
     const sol = Math.max(0, Math.sin(((i - 5) / 14) * Math.PI)) * 0.62;

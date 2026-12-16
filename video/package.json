@@ -2,14 +2,15 @@
   "name": "seeds-retrospectiva-2026",
   "version": "0.1.0",
   "private": true,
-  "description": "SEEDS — Retrospectiva de desenvolvimentos 2026 (Remotion). Revisão R02: frames de direção de arte.",
+  "description": "SEEDS — Retrospectiva de desenvolvimentos 2026 (Remotion). Filme animado e slides finais.",
   "scripts": {
     "studio": "remotion studio",
     "assets": "python3 -I ../FERRAMENTAS/preparar_assets.py",
     "dados": "python3 -I ../FERRAMENTAS/preparar_dados_bancadas.py",
     "frames": "bash ../FERRAMENTAS/render_frames.sh",
     "typecheck": "tsc --noEmit",
-    "trilha": "python3 -I ../FERRAMENTAS/gerar_trilha.py"
+    "trilha": "python3 -I ../FERRAMENTAS/gerar_trilha_filme.py",
+    "filme": "remotion render src/index.ts Filme ../ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4 --codec=h264 --crf=18 --audio-bitrate=192k"
   },
   "dependencies": {
     "@remotion/cli": "4.0.540",

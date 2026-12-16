@@ -24,7 +24,7 @@ export const F05_ENCOM: React.FC = () => {
     { i: SlidersHorizontal, l: "Identificação paramétrica" },
     { i: Share2, l: "Implementação reproduzível: código, dados e interface" },
   ];
-  const c1 = e(6, "smooth"), c2 = e(14, "smooth");
+  const c1 = e(6, "smooth"), c2 = e(40, "smooth");
   return (
     <Stage t={TB}>
       <Overline t={TB} color={TB.accent} style={{ position: "absolute", left: M, top: 100, ...enter(e(0)) }}>03 · Produção científica</Overline>
@@ -41,13 +41,13 @@ export const F05_ENCOM: React.FC = () => {
       <Title t={TB} size={40} weight={740} style={{ position: "absolute", left: M + 44, top: 302, width: 680, lineHeight: 1.18, ...enter(e(8), 24, 10) }}>{TXT.encomTitulo}</Title>
       <div style={{ position: "absolute", left: M, top: 570, width: 720, display: "flex", flexDirection: "column", gap: 16 }}>
         {steps.map((s, i) => (
-          <div key={s.l} style={{ display: "flex", alignItems: "center", gap: 16, ...enter(e(16 + i * 3), 14, 6) }}>
+          <div key={s.l} style={{ display: "flex", alignItems: "center", gap: 16, ...enter(e(56 + i * 16), 14, 6) }}>
             <Tile icon={s.i} size={46} color={EN.navy} bg="#ECECF6" />
             <div style={{ fontFamily: TB.font.text, fontSize: 22, fontWeight: 540, color: TB.ink, letterSpacing: "-0.01em" }}>{s.l}</div>
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: M, top: 812, display: "flex", alignItems: "baseline", gap: 20, ...enter(e(30), 24, 10) }}>
+      <div style={{ position: "absolute", left: M, top: 812, display: "flex", alignItems: "baseline", gap: 20, ...enter(e(130), 24, 10) }}>
         <div style={{ fontFamily: TB.font.display, fontSize: 150, fontWeight: 800, letterSpacing: "-0.05em", color: EN.navy, lineHeight: 0.9 }}>2º</div>
         <div>
           <div style={{ fontFamily: TB.font.display, fontSize: 54, fontWeight: 780, letterSpacing: "-0.03em", color: TB.ink, lineHeight: 1 }}>melhor artigo</div>
@@ -95,21 +95,21 @@ export const F06_CIM: React.FC = () => {
         </div>
         <Title t={t} size={54} weight={760} style={{ marginTop: 42, ...enter(e(14), 24, 10) }}>Avaliação de modelos fotovoltaicos</Title>
         <Body t={t} size={27} style={{ marginTop: 10, ...enter(e(16)) }}>Quatro modelos frente a dados experimentais: exatidão × custo computacional</Body>
-        <div style={{ marginTop: 40, ...enter(e(22), 18, 8) }}>
+        <div style={{ marginTop: 40, ...enter(e(96), 18, 8) }}>
           <Pill t={t} bg={CIM.mag} color="#fff" size={23} style={{ padding: "16px 28px", fontWeight: 650, boxShadow: `0 10px 30px ${CIM.mag}40` }}>Reconhecimento entre os melhores trabalhos</Pill>
         </div>
       </div>
       <div style={{ position: "absolute", left: 1190, top: 96, ...enter(e(6, "smooth"), 40, 0) }}>
         <Paper src="img/divulgacao/cim_artigo_p1.png" w={500} stack={1} elev={1} />
       </div>
-      <div style={{ position: "absolute", left: 1040, top: 610, ...enter(e(24), 30, 12) }}>
+      <div style={{ position: "absolute", left: 1040, top: 610, ...enter(e(46), 30, 12) }}>
         <Card t={t} r={22} elev="l" style={{ width: 760, padding: "26px 30px", boxSizing: "border-box" }}>
           <div style={{ display: "flex", gap: 40 }}>
             <div>
               <Label t={t} size={16} weight={650} color={t.ink}>Erro (RMSE)</Label>
               <Label t={t} size={13.5} color={t.ink3}>W · menor é melhor</Label>
               <div style={{ marginTop: 10 }}>
-                <Bars t={t} w={320} h={190} values={RMSE} max={20} colors={CIM.m} labels={["M1", "M2", "M3", "M4"]} valueLabels={RMSE.map((v) => v.toLocaleString("pt-BR"))} grow={g(30)} font={15} gap={0.5} r={7} />
+                <Bars t={t} w={320} h={190} values={RMSE} max={20} colors={CIM.m} labels={["M1", "M2", "M3", "M4"]} valueLabels={RMSE.map((v) => v.toLocaleString("pt-BR"))} grow={g(62)} font={15} gap={0.5} r={7} />
               </div>
             </div>
             <div style={{ width: 1, background: t.hair }} />
@@ -117,7 +117,7 @@ export const F06_CIM: React.FC = () => {
               <Label t={t} size={16} weight={650} color={t.ink}>Custo por observação</Label>
               <Label t={t} size={13.5} color={t.ink3}>tempo mediano · µs · escala logarítmica</Label>
               <div style={{ marginTop: 10 }}>
-                <Bars t={t} w={320} h={190} values={TEMPO.map(lg)} max={lg(2000)} colors={CIM.m} labels={["M1", "M2", "M3", "M4"]} valueLabels={TEMPO.map((v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 4 }))} grow={g(40)} font={15} gap={0.5} r={7} />
+                <Bars t={t} w={320} h={190} values={TEMPO.map(lg)} max={lg(2000)} colors={CIM.m} labels={["M1", "M2", "M3", "M4"]} valueLabels={TEMPO.map((v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 4 }))} grow={g(82)} font={15} gap={0.5} r={7} />
               </div>
             </div>
           </div>
@@ -200,11 +200,11 @@ export const F07_ModelLab: React.FC = () => {
         <MLWindow w={1110} h={HH} />
       </div>
       {fluxo.map((s, i) => (
-        <Widget key={s.t} x={WX} y={Y + i * (th + 20)} w={WW} h={th} d={12 + i * 4} pad={24} style={{ display: "flex", alignItems: "center", gap: 22 }}>
+        <Widget key={s.t} x={WX} y={Y + i * (th + 20)} w={WW} h={th} d={56 + i * 26} pad={24} style={{ display: "flex", alignItems: "center", gap: 22 }}>
           <div style={{ width: 120, height: th - 48, borderRadius: 16, background: TC.surface2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative" }}>
             {s.g === "box" ? <Box size={44} color={ML.blue} strokeWidth={1.8} /> : (
               <svg width={92} height={76}>
-                {s.g === "fit" && <foreignObject x={0} y={0} width={92} height={76}><Glyph tech="h2" w={92} h={76} color={RES.h2.cor} sw={4} reveal={prog(f, 30, 60)} /></foreignObject>}
+                {s.g === "fit" && <foreignObject x={0} y={0} width={92} height={76}><Glyph tech="h2" w={92} h={76} color={RES.h2.cor} sw={4} reveal={prog(f, 90, 140)} /></foreignObject>}
                 {xs.map((x, j) => {
                   const y = 0.95 - (0.2 * Math.log(1 + 60 * x)) / Math.log(61) - 0.28 * x - 0.3 * Math.pow(x, 9);
                   return <circle key={j} cx={4 + x * 84} cy={4 + (1 - y) * 68 + Math.sin(j * 2.3) * 2.5} r={3.4} fill={s.g === "fit" ? "none" : "#fff"} stroke={TC.ink2} strokeWidth={1.6} />;
@@ -219,7 +219,7 @@ export const F07_ModelLab: React.FC = () => {
           </div>
         </Widget>
       ))}
-      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={26} pad={24} dashed bg="transparent" style={{ display: "flex", alignItems: "center", gap: 22 }}>
+      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={150} pad={24} dashed bg="transparent" style={{ display: "flex", alignItems: "center", gap: 22 }}>
         <div style={{ width: 120, height: th - 48, borderRadius: 16, border: "2px dashed #C3C8D2", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <FlaskConical size={42} color={TC.ink3} strokeWidth={1.8} />
         </div>

@@ -1,0 +1,90 @@
+// O filme: as cenas aprovadas (slides finais) encadeadas numa TransitionSeries, com transições próprias,
+// aproximação lenta de câmera, fade de entrada/saída e trilha original sintetizada por código.
+import React from "react";
+import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { TransitionSeries, linearTiming, TransitionPresentation, TransitionPresentationComponentProps } from "@remotion/transitions";
+import { A_Capa } from "../frames/A";
+import { A_Encerramento } from "../frames/AExtras";
+import { F02_Objetivos, F03_Fundamentacao, F04_Computacional } from "../final/F_Abertura";
+import { F05_ENCOM, F06_CIM, F07_ModelLab } from "../final/F_Producao";
+import { F09_MILP } from "../final/F_Plataformas";
+import { F10_SEEDS, F11_SEEDS_Config, F12_SEEDS_Partitura, F13_SEEDS_Analise } from "../final/F_SEEDS";
+import { F14_TCC } from "../final/F14_TCC";
+import { F15_Resultados, F16_Perspectivas } from "../final/F_Final";
+import { S_EM } from "./S_EM";
+import { CENAS, TOTAL, transDe } from "./timeline";
+
+const CENA: Record<string, React.ReactNode> = {
+  capa: <A_Capa />,
+  objetivos: <F02_Objetivos />,
+  fundamentacao: <F03_Fundamentacao />,
+  computacional: <F04_Computacional />,
+  encom: <F05_ENCOM />,
+  cim: <F06_CIM />,
+  modellab: <F07_ModelLab />,
+  em: <S_EM />,
+  milp: <F09_MILP />,
+  seeds: <F10_SEEDS />,
+  config: <F11_SEEDS_Config film />,
+  partitura: <F12_SEEDS_Partitura film cont />,
+  analise: <F13_SEEDS_Analise film cont />,
+  tcc: <F14_TCC film />,
+  resultados: <F15_Resultados />,
+  perspectivas: <F16_Perspectivas />,
+  encerramento: <A_Encerramento />,
+};
+
+/* ------------------------------------------------------------------ transições */
+type P = Record<string, never>;
+/** "apple": a cena que sai cresce levemente e desfoca; a que entra assenta de 98,5 % a 100 % ganhando nitidez. */
+const Apple: React.FC<TransitionPresentationComponentProps<P>> = ({ children, presentationDirection, presentationProgress: p }) => {
+  const out = presentationDirection === "exiting";
+  const st: React.CSSProperties = out
+    ? { opacity: 1 - Easing.in(Easing.quad)(p), transform: `scale(${1 + 0.035 * p})`, filter: p > 0.001 ? `blur(${10 * p}px)` : undefined }
+    : { opacity: Easing.out(Easing.quad)(p), transform: `scale(${0.985 + 0.015 * p})`, filter: p < 0.999 ? `blur(${8 * (1 - p)}px)` : undefined };
+  return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
+};
+/** "cross": dissolução pura — a janela do aplicativo permanece no lugar e só o conteúdo muda. */
+const Cross: React.FC<TransitionPresentationComponentProps<P>> = ({ children, presentationDirection, presentationProgress: p }) => (
+  <AbsoluteFill style={{ opacity: presentationDirection === "exiting" ? 1 : interpolate(p, [0.2, 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>
+);
+const apple = (): TransitionPresentation<P> => ({ component: Apple, props: {} as P });
+const cross = (): TransitionPresentation<P> => ({ component: Cross, props: {} as P });
+const EZ = Easing.bezier(0.65, 0, 0.35, 1);
+
+/** Aproximação lenta e contínua da câmera ao longo da cena. */
+const Camera: React.FC<{ dur: number; k: number; children: React.ReactNode }> = ({ dur, k, children }) => {
+  const f = useCurrentFrame();
+  const s = 1 + k * interpolate(f, [0, dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
+  return <AbsoluteFill style={{ transform: k ? `scale(${s})` : undefined }}>{children}</AbsoluteFill>;
+};
+
+export const FILME_TOTAL = TOTAL;
+
+export const Filme: React.FC = () => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const preto = Math.max(
+    interpolate(f, [0, 18], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+    interpolate(f, [durationInFrames - 50, durationInFrames - 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }),
+  );
+  return (
+    <AbsoluteFill style={{ background: "#F2F3F5" }}>
+      <TransitionSeries>
+        {CENAS.flatMap((c) => {
+          const seq = (
+            <TransitionSeries.Sequence key={c.id} durationInFrames={c.dur} name={c.id}>
+              <Camera dur={c.dur} k={c.drift}>{CENA[c.id]}</Camera>
+            </TransitionSeries.Sequence>
+          );
+          if (!c.saida) return [seq];
+          return [seq, (
+            <TransitionSeries.Transition key={`${c.id}-t`} presentation={c.saida === "cross" ? cross() : apple()} timing={linearTiming({ durationInFrames: transDe(c), easing: EZ })} />
+          )];
+        })}
+      </TransitionSeries>
+      <Audio src={staticFile("audio/trilha_filme.wav")} />
+      <AbsoluteFill style={{ background: "#000", opacity: preto, pointerEvents: "none" }} />
+    </AbsoluteFill>
+  );
+};

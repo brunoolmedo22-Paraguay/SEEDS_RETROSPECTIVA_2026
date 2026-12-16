@@ -7,6 +7,8 @@ import { B_Capa, B_EM, B_TCC } from "./frames/B";
 import { C_Capa, C_EM, C_TCC } from "./frames/C";
 import { A_Encerramento, A_MILP, A_CIM, A_ENCOM } from "./frames/AExtras";
 import { FINAL } from "./final";
+import { Filme, FILME_TOTAL } from "./filme/Filme";
+import { durDoStill } from "./filme/timeline";
 
 ensureFonts();
 
@@ -21,8 +23,11 @@ const FRAMES: [string, React.FC][] = [
 
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* filme completo (~3 min) */}
+    <Composition id="Filme" component={Filme} durationInFrames={FILME_TOTAL} fps={FPS} width={W} height={H} />
+    {/* slides finais: cada still é o último frame da cena correspondente do filme */}
     {FINAL.map(([id, C]) => (
-      <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />
+      <Composition key={id} id={id} component={C} durationInFrames={durDoStill(id)} fps={FPS} width={W} height={H} />
     ))}
     {FRAMES.map(([id, C]) => (
       <Composition key={id} id={id} component={C} durationInFrames={120} fps={FPS} width={W} height={H} />

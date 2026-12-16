@@ -1,15 +1,16 @@
 // Bloco 07 — SEEDS: abertura (A), configuração (C), Partitura com dados reais da rodada C4 (C),
 // comparador · desempenho · relatórios (C). O TCC (B) usa B_TCC, já aprovado na direção editorial.
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import { ChevronRight, Plus, FileText, Download } from "lucide-react";
+import { AbsoluteFill, Img, staticFile, interpolate } from "remotion";
+import { ChevronRight, Plus, FileText, Download, Check } from "lucide-react";
 import { RES, ResId } from "../design/tokens";
 import { Stage } from "../design/Stage";
 import { Overline, Label, Body } from "../design/Type";
 import { Glass } from "../design/Surface";
 import { ResIcon } from "../design/Icons";
 import { Cursor } from "../design/Window";
-import { enter, prog } from "../design/motion";
+import { enter, prog, sp } from "../design/motion";
+import { along, press as pressAt, countStr } from "./anim";
 import { TXT } from "../content";
 import { TA, TC, M, useE, HeadC, SeedsWindow, SeedsTabs, Selo, fmtBR } from "./kit";
 import C4 from "../data/c4.json";
@@ -61,24 +62,67 @@ const Equip: React.FC<{ id: ResId; nome: string; tipo: string; spec: string; sel
   </div>
 );
 
-export const F11_SEEDS_Config: React.FC = () => {
-  const { e, f } = useE();
-  const w = e(4, "smooth");
+const Execucao: React.FC<{ k: number; q: number; done: boolean; f: number; fps: number }> = ({ k, q, done, f, fps }) => {
+  const ok = done ? sp(f, fps, 290, "snappy") : 0;
+  const stat = (l: string, v: string) => (
+    <div style={{ flex: 1, padding: "14px 18px", borderRadius: 14, background: "#F5F5F3" }}>
+      <Label t={TC} size={14} color="#5A5F68">{l}</Label>
+      <div style={{ fontFamily: TC.font.display, fontSize: 34, fontWeight: 780, color: "#111", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums", marginTop: 2, whiteSpace: "nowrap" }}>{v}</div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ top: 46, background: `rgba(236,236,233,${0.62 * k})`, backdropFilter: `blur(${6 * k}px)`, alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: 720, padding: "28px 32px", borderRadius: 26, background: "#fff", boxShadow: TC.shadow.l, border: "1px solid rgba(0,0,0,0.07)", opacity: Math.min(1, k * 1.4), transform: `translateY(${(1 - k) * 26}px) scale(${0.96 + 0.04 * k})` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ width: 26, height: 26, borderRadius: 13, background: done ? "#2E9E57" : "#1A1A1A", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${done ? 0.7 + 0.3 * ok : 1})` }}>
+            {done ? <Check size={16} color="#fff" strokeWidth={3} /> : <div style={{ width: 9, height: 9, borderRadius: 2, background: "#fff", transform: `rotate(${f * 6}deg)` }} />}
+          </div>
+          <Label t={TC} size={14} weight={700} color="#5A5F68" style={{ letterSpacing: "0.12em" }}>{done ? "MISSÃO CONCLUÍDA" : "EXECUTANDO MISSÃO"}</Label>
+        </div>
+        <div style={{ fontFamily: TC.font.text, fontSize: 23, fontWeight: 750, color: "#111", marginTop: 10 }}>C4 — CT-046 · Solar + Bateria + Rede</div>
+        <div style={{ height: 10, borderRadius: 5, background: "#ECECEA", marginTop: 20, overflow: "hidden" }}>
+          <div style={{ width: `${q * 100}%`, height: "100%", borderRadius: 5, background: done ? "#2E9E57" : "#1A1A1A" }} />
+        </div>
+        <div style={{ display: "flex", gap: 12, marginTop: 18 }}>
+          {stat("Janelas MPC", `${Math.round(96 * q)} / 96`)}
+          {stat("Resoluções MILP", fmtBR(Math.round(1540 * q), 0))}
+          {stat("Custo realizado", done ? `R$ ${fmtBR(C4.custo_acumulado_R[N - 1] as number)}` : "—")}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 16, fontFamily: TC.font.text, fontSize: 14, color: "#7E8592" }}>
+          <span>HiGHS · horizonte 24 h · 96 × 15 min</span><span>execução acelerada no vídeo</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Filme: o cursor abre o catálogo, fecha-o e executa a missão (modal de execução com os totais reais da rodada C4). */
+export type FilmProps = { film?: boolean; cont?: boolean };
+const CUR: [number, number, number][] = [[52, 1530, 1010], [90, 1150, 560], [112, 1150, 560], [134, 1080, 698], [166, 1080, 698], [206, 1458, 856], [330, 1458, 856]];
+
+export const F11_SEEDS_Config: React.FC<FilmProps> = ({ film, cont }) => {
+  const { e, f, fps } = useE();
+  const w = cont ? 1 : e(4, "smooth");
+  const run = !!film && f >= 210, done = !!film && f >= 290;
+  const q = film ? prog(f, 222, 286, (x) => x) : 0;
+  const modal = film ? sp(f, fps, 212, "smooth") : 0;
+  const pBtn = film ? pressAt(f, [92]) : 0, pRun = film ? pressAt(f, [208]) : 0;
   const etapas = [
     { n: "01", t: "Estado inicial", s: "Definido" },
     { n: "02", t: "Previsões", s: "Definidas" },
     { n: "03", t: "Motor e estratégia", s: "MILP–MPC hierárquico" },
-    { n: "04", t: "Missão e execução", s: "Pronta" },
+    { n: "04", t: "Missão e execução", s: done ? "Concluída" : run ? "Em execução" : "Pronta" },
   ];
   const cat: { id: ResId; l: string }[] = [
     { id: "pv", l: "Solar fotovoltaica" }, { id: "wind", l: "Eólica" }, { id: "bat", l: "Bateria" },
     { id: "h2", l: "H₂ / PEMFC" }, { id: "load", l: "Demanda" }, { id: "grid", l: "Ponto de conexão (PCC)" },
   ];
-  const pop = e(34, "snappy");
+  const pop = film ? sp(f, fps, 96, "snappy") - sp(f, fps, 170, "snappy") : e(34, "snappy");
+  const hover = film ? (f >= 130 && f < 172 ? 1 : -1) : 1;
   const PX = 56, BUS = 246, SP = 336;
   return (
     <Stage t={TC}>
-      <HeadC n="06" cap="SEEDS" title="Configurar a microrrede" sub="recursos do catálogo, cenário e condições iniciais" />
+      <HeadC n="06" cap="SEEDS" title="Configurar a microrrede" sub="recursos do catálogo, cenário e condições iniciais" o={film ? 1 - prog(f, 300, 312) : 1} />
       <div style={{ position: "absolute", left: M, top: 214, opacity: Math.min(1, w * 1.5), transform: `translateY(${(1 - w) * 60}px)` }}>
         <SeedsWindow w={1680} h={800} rail={3} microrrede={C4.microrrede} sub="inventário rev. 2">
           <div style={{ position: "absolute", left: 40, right: 40, top: 26 }}>
@@ -86,7 +130,7 @@ export const F11_SEEDS_Config: React.FC = () => {
             <div style={{ fontFamily: TC.font.text, fontSize: 25, fontWeight: 750, color: "#111", marginTop: 4 }}>C4 — CT-046 · Solar + Bateria + Rede · 02-10-2026</div>
             <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
               {etapas.map((s, i) => (
-                <div key={s.n} style={{ flex: 1, display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 12, background: i === 0 ? "#1A1A1A" : "#E9E9E6", color: i === 0 ? "#fff" : "#111" }}>
+                <div key={s.n} style={{ flex: 1, display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 12, background: i === (run ? 3 : 0) ? "#1A1A1A" : "#E9E9E6", color: i === (run ? 3 : 0) ? "#fff" : "#111" }}>
                   <div style={{ fontFamily: TC.font.mono, fontSize: 13, opacity: 0.7 }}>{s.n}</div>
                   <div>
                     <div style={{ fontFamily: TC.font.text, fontSize: 16, fontWeight: 650 }}>{s.t}</div>
@@ -110,19 +154,19 @@ export const F11_SEEDS_Config: React.FC = () => {
             <div style={{ position: "absolute", left: PX, top: BUS + 22 }}><Equip id="load" nome="Demanda CT-046" tipo="Carga · 96 × 15 min" spec={`pico ${fmtBR(maxDem, 0)} kW`} k={e(16)} /></div>
             <div style={{ position: "absolute", left: PX + SP, top: BUS + 22 }}><Equip id="grid" nome="Ponto de conexão" tipo="Rede / PCC" spec="COPEL A4 · Horária Verde" k={e(19)} /></div>
             {/* botão + catálogo */}
-            <div style={{ position: "absolute", right: 26, top: 16, display: "flex", alignItems: "center", gap: 10, padding: "11px 18px", borderRadius: 12, background: "#1A1A1A", color: "#fff", fontFamily: TC.font.text, fontSize: 16, fontWeight: 650, ...enter(e(24)) }}>
+            <div style={{ position: "absolute", right: 26, top: 16, display: "flex", alignItems: "center", gap: 10, padding: "11px 18px", borderRadius: 12, background: "#1A1A1A", color: "#fff", fontFamily: TC.font.text, fontSize: 16, fontWeight: 650, ...enter(e(24)), transform: `scale(${1 - pBtn * 0.04})` }}>
               <Plus size={18} color="#fff" strokeWidth={2.6} />ADICIONAR EQUIPAMENTO
             </div>
-            <div style={{ position: "absolute", right: 26, top: 70, width: 290, padding: 8, borderRadius: 16, background: "#fff", boxShadow: TC.shadow.l, border: "1px solid rgba(0,0,0,0.08)", opacity: Math.min(1, pop * 1.3), transform: `translateY(${(1 - pop) * -10}px) scale(${0.97 + 0.03 * pop})`, transformOrigin: "100% 0" }}>
+            <div style={{ position: "absolute", right: 26, top: 70, width: 290, padding: 8, borderRadius: 16, background: "#fff", boxShadow: TC.shadow.l, border: "1px solid rgba(0,0,0,0.08)", opacity: Math.max(0, Math.min(1, pop * 1.3)), transform: `translateY(${(1 - pop) * -10}px) scale(${0.97 + 0.03 * pop})`, transformOrigin: "100% 0" }}>
               <div style={{ padding: "6px 10px 8px", fontFamily: TC.font.text, fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", color: "#6B7079" }}>CATÁLOGO</div>
               {cat.map((c, i) => (
-                <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "6px 10px", borderRadius: 10, background: i === 1 ? "#F0F1F3" : "transparent" }}>
+                <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "6px 10px", borderRadius: 10, background: i === hover ? "#F0F1F3" : "transparent" }}>
                   <ResIcon id={c.id} size={32} variant="tint" />
                   <div style={{ fontFamily: TC.font.text, fontSize: 16, fontWeight: 560, color: "#111" }}>{c.l}</div>
                 </div>
               ))}
             </div>
-            <Cursor x={870} y={160} scale={1} />
+            {!film && <Cursor x={870} y={160} scale={1} />}
           </div>
           {/* inspetor do cenário */}
           <div style={{ position: "absolute", left: 1150, right: 40, top: 176, height: 410, borderLeft: "3px solid #111", paddingLeft: 26, boxSizing: "border-box", ...enter(e(20)) }}>
@@ -136,14 +180,20 @@ export const F11_SEEDS_Config: React.FC = () => {
                 <span style={{ color: "#5A5F68" }}>{a}</span><span style={{ color: "#111", fontWeight: 650 }}>{b}</span>
               </div>
             ))}
-            <div style={{ marginTop: 18, display: "inline-flex", padding: "11px 20px", borderRadius: 999, background: "#1A1A1A", color: "#fff", fontFamily: TC.font.text, fontSize: 16, fontWeight: 650 }}>Executar missão</div>
+            <div style={{ marginTop: 18, display: "inline-flex", padding: "11px 20px", borderRadius: 999, background: "#1A1A1A", color: "#fff", fontFamily: TC.font.text, fontSize: 16, fontWeight: 650, transform: `scale(${1 - pRun * 0.05})` }}>Executar missão</div>
           </div>
           <div style={{ position: "absolute", left: 40, right: 40, bottom: 24, display: "flex", gap: 26 }}>
             <Selo c="#2E9E57">Configuração física salva no inventário</Selo>
             <Selo c="#6B7079" hollow>O usuário configura recursos do catálogo; não cria novos modelos matemáticos</Selo>
           </div>
+          {film && modal > 0.001 && <Execucao k={modal} q={q} done={done} f={f} fps={fps} />}
         </SeedsWindow>
       </div>
+      {film && (() => {
+        const [x, y] = along(f, CUR);
+        const o = interpolate(f, [52, 64, 214, 228], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return <div style={{ opacity: o }}><Cursor x={x - 2} y={y - 2} press={Math.max(pBtn, pRun)} /></div>;
+      })()}
     </Stage>
   );
 };
@@ -211,10 +261,10 @@ const Partitura: React.FC<{ w: number; reveal: number }> = ({ w, reveal }) => {
   );
 };
 
-export const F12_SEEDS_Partitura: React.FC = () => {
+export const F12_SEEDS_Partitura: React.FC<FilmProps> = ({ film, cont }) => {
   const { e, f } = useE();
-  const w = e(4, "smooth");
-  const reveal = prog(f, 14, 100);
+  const w = cont ? 1 : e(4, "smooth");
+  const reveal = film ? prog(f, 16, 190, (x) => 1 - Math.pow(1 - x, 2)) : prog(f, 14, 100);
   const v = (a: (number | null)[]) => (a[IK] as number) ?? 0;
   const final = C4.custo_acumulado_R[N - 1] as number;
   const leg = [
@@ -223,7 +273,7 @@ export const F12_SEEDS_Partitura: React.FC = () => {
   ];
   return (
     <Stage t={TC}>
-      <HeadC n="06" cap="SEEDS" title="Partitura do despacho" sub="rodada C4 · dados gravados da simulação" />
+      <HeadC n="06" cap="SEEDS" title="Partitura do despacho" sub="rodada C4 · dados gravados da simulação" d={cont ? 12 : 0} o={film ? 1 - prog(f, 300, 312) : 1} />
       <div style={{ position: "absolute", left: M, top: 214, opacity: Math.min(1, w * 1.5), transform: `translateY(${(1 - w) * 60}px)` }}>
         <SeedsWindow w={1680} h={800} rail={8} microrrede={C4.microrrede} sub="inventário rev. 2">
           <div style={{ position: "absolute", left: 36, right: 36, top: 22, display: "flex", alignItems: "center", gap: 24 }}>
@@ -249,7 +299,7 @@ export const F12_SEEDS_Partitura: React.FC = () => {
             <Partitura w={1132} reveal={reveal} />
           </div>
           {/* inspetor do intervalo */}
-          <div style={{ position: "absolute", left: 1236, right: 36, top: 100, ...enter(e(30)) }}>
+          <div style={{ position: "absolute", left: 1236, right: 36, top: 100, ...enter(e(film ? 150 : 30)) }}>
             <div style={{ padding: "14px 20px", borderRadius: 18, background: "#fff", border: "1px solid rgba(0,0,0,0.07)" }}>
               <Label t={TC} size={14} color="#5A5F68">Intervalo {IK}</Label>
               <div style={{ fontFamily: TC.font.text, fontSize: 34, fontWeight: 760, letterSpacing: "-0.02em", color: "#111", marginTop: 2 }}>{hhmm(IK)}–{hhmm(IK + 1)}</div>
@@ -308,9 +358,10 @@ const CMP = {
   desempenho: [["1.540", "resoluções MILP (HiGHS)"], ["96", "janelas MPC executadas"], ["14,5 s", "tempo acumulado do HiGHS"], ["0", "violações físicas (auditoria)"]],
 };
 
-export const F13_SEEDS_Analise: React.FC = () => {
+export const F13_SEEDS_Analise: React.FC<FilmProps> = ({ cont }) => {
   const { e, f } = useE();
-  const w = e(4, "smooth");
+  const w = cont ? 1 : e(4, "smooth");
+  const cu = (d: number) => prog(f, d, d + 46);
   const box = { background: "#fff", borderRadius: 18, border: "1px solid rgba(0,0,0,0.07)" } as const;
   const cum = C4.custo_acumulado_R as number[];
   const cw = 510, chh = 168, cmax = 900;
@@ -318,7 +369,7 @@ export const F13_SEEDS_Analise: React.FC = () => {
   const path = cum.map((v, i) => `${i ? "L" : "M"}${(i / (N - 1)) * cw},${chh - (v / cmax) * chh}`).join(" ");
   return (
     <Stage t={TC}>
-      <HeadC n="06" cap="SEEDS" title="Comparar, medir e relatar" sub="comparador de rodadas, desempenho computacional e relatórios" />
+      <HeadC n="06" cap="SEEDS" title="Comparar, medir e relatar" sub="comparador de rodadas, desempenho computacional e relatórios" d={cont ? 12 : 0} />
       <div style={{ position: "absolute", left: M, top: 214, opacity: Math.min(1, w * 1.5), transform: `translateY(${(1 - w) * 60}px)` }}>
         <SeedsWindow w={1680} h={800} rail={8} microrrede={C4.microrrede} sub="inventário rev. 2">
           <div style={{ position: "absolute", left: 36, right: 36, top: 20 }}>
@@ -344,7 +395,7 @@ export const F13_SEEDS_Analise: React.FC = () => {
               {CMP.kpis.map((k, i) => (
                 <div key={k.l} style={{ ...box, flex: 1, padding: "16px 20px", opacity: Math.min(1, e(14 + i * 3) * 1.4), transform: `translateY(${(1 - e(14 + i * 3)) * 12}px)` }}>
                   <Label t={TC} size={14.5} color="#5A5F68">{k.l}</Label>
-                  <div style={{ fontFamily: TC.font.display, fontSize: 36, fontWeight: 780, letterSpacing: "-0.03em", color: "#111", marginTop: 4, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{k.v}</div>
+                  <div style={{ fontFamily: TC.font.display, fontSize: 36, fontWeight: 780, letterSpacing: "-0.03em", color: "#111", marginTop: 4, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{countStr(k.v, cu(16 + i * 6))}</div>
                   <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontFamily: TC.font.text, fontSize: 14 }}>
                     <span style={{ color: k.good ? "#2E8B4E" : "#B26A00", fontWeight: 600 }}>{k.d}</span><span style={{ color: "#7E8592" }}>{k.r}</span>
                   </div>
@@ -372,7 +423,7 @@ export const F13_SEEDS_Analise: React.FC = () => {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 16 }}>
                 {CMP.desempenho.map(([a, b], i) => (
                   <div key={b} style={{ padding: "14px 16px", borderRadius: 14, background: "#F5F5F3", opacity: Math.min(1, e(30 + i * 3) * 1.4) }}>
-                    <div style={{ fontFamily: TC.font.display, fontSize: 32, fontWeight: 780, color: "#111", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>{a}</div>
+                    <div style={{ fontFamily: TC.font.display, fontSize: 32, fontWeight: 780, color: "#111", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>{countStr(a, cu(40 + i * 6))}</div>
                     <Label t={TC} size={14} color="#5A5F68" style={{ marginTop: 2 }}>{b}</Label>
                   </div>
                 ))}

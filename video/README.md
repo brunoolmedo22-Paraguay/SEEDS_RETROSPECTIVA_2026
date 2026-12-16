@@ -13,6 +13,8 @@ python3 -I FERRAMENTAS/preparar_dados_seeds.py
 # 4. Dependências, pré-visualização e frames
 cd video && npm ci
 npx remotion studio
+npm run trilha          # trilha original do filme → public/audio/trilha_filme.wav
+npm run filme           # filme completo → ../ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4
 npm run frames          # slides finais F* → ENTREGAS/missao02_slides_finais/frames/*.png
 # frames de direção R02: PAT='^[A-C]-' OUT=../ENTREGAS/missao01_r02/frames bash ../FERRAMENTAS/render_frames.sh
 ```
@@ -21,8 +23,11 @@ Em ambiente sem download do Chrome Headless Shell, defina
 
 Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 
-## Composições — slides finais (missão 02, 120 frames cada, entrada animada)
-`F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`; mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.
+## Composição do filme
+`Filme` (5.210 frames ≈ 2 min 54 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
+
+## Composições — slides finais (missão 02)
+`F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`, cada uma com a duração da cena correspondente do filme; o still é o último frame. Mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.
 
 ## Composições (R02 — frames de direção de arte, 120 frames cada, entrada animada)
 | ID | Conteúdo |
@@ -40,5 +45,6 @@ Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 - `src/content.ts`: textos oficiais (títulos, nome, processo CNPq) com fonte documentada.
 - `src/data/bancadas.json`: perfis de exemplo das bancadas e curvas Solar digitalizadas (gerado).
 - `src/data/c4.json`, `c5.json`, `c6.json`: despacho gravado das rodadas C4/C5 (somente leitura das instantâneas) e entradas/números oficiais do C6 (gerados).
-- `src/cues.json`: marcações da prova de conceito rejeitada (usado só por `gerar_trilha.py`; será refeito).
+- `src/filme/`: o filme (`timeline.json`, `Filme.tsx` com as transições, `S_EM.tsx` com a cena animada do Energy Multimodel).
+- `src/cues.json`: marcações da prova de conceito rejeitada (usado só pelo legado `gerar_trilha.py`).
 - Fontes em `public/fonts` (SIL OFL 1.1: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono); ícones `lucide-react` (ISC).

@@ -127,6 +127,24 @@ const CONTENT: Partial<Record<Bench, BenchContent>> = {
       return <Bars t={t} w={w} h={h} values={v} max={60} colors={[RES.h2.cor]} labels={v.map((_, i) => `13:0${i}`)} valueLabels={v.map((x) => fmt(x))} grow={grow} gap={0.55} font={16} />;
     },
   },
+  eolica: {
+    titulo: "Perfil de potência e energia", sub: "Nordex N117/2400 · exemplo sintético (litoral do Ceará) · 1 semana, passo de 10 min",
+    chip: "Simulação concluída",
+    kpis: [
+      { label: "Referência unitária", value: "2,40", unit: "MW" },
+      { label: "Rotor", value: "117", unit: "m" },
+      { label: "Densidade de referência", value: "1,225", unit: "kg/m³" },
+      { label: "Aerogeradores", value: "1" },
+    ],
+    chartTitle: "Velocidade do vento (entrada)", chartUnit: "m/s",
+    legend: [{ color: RES.wind.cor, label: "Altura do cubo · perfil de exemplo" }],
+    chart: (t, w, h, reveal, id) => (
+      <LineChart t={t} id={id} w={w} h={h} reveal={reveal} xd={[0, 1007]} yd={[0, 14]}
+        xt={[0, 144, 288, 432, 576, 720, 864, 1007].map((v, i) => ({ v, label: i === 7 ? "7 d" : `${i} d` }))}
+        yt={[0, 4, 8, 12].map((v) => ({ v, label: String(v) }))}
+        series={[{ y: D.eolica.v_ms, color: RES.wind.cor, width: 2.2, area: true }]} />
+    ),
+  },
   termica: {
     titulo: "Usina termelétrica de grande porte", sub: "Gás natural · programa de exemplo com violações de teste",
     chip: "Inflexibilidade habilitada",

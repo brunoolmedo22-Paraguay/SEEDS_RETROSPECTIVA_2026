@@ -53,10 +53,10 @@ export const F02_Objetivos: React.FC = () => {
         </div>
       </Widget>
       {/* conector "+" */}
-      <div style={{ position: "absolute", left: M + W1 - 14, top: Y + H1 / 2 - 26, width: 52, height: 52, borderRadius: 26, background: "#fff", boxShadow: TC.shadow.m, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 3, ...enter(e(10)) }}>
+      <div style={{ position: "absolute", left: M + W1 - 14, top: Y + H1 / 2 - 26, width: 52, height: 52, borderRadius: 26, background: "#fff", boxShadow: TC.shadow.m, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 3, ...enter(e(28)) }}>
         <Plus size={26} color={TC.accent} strokeWidth={2.6} />
       </div>
-      <Widget x={M + W1 + 24} y={Y} w={W1} h={H1} d={8} bg={TC.accent} pad={44}>
+      <Widget x={M + W1 + 24} y={Y} w={W1} h={H1} d={36} bg={TC.accent} pad={44}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <Label t={TC} size={18} weight={650} color="rgba(255,255,255,0.72)">Ampliação do escopo</Label>
           <Pill t={TC} size={15} bg="rgba(255,255,255,0.14)" color="#fff">Contribuição adicional</Pill>
@@ -69,9 +69,9 @@ export const F02_Objetivos: React.FC = () => {
         </div>
         <HierarquiaMini />
       </Widget>
-      <Label t={TC} size={16} weight={650} color={TC.ink3} style={{ position: "absolute", left: M + 4, top: 712, letterSpacing: "0.06em", textTransform: "uppercase", ...enter(e(14)) }}>Ampliações ao longo do desenvolvimento</Label>
+      <Label t={TC} size={16} weight={650} color={TC.ink3} style={{ position: "absolute", left: M + 4, top: 712, letterSpacing: "0.06em", textTransform: "uppercase", ...enter(e(70)) }}>Ampliações ao longo do desenvolvimento</Label>
       {amp.map((a, i) => (
-        <Widget key={a.t} x={M + i * (tw + 24)} y={746} w={tw} h={208} d={16 + i * 2} pad={30}>
+        <Widget key={a.t} x={M + i * (tw + 24)} y={746} w={tw} h={208} d={80 + i * 10} pad={30}>
           <div style={{ display: "flex", gap: 8 }}>
             {a.r ? a.r.map((r) => <ResIcon key={r} id={r} size={54} variant="tint" />) : <Tile icon={a.i!} size={54} color={TC.accent} bg="#E6EDF7" />}
           </div>
@@ -88,7 +88,7 @@ export const F02_Objetivos: React.FC = () => {
 const HierarquiaMini: React.FC = () => {
   const { f } = useE();
   const W = 740, N = 24, cw = W / N;
-  const k = Math.min(9, Math.max(0, Math.floor((f - 30) / 6)));
+  const k = Math.min(9, Math.max(0, Math.floor((f - 60) / 9)));
   return (
     <svg width={W} height={150} style={{ position: "absolute", left: 44, bottom: 40 }}>
       <rect x={0} y={0} width={W} height={14} rx={7} fill="rgba(255,255,255,0.18)" />
@@ -139,7 +139,7 @@ export const F03_Fundamentacao: React.FC = () => {
       {/* chamadas da lacuna */}
       <div style={{ position: "absolute", left: M, top: 640, width: 560, display: "flex", flexDirection: "column", gap: 16 }}>
         {["Configuração do modelo de referência difícil de reproduzir", "Rastreabilidade paramétrica limitada"].map((s, i) => (
-          <div key={s} style={{ display: "flex", alignItems: "center", gap: 18, padding: "18px 22px", borderRadius: 16, border: `2px dashed ${RES.h2.cor}`, background: "rgba(14,158,142,0.05)", ...enter(e(34 + i * 4), 16, 6) }}>
+          <div key={s} style={{ display: "flex", alignItems: "center", gap: 18, padding: "18px 22px", borderRadius: 16, border: `2px dashed ${RES.h2.cor}`, background: "rgba(14,158,142,0.05)", ...enter(e(96 + i * 16), 16, 6) }}>
             <div style={{ width: 34, height: 34, borderRadius: 17, background: RES.h2.cor, color: "#fff", fontFamily: TB.font.display, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{i + 1}</div>
             <div style={{ fontFamily: TB.font.display, fontSize: 23, fontWeight: 650, color: TB.ink, letterSpacing: "-0.015em", lineHeight: 1.2 }}>{s}</div>
           </div>
@@ -156,9 +156,9 @@ export const F03_Fundamentacao: React.FC = () => {
               <div style={{ fontFamily: TB.font.display, fontSize: 24, fontWeight: 720, color: TB.ink, letterSpacing: "-0.02em" }}>{c.nome}</div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 20 }}>
-              {Array.from({ length: c.n }).map((_, i) => <ArticleCard key={i} tech={c.tech} color={RES[c.res].cor} i={i + ci} k={e(12 + ci * 2 + i * 2.2)} />)}
+              {Array.from({ length: c.n }).map((_, i) => <ArticleCard key={i} tech={c.tech} color={RES[c.res].cor} i={i + ci} k={e(12 + ci * 6 + i * 4)} />)}
               {gap && [0, 1].map((j) => (
-                <div key={j} style={{ width: CW, height: 82, borderRadius: 10, border: `2px dashed ${RES.h2.cor}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", background: "rgba(14,158,142,0.04)", opacity: Math.min(1, e(30 + j * 4) * 1.3) }}>
+                <div key={j} style={{ width: CW, height: 82, borderRadius: 10, border: `2px dashed ${RES.h2.cor}`, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", background: "rgba(14,158,142,0.04)", opacity: Math.min(1, e(92 + j * 16) * 1.3) }}>
                   <div style={{ width: 34, height: 34, borderRadius: 17, background: RES.h2.cor, color: "#fff", fontFamily: TB.font.display, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>{j + 1}</div>
                 </div>
               ))}
@@ -166,7 +166,7 @@ export const F03_Fundamentacao: React.FC = () => {
           </div>
         );
       })}
-      <Label t={TB} size={15} color={TB.ink3} style={{ position: "absolute", left: X0, top: 880, opacity: Math.min(1, f / 40) }}>
+      <Label t={TB} size={15} color={TB.ink3} style={{ position: "absolute", left: X0, top: 880, opacity: Math.min(1, Math.max(0, (f - 120) / 30)) }}>
         Representação qualitativa · sem contagem de publicações · curvas típicas sem escala
       </Label>
     </Stage>
@@ -195,7 +195,7 @@ const CODE: Tok[][] = [
 export const F04_Computacional: React.FC = () => {
   const { e, f } = useE();
   const total = CODE.reduce((a, l) => a + l.reduce((b, t) => b + t[0].length, 0) + 1, 0);
-  const typed = Math.min(total, Math.max(0, (f - 14) * 9));
+  const typed = Math.min(total, Math.max(0, (f - 24) * 4));
   let left = typed;
   const Y = 214, HH = 712;
   const curves: { tech: Tech; res: ResId; nome: string; eixo: string }[] = [
@@ -269,7 +269,7 @@ export const F04_Computacional: React.FC = () => {
               <div style={{ fontFamily: TC.font.display, fontSize: 22, fontWeight: 740, color: TC.ink, letterSpacing: "-0.02em" }}>{c.nome}</div>
             </div>
             <div style={{ marginTop: 26 }}>
-              <Glyph tech={c.tech} w={w - 52} h={h - 148} color={RES[c.res].cor} sw={3.4} axes="#C3C8D0" area reveal={Math.min(1, Math.max(0, (f - 30 - i * 8) / 40))} />
+              <Glyph tech={c.tech} w={w - 52} h={h - 148} color={RES[c.res].cor} sw={3.4} axes="#C3C8D0" area reveal={Math.min(1, Math.max(0, (f - 120 - i * 18) / 50))} />
             </div>
             <Label t={TC} size={14.5} color={TC.ink3} style={{ marginTop: 12 }}>{c.eixo}</Label>
           </Widget>
