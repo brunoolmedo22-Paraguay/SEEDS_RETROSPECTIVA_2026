@@ -13,6 +13,8 @@ import { enter, sp, prog, mix } from "../design/motion";
 import { TC, M, useE, Widget, HeadC, Fonte } from "./kit";
 import { Words } from "./motion2";
 import { Glyph, Tech } from "./Glyphs";
+import { Embarcacao3D } from "./Embarcacao3D";
+import PART from "./particulas_logos.json";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -103,112 +105,8 @@ const Folha: React.FC<{ w: number; h: number; mark: (i: number) => number; lift:
   );
 };
 
-/* --------------------------------------------------- embarcação conceitual em baixa poligonagem (3D → SVG) */
-type V3 = [number, number, number];
-const NS = 11;
-const hull = (() => {
-  const st: V3[][] = [];
-  for (let s = 0; s < NS; s++) {
-    const u = s / (NS - 1), x = -1 + 2 * u;
-    const b = 0.3 * Math.pow(Math.max(0, 1 - Math.pow(u, 2.2)), 0.6);
-    const zd = 0.12 + 0.16 * Math.pow(u, 2.2), zk = -0.2 + 0.2 * Math.pow(u, 2.6);
-    const sec: [number, number][] = [[b, zd], [0.93 * b, zk * 0.25 + zd * 0.2], [0.55 * b, zk + 0.03], [0, zk]];
-    st.push([...sec.map(([y, z]) => [x, y, z] as V3), ...sec.slice(0, 3).reverse().map(([y, z]) => [x, -y, z] as V3)]);
-  }
-  return st; // NS × 7 pontos (estibordo deck → quilha → bombordo deck)
-})();
-const cabin = (() => {
-  const u0 = 0.14, u1 = 0.52, hw = 0.19, top = 0.2;
-  const zd = (u: number) => 0.12 + 0.16 * Math.pow(u, 2.2);
-  const x0 = -1 + 2 * u0, x1 = -1 + 2 * u1;
-  const b: V3[] = [[x0, hw, zd(u0)], [x1, hw, zd(u1)], [x1, -hw, zd(u1)], [x0, -hw, zd(u0)]];
-  const t: V3[] = [[x0 + 0.03, hw - 0.03, zd(u0) + top], [x1 - 0.12, hw - 0.03, zd(u1) + top * 0.9], [x1 - 0.12, -hw + 0.03, zd(u1) + top * 0.9], [x0 + 0.03, -hw + 0.03, zd(u0) + top]];
-  return { b, t };
-})();
-
-const Embarcacao: React.FC<{ w: number; h: number; wire: number; faces: number; rot: number; icons: number[] }> = ({ w, h, wire, faces, rot, icons }) => {
-  const th = rot, ph = 0.2, S = w * 0.44, Fd = 3.4, cx = w / 2, cy = h * 0.56;
-  const P = (v: V3) => {
-    const xr = v[0] * Math.cos(th) - v[1] * Math.sin(th), yr = v[0] * Math.sin(th) + v[1] * Math.cos(th);
-    const depth = yr * Math.cos(ph) + v[2] * Math.sin(ph);
-    const yv = v[2] * Math.cos(ph) - yr * Math.sin(ph);
-    const s = Fd / (Fd + depth);
-    return { x: cx + xr * S * s, y: cy - yv * S * s, z: depth };
-  };
-  const L = [0.35, 0.75, 0.55];
-  const shade = (a: V3, b: V3, c: V3) => {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-    const l = Math.hypot(n[0], n[1], n[2]) || 1;
-    return Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / l);
-  };
-  type Face = { pts: V3[]; col: [number, number, number]; ord: number };
-  const fs: Face[] = [];
-  for (let s = 0; s < NS - 1; s++) for (let j = 0; j < 6; j++) fs.push({ pts: [hull[s][j], hull[s + 1][j], hull[s + 1][j + 1], hull[s][j + 1]], col: [222, 230, 242], ord: s / NS });
-  for (let s = 0; s < NS - 1; s++) fs.push({ pts: [hull[s][0], hull[s + 1][0], hull[s + 1][6], hull[s][6]], col: [205, 186, 160], ord: s / NS }); // convés
-  fs.push({ pts: hull[0], col: [200, 210, 226], ord: 0 }); // popa
-  const { b, t } = cabin;
-  for (let i = 0; i < 4; i++) fs.push({ pts: [b[i], b[(i + 1) % 4], t[(i + 1) % 4], t[i]], col: [236, 240, 247], ord: 0.5 });
-  fs.push({ pts: t, col: [232, 155, 12], ord: 0.6 }); // teto com painéis FV
-  const proj = fs.map((fc) => ({ ...fc, pp: fc.pts.map(P) })).sort((a, b2) => b2.pp.reduce((s, p) => s + p.z, 0) / b2.pp.length - a.pp.reduce((s, p) => s + p.z, 0) / a.pp.length);
-  // arestas (ordem de popa para proa)
-  const edges: [V3, V3][] = [];
-  for (let s = 0; s < NS; s++) for (let j = 0; j < 6; j++) edges.push([hull[s][j], hull[s][j + 1]]);
-  for (let j = 0; j < 7; j++) for (let s = 0; s < NS - 1; s++) edges.push([hull[s][j], hull[s + 1][j]]);
-  for (let i = 0; i < 4; i++) edges.push([b[i], t[i]], [t[i], t[(i + 1) % 4]]);
-  edges.sort((a, c) => (a[0][0] + a[1][0]) - (c[0][0] + c[1][0]));
-  const nE = edges.length;
-  // grade do "ambiente virtual" (plano da linha d'água)
-  const grid: React.ReactNode[] = [];
-  for (let i = -6; i <= 6; i++) {
-    const a = P([i * 0.3, -1.8, -0.08]), c = P([i * 0.3, 1.8, -0.08]);
-    const a2 = P([-1.8, i * 0.3, -0.08]), c2 = P([1.8, i * 0.3, -0.08]);
-    grid.push(<line key={`g${i}`} x1={a.x} y1={a.y} x2={c.x} y2={c.y} stroke="#2B3A4F" strokeWidth={1} />, <line key={`h${i}`} x1={a2.x} y1={a2.y} x2={c2.x} y2={c2.y} stroke="#2B3A4F" strokeWidth={1} />);
-  }
-  const pvRoof = [0.25, 0.5, 0.75].map((q, i) => { const a = P([mix(t[0][0], t[1][0], q), t[0][1], mix(t[0][2], t[1][2], q)]), c = P([mix(t[3][0], t[2][0], q), t[3][1], mix(t[3][2], t[2][2], q)]); return <line key={i} x1={a.x} y1={a.y} x2={c.x} y2={c.y} stroke="#8A5600" strokeWidth={1.2} opacity={faces} />; });
-  const anchors: { res: ResId; p: V3; dx: number; dy: number }[] = [
-    { res: "pv", p: [(t[0][0] + t[1][0]) / 2, 0, t[0][2]], dx: -10, dy: -120 },
-    { res: "bat", p: [-0.55, 0, 0.0], dx: -40, dy: 120 },
-    { res: "h2", p: [0.1, 0, -0.02], dx: 120, dy: 96 },
-  ];
-  return (
-    <svg width={w} height={h} style={{ display: "block" }}>
-      <defs>
-        <radialGradient id="vp-glow" cx="50%" cy="58%" r="60%"><stop offset="0%" stopColor="#1C3350" /><stop offset="100%" stopColor="#0B0F15" /></radialGradient>
-      </defs>
-      <rect width={w} height={h} fill="url(#vp-glow)" />
-      <g opacity={Math.min(1, wire * 3)}>{grid}</g>
-      {proj.map((fc, i) => {
-        const o = Math.min(1, Math.max(0, (faces * 1.4 - fc.ord) * 2.2));
-        if (o <= 0) return null;
-        const k = 0.55 + 0.45 * shade(fc.pts[0], fc.pts[1], fc.pts[2]);
-        const [r, g, bb] = fc.col;
-        return <polygon key={i} points={fc.pp.map((p) => `${p.x},${p.y}`).join(" ")} fill={`rgb(${r * k | 0},${g * k | 0},${bb * k | 0})`} opacity={o} stroke={`rgba(255,255,255,${0.35 * o})`} strokeWidth={0.8} />;
-      })}
-      {pvRoof}
-      {edges.map(([a, c], i) => {
-        const q = Math.min(1, Math.max(0, wire * nE - i));
-        if (q <= 0) return null;
-        const pa = P(a), pc = P(c);
-        return <line key={i} x1={pa.x} y1={pa.y} x2={pa.x + (pc.x - pa.x) * q} y2={pa.y + (pc.y - pa.y) * q} stroke="#6FD3FF" strokeWidth={1.4} opacity={0.9 * (1 - faces * 0.75)} strokeLinecap="round" />;
-      })}
-      {anchors.map((a, i) => {
-        const k = icons[i] ?? 0; if (k <= 0.01) return null;
-        const p = P(a.p), lx = p.x + a.dx * k, ly = p.y + a.dy * k;
-        return (
-          <g key={a.res} opacity={Math.min(1, k * 1.5)}>
-            <circle cx={p.x} cy={p.y} r={5} fill={RES[a.res].cor} stroke="#fff" strokeWidth={2} />
-            <line x1={p.x} y1={p.y} x2={lx} y2={ly} stroke="rgba(255,255,255,0.6)" strokeWidth={1.4} />
-            <foreignObject x={lx - 22} y={ly - 22} width={44} height={44}><ResIcon id={a.res} size={44} variant="solid" /></foreignObject>
-          </g>
-        );
-      })}
-    </svg>
-  );
-};
-
 export const F04a_PapelVirtual: React.FC = () => {
-  const { e, f } = useE();
+  const { e, f, fps } = useE();
   const Y = 226, HH = 620;
   const PX = M, PW = 430, EX = PX + PW + 50, EW = 600, VX = EX + EW + 50, VW = 1800 - VX;
   const mark = (i: number) => prog(f, 40 + i * 14, 62 + i * 14);
@@ -222,8 +120,25 @@ export const F04a_PapelVirtual: React.FC = () => {
   const run = f >= 196 && f < 206 ? 1 : 0;
   const vp = e(176, "smooth");
   const wire = prog(f, 192, 262, (x) => x);
-  const faces = prog(f, 246, 300, (x) => x);
-  const rot = 0.32 + 0.42 * interpolate(f, [176, 380], [0, 1], cl);
+  const faces = prog(f, 246, 306, (x) => x);
+  const day = prog(f, 256, 316);
+  // o ambiente virtual toma a tela inteira e a embarcação parte
+  const XP = 318;
+  const ex = sp(f, fps, XP, "smooth", 50);
+  const nav = prog(f, XP + 10, XP + 90, (x) => x * x * (3 - 2 * x));
+  // distância percorrida = integral da velocidade (a água desliza sob o casco)
+  const vel = (q: number) => 0.0125 * prog(q, XP + 10, XP + 90, (x) => x * x * (3 - 2 * x));
+  let dist = 0; for (let q = XP + 10; q < f; q++) dist += vel(q);
+  const FL = XP + 74;
+  const flow = [0, 1, 2, 3].map((i) => prog(f, FL + i * 18, FL + i * 18 + 30, (x) => x));
+  const labels = [0, 1, 2, 3].map((i) => e(FL + 8 + i * 18));
+  const vx = mix(VX, 0, ex), vy = mix(Y, 0, ex), vw = mix(VW, 1920, ex), vh = mix(HH, 1080, ex);
+  const orbit = interpolate(f, [176, 600], [0, 1], cl);
+  const cam = {
+    th: mix(-0.62, -0.22, orbit), ph: mix(0.6, 0.7, ex),
+    S: mix(VW * 0.36, 540, ex), cx: vw * mix(0.5, 0.58, ex), cy: vh * mix(0.52, 0.58, ex),
+  };
+  const back = 1 - ex;
   const cap = (x: number, w: number, txt: string, d: number) => (
     <div style={{ position: "absolute", left: x, top: Y + HH + 22, width: w, textAlign: "center", ...enter(e(d)) }}>
       <Label t={TC} size={18} weight={650} color={TC.ink2}>{txt}</Label>
@@ -239,36 +154,42 @@ export const F04a_PapelVirtual: React.FC = () => {
   });
   return (
     <Stage t={TC}>
-      <HeadC n="03" cap="Desenvolvimento computacional" title="Do papel ao ambiente virtual" sub="modelos físicos convertidos em código" />
-      {/* artigo */}
-      <div style={{ position: "absolute", left: PX, top: Y, ...enter(e(4, "smooth"), 40, 10) }}>
-        <div style={{ transform: `rotate(${mix(-2.5, -1, e(4, "smooth"))}deg)` }}>
-          <Folha w={PW} h={HH} mark={mark} lift={lift} />
+      <div style={{ position: "absolute", inset: 0, opacity: back, filter: ex > 0.01 ? `blur(${ex * 10}px)` : undefined, transform: `scale(${1 - 0.05 * ex})` }}>
+        <HeadC n="03" cap="Desenvolvimento computacional" title="Do papel ao ambiente virtual" sub="modelos físicos convertidos em código" />
+        {/* artigo */}
+        <div style={{ position: "absolute", left: PX, top: Y, ...enter(e(4, "smooth"), 40, 10) }}>
+          <div style={{ transform: `rotate(${mix(-2.5, -1, e(4, "smooth"))}deg)` }}>
+            <Folha w={PW} h={HH} mark={mark} lift={lift} />
+          </div>
         </div>
+        {/* editor */}
+        <Widget x={EX} y={Y} w={EW} h={HH} d={70} pad={0} style={{ background: "#FBFBFC" }}>
+          <EditorChrome file="recursos.py" icon={<Img src={staticFile("img/logos/terceiros/python.svg")} style={{ width: 17 }} />}
+            right={<div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 14px", borderRadius: 999, background: run ? "#1A1A1A" : "#E6EDF7", color: run ? "#fff" : TC.accent, fontFamily: TC.font.text, fontSize: 14, fontWeight: 650, transform: `scale(${1 - run * 0.05})`, ...enter(e(150)) }}><Play size={13} fill="currentColor" />simular</div>}>
+            <div style={{ padding: "26px 0" }}><Codigo lines={CODE2} typed={typed} size={18.5} lh={2.0} /></div>
+          </EditorChrome>
+        </Widget>
+        {pills}
+        {[EX - 38, VX - 38].map((x, i) => (
+          <div key={x} style={{ position: "absolute", left: x, top: Y + HH / 2 - 13, ...enter(e(i ? 172 : 66)) }}><ChevronRight size={26} color={TC.ink3} strokeWidth={2.4} /></div>
+        ))}
+        {cap(PX, PW, "Modelo físico · artigo", 10)}
+        {cap(EX, EW, "Implementação · código", 76)}
+        {cap(VX, VW, "Ambiente virtual · embarcação", 182)}
       </div>
-      {/* editor */}
-      <Widget x={EX} y={Y} w={EW} h={HH} d={70} pad={0} style={{ background: "#FBFBFC" }}>
-        <EditorChrome file="recursos.py" icon={<Img src={staticFile("img/logos/terceiros/python.svg")} style={{ width: 17 }} />}
-          right={<div style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 14px", borderRadius: 999, background: run ? "#1A1A1A" : "#E6EDF7", color: run ? "#fff" : TC.accent, fontFamily: TC.font.text, fontSize: 14, fontWeight: 650, transform: `scale(${1 - run * 0.05})`, ...enter(e(150)) }}><Play size={13} fill="currentColor" />simular</div>}>
-          <div style={{ padding: "26px 0" }}><Codigo lines={CODE2} typed={typed} size={18.5} lh={2.0} /></div>
-        </EditorChrome>
-      </Widget>
-      {pills}
-      {/* ambiente virtual */}
-      <div style={{ position: "absolute", left: VX, top: Y, width: VW, height: HH, borderRadius: TC.radius.l, overflow: "hidden", boxShadow: TC.shadow.l,
+      {/* ambiente virtual (cresce até ocupar a tela) */}
+      <div style={{ position: "absolute", left: vx, top: vy, width: vw, height: vh, borderRadius: TC.radius.l * (1 - ex), overflow: "hidden", boxShadow: ex < 0.99 ? TC.shadow.l : undefined,
         opacity: Math.min(1, vp * 1.4), transform: `translateY(${(1 - vp) * 30}px) scale(${0.94 + 0.06 * vp})`, filter: vp < 1 ? `blur(${(1 - vp) * 8}px)` : undefined }}>
-        <Embarcacao w={VW} h={HH} wire={wire} faces={faces} rot={rot} icons={[0, 1, 2].map((i) => e(298 + i * 8))} />
-        <div style={{ position: "absolute", left: 24, top: 20, display: "flex", alignItems: "center", gap: 10, fontFamily: TC.font.mono, fontSize: 14, color: "#8FB8E0" }}>
-          <div style={{ width: 8, height: 8, borderRadius: 4, background: f > 300 ? "#2CC7A1" : "#E89B0C" }} />{f > 300 ? "ambiente virtual · pronto" : "renderizando…"}
+        <Embarcacao3D w={vw} h={vh} f={f} cam={cam} wire={wire} faces={faces} day={day} nav={nav} dist={dist} flow={flow} labels={labels} />
+        <div style={{ position: "absolute", left: mix(24, 120, ex), top: mix(20, 64, ex), display: "flex", alignItems: "center", gap: 10, fontFamily: TC.font.mono, fontSize: mix(14, 17, ex), color: day > 0.5 ? "rgba(255,255,255,0.85)" : "#8FB8E0" }}>
+          <div style={{ width: 8, height: 8, borderRadius: 4, background: f > 306 ? "#2CC7A1" : "#E89B0C" }} />{f < 306 ? "renderizando…" : f < XP + 20 ? "ambiente virtual · pronto" : "ambiente virtual · simulando"}
         </div>
+        <div style={{ position: "absolute", left: 120, top: 104, fontFamily: TC.font.display, fontSize: 64, fontWeight: 770, letterSpacing: "-0.035em", lineHeight: 1.06, color: "#fff", opacity: ex, width: 900, textShadow: "0 4px 30px rgba(4,30,52,0.35)" }}>
+          <Words text="Simulando a embarcação movida a *hidrogênio verde*" d={XP + 30} st={2.6} hl="#8EF0DC" />
+        </div>
+        <div style={{ position: "absolute", right: 64, bottom: 40, fontFamily: TC.font.text, fontSize: 15, color: "rgba(255,255,255,0.75)", opacity: ex }}>Embarcação, ambiente e fluxo de energia conceituais · sem escala · código ilustrativo</div>
       </div>
-      {[EX - 38, VX - 38].map((x, i) => (
-        <div key={x} style={{ position: "absolute", left: x, top: Y + HH / 2 - 13, ...enter(e(i ? 172 : 66)) }}><ChevronRight size={26} color={TC.ink3} strokeWidth={2.4} /></div>
-      ))}
-      {cap(PX, PW, "Modelo físico · artigo", 10)}
-      {cap(EX, EW, "Implementação · código", 76)}
-      {cap(VX, VW, "Ambiente virtual · embarcação", 182)}
-      <Fonte t={TC} right style={{ bottom: 30 }}>Equações abstraídas · código ilustrativo · embarcação conceitual, sem escala</Fonte>
+      <div style={{ opacity: back }}><Fonte t={TC} right style={{ bottom: 30 }}>Equações abstraídas · código ilustrativo · embarcação conceitual, sem escala</Fonte></div>
     </Stage>
   );
 };
@@ -290,54 +211,87 @@ const CODE: Tok[][] = [
   [["    painel.", D], ["adicionar", F], ["(recurso.nome, serie)", D]],
 ];
 
+const hx = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const PM = (PART.m as [number, number, string][]).map(([x, y, c]) => ({ x, y, c: hx(c) }));
+const PP = (PART.p as [number, number, string][]).map(([x, y, c]) => ({ x, y, c: hx(c) }));
+const io3 = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+/** Transição: o logotipo do MATLAB se desfaz em partículas (amostradas do próprio logotipo) que voam e se
+ *  reagrupam no logotipo do Python; ao fim, o logotipo original do Python assume o lugar. */
+const Particulas: React.FC<{ f: number; d0: number; cx: number; cy: number; R: number }> = ({ f, d0, cx, cy, R }) => {
+  if (f < d0 || f > d0 + 96) return null;
+  const fade = 1 - prog(f, d0 + 78, d0 + 92, (x) => x);
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, zIndex: 25 }}>
+      {PM.map((m, i) => {
+        const pp = PP[i];
+        const h = Math.sin(i * 12.9898) * 43758.5453, rnd = h - Math.floor(h);
+        const di = ((m.x + 1) / 2) * 26 + rnd * 12;
+        const q = io3(Math.max(0, Math.min(1, (f - d0 - 4 - di) / 42)));
+        const bump = Math.sin(Math.PI * q);
+        const x = mix(m.x, pp.x, q), y = mix(m.y, pp.y, q);
+        const ang = 1.1 * bump * (rnd > 0.5 ? 1 : 0.7), rr = 1 + (0.45 + 0.5 * rnd) * bump;
+        const X = (x * Math.cos(ang) - y * Math.sin(ang)) * rr, Yy = (x * Math.sin(ang) + y * Math.cos(ang)) * rr;
+        const c = m.c.map((v, k) => Math.round(mix(v, pp.c[k], Math.min(1, q * 1.2))));
+        const o = Math.min(1, (f - d0) / 5) * fade;
+        return <circle key={i} cx={cx + X * R} cy={cy + Yy * R} r={R * 0.026 * (1 + 0.5 * bump)} fill={`rgb(${c[0]},${c[1]},${c[2]})`} opacity={o * (0.85 + 0.15 * (1 - bump))} />;
+      })}
+    </svg>
+  );
+};
+
 export const F04b_MatlabPython: React.FC = () => {
   const { e, f, fps } = useE();
-  const T0 = 128; // início do slide (depois da fusão dos logotipos)
+  const T0 = 200; // início do slide (depois da transição dos logotipos)
   let acc = 0;
   const offs = CODE.map((l) => { const o = acc; acc += l.reduce((a, t) => a + t[0].length, 0) + 1; return o; });
   const typed = (li: number) => (f - T0 - 34) * 4 - offs[li];
   const Y = 214, HH = 712, EX = M + 424;
-  // fusão: MATLAB e Python se aproximam, o MATLAB se dissolve dentro do Python
-  const kM = e(4, "smooth"), kP = e(26, "smooth");
-  const mg = sp(f, fps, 54, "smooth", 46);
+  const HX = 960, HY = 610, HS = 260, D0 = 72;
+  const kM = e(22, "smooth");
+  const pyIn = prog(f, D0 + 70, D0 + 88, (x) => x);
   const fly = sp(f, fps, T0 - 6, "smooth");
-  const ring = prog(f, 90, 126, (x) => x);
-  const mx = mix(700, 930, mg), px = mix(1220, 990, mg);
+  const ring = prog(f, D0 + 76, D0 + 112, (x) => x);
   const tabX = EX + 22 + 3 * 13 + 2 * 9 + 18 + 14 + 9, tabY = Y + 29;
-  const pS = mix(1 + 0.12 * mg, 18 / 190, fly);
-  const pX = mix(px, tabX, fly), pY = mix(470, tabY, fly);
+  const pS = mix(HS / 190, 18 / 190, fly);
+  const pX = mix(HX, tabX, fly), pY = mix(HY, tabY, fly);
   const heroOut = 1 - Math.min(1, fly * 1.6);
+  const mOut = prog(f, D0, D0 + 6, (x) => x);
   const curves: { tech: Tech; res: ResId; nome: string; eixo: string }[] = [
     { tech: "pv", res: "pv", nome: "Fotovoltaica", eixo: "corrente × tensão" },
     { tech: "bat", res: "bat", nome: "Bateria", eixo: "tensão × carga extraída" },
     { tech: "wind", res: "wind", nome: "Eólica", eixo: "potência × vento" },
     { tech: "h2", res: "h2", nome: "PEMFC", eixo: "tensão × corrente" },
   ];
+  const lbl = (txt: string, o: number) => (
+    <div style={{ position: "absolute", left: 0, right: 0, top: HY + HS / 2 + 34, textAlign: "center", fontFamily: TC.font.display, fontSize: 36, fontWeight: 740, letterSpacing: "-0.03em", color: TC.ink2, opacity: o * heroOut, transform: `translateY(${(1 - o) * 12}px)` }}>{txt}</div>
+  );
   return (
     <Stage t={TC}>
       <HeadC n="03" cap="Desenvolvimento computacional" title="De MATLAB/Simulink a Python" d={T0 - 4} />
-      {/* — herói: fusão dos logotipos — */}
+      {/* — herói: frase-ponte + transição de partículas — */}
       {heroOut > 0.001 && (
         <>
-          <div style={{ position: "absolute", left: mx - 95, top: 470 - 95, width: 190, height: 190, display: "flex", alignItems: "center", justifyContent: "center",
-            opacity: Math.min(1, kM * 1.4) * (1 - Math.max(0, Math.min(1, (mg - 0.5) / 0.45))), transform: `scale(${(0.85 + 0.15 * kM) * (1 - 0.35 * Math.max(0, mg - 0.4))})`, filter: mg > 0.5 ? `blur(${(mg - 0.5) * 18}px)` : kM < 1 ? `blur(${(1 - kM) * 8}px)` : undefined }}>
-            <Img src={staticFile("img/logos/terceiros/matlab_membrane.png")} style={{ width: 170 }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 170, textAlign: "center", fontFamily: TC.font.display, fontSize: 70, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.1, color: TC.ink }}>
+            <Words text="A implementação passou de" d={4} st={2.4} out={T0 - 30} />
+            <br />
+            <Words text="MATLAB a *Python*." d={18} st={3} hl="#3776AB" out={T0 - 26} />
           </div>
+          <div style={{ position: "absolute", left: HX - HS / 2, top: HY - HS / 2, width: HS, height: HS, display: "flex", alignItems: "center", justifyContent: "center",
+            opacity: Math.min(1, kM * 1.4) * (1 - mOut), transform: `scale(${0.85 + 0.15 * kM})`, filter: kM < 1 ? `blur(${(1 - kM) * 8}px)` : undefined }}>
+            <Img src={staticFile("img/logos/terceiros/matlab_membrane.png")} style={{ width: HS, height: HS, objectFit: "contain" }} />
+          </div>
+          {lbl("MATLAB / Simulink", Math.min(1, kM * 1.4) * (1 - prog(f, D0 + 4, D0 + 22, (x) => x)))}
+          {lbl("Python", prog(f, D0 + 74, D0 + 96))}
           <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: heroOut }}>
-            {ring > 0 && ring < 1 && <circle cx={960} cy={470} r={110 + ring * 260} fill="none" stroke={TC.accent} strokeOpacity={0.35 * (1 - ring)} strokeWidth={3} />}
-            {ring > 0.15 && ring < 1 && <circle cx={960} cy={470} r={110 + (ring - 0.15) * 200} fill="none" stroke="#FFC836" strokeOpacity={0.4 * (1 - ring)} strokeWidth={2} />}
+            {ring > 0 && ring < 1 && <circle cx={HX} cy={HY} r={140 + ring * 260} fill="none" stroke="#3776AB" strokeOpacity={0.35 * (1 - ring)} strokeWidth={3} />}
+            {ring > 0.15 && ring < 1 && <circle cx={HX} cy={HY} r={140 + (ring - 0.15) * 200} fill="none" stroke="#FFC836" strokeOpacity={0.45 * (1 - ring)} strokeWidth={2} />}
           </svg>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", opacity: heroOut }}>
-            <div style={{ position: "relative", height: 60 }}>
-              <div style={{ position: "absolute", left: mx - 300, width: 600, fontFamily: TC.font.display, fontSize: 40, fontWeight: 760, letterSpacing: "-0.03em", color: TC.ink, opacity: Math.min(1, kM * 1.4) * (1 - Math.min(1, mg * 1.6)) }}>MATLAB / Simulink</div>
-              <div style={{ position: "absolute", left: px - 300, width: 600, fontFamily: TC.font.display, fontSize: 40, fontWeight: 760, letterSpacing: "-0.03em", color: TC.ink, opacity: Math.min(1, kP * 1.4) }}>Python</div>
-            </div>
-            <div style={{ fontFamily: TC.font.text, fontSize: 26, color: TC.ink2, marginTop: 18 }}><Words text="Toda a implementação migrada para Python, de forma *modular*" d={86} st={1.8} hl={TC.accent} /></div>
-          </div>
+          <Particulas f={f} d0={D0} cx={HX} cy={HY} R={HS / 2} />
         </>
       )}
       {/* logotipo do Python: herói → ícone da aba do editor */}
-      <div style={{ position: "absolute", left: pX - 95, top: pY - 95, width: 190, height: 190, zIndex: 30, opacity: Math.min(1, kP * 1.4), transform: `scale(${pS * (0.85 + 0.15 * kP)})`, filter: kP < 1 ? `blur(${(1 - kP) * 8}px)` : undefined }}>
+      <div style={{ position: "absolute", left: pX - 95, top: pY - 95, width: 190, height: 190, zIndex: 30, opacity: pyIn, transform: `scale(${pS})` }}>
         <Img src={staticFile("img/logos/terceiros/python.svg")} style={{ width: 190, height: 190 }} />
       </div>
       {/* — slide — */}

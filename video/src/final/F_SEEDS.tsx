@@ -9,9 +9,9 @@ import { Overline, Label, Body } from "../design/Type";
 import { Glass } from "../design/Surface";
 import { ResIcon } from "../design/Icons";
 import { Cursor } from "../design/Window";
-import { enter, prog, sp } from "../design/motion";
+import { enter, prog, sp, mix } from "../design/motion";
 import { along, press as pressAt, countStr } from "./anim";
-import { Words } from "./motion2";
+import { textW, Words } from "./motion2";
 import { TXT } from "../content";
 import { TA, TC, M, useE, HeadC, SeedsWindow, SeedsTabs, Selo, fmtBR } from "./kit";
 import C4 from "../data/c4.json";
@@ -19,13 +19,13 @@ import C4 from "../data/c4.json";
 /* ================================================================== 06 · SEEDS — abertura (A) */
 const FLUXO = ["Gestor", "Recursos", "Ensaio", "EMS MILP–MPC", "Partitura", "Resultados", "Comparador", "Relatórios"];
 
-const F10Corpo: React.FC = () => {
+const F10Corpo: React.FC<{ logo?: boolean }> = ({ logo = true }) => {
   const { e } = useE();
   return (
     <>
       <AbsoluteFill style={{ alignItems: "center", textAlign: "center" }}>
         <Overline t={TA} style={{ marginTop: 170, ...enter(e(0)) }}>06 · Principal entrega</Overline>
-        <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: 56, ...enter(e(4, "smooth"), 30, 16) }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: 56, ...enter(e(4, "smooth"), 30, 16), visibility: logo ? "visible" : "hidden" }}>
           <Img src={staticFile("img/seeds/emblema.png")} style={{ height: 220 }} />
           <Img src={staticFile("img/seeds/palavra.png")} style={{ height: 112 }} />
         </div>
@@ -46,20 +46,41 @@ const F10Corpo: React.FC = () => {
   );
 };
 
-/** No filme, a abertura do SEEDS começa pela frase-ponte: as fontes precisam conversar entre si. */
+/** No filme, a abertura do SEEDS começa pela frase-ponte; o logotipo aparece no fim da frase
+ *  ("…foi desenvolvido o [SEEDS]") e depois cresce até o seu lugar no slide. */
+const LOGO = { eh: 220, ew: 220 * (287 / 309), ph: 112, pw: 112 * (671 / 131), gap: 40 };
+const LOGO_W = LOGO.ew + LOGO.gap + LOGO.pw, LOGO_YF = 170 + 20.6 + 56 + 110;
 export const F10_SEEDS: React.FC<{ film?: boolean }> = ({ film }) => {
+  const { e, f, fps } = useE();
   if (!film) return <Stage t={TA}><F10Corpo /></Stage>;
-  const linhas = ["Para permitir que as fontes *conversem entre si*,", "integrando os modelos físicos e o otimizador,", "foi desenvolvido o"];
+  const FS = 68, LH = FS * 1.14, OUT = 150, MV = 156, BODY = 168;
+  const linhas = ["Para permitir que as fontes *conversem entre si*,", "integrando os modelos físicos e o otimizador,"];
+  const l3 = "foi desenvolvido o";
+  const tw = textW(l3, "Inter, sans-serif", FS, 700, -0.035);
+  const s0 = 92 / LOGO.eh, gap = 26;
+  const total = tw + gap + LOGO_W * s0, x3 = 960 - total / 2;
+  const y3 = 540 + LH;
+  const kL = e(52, "smooth");
+  const mv = sp(f, fps, MV, "smooth", 48);
+  const lx = mix(x3 + tw + gap + (LOGO_W * s0) / 2, 960, mv), ly = mix(y3, LOGO_YF, mv), ls = mix(s0, 1, mv);
   return (
     <Stage t={TA}>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 540 - LH * 1.5, textAlign: "center" }}>
         {linhas.map((l, i) => (
-          <div key={i} style={{ fontFamily: TA.font.display, fontSize: 68, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.14, color: i === 1 ? TA.ink2 : TA.ink }}>
-            <Words text={l} d={6 + i * 18} st={2.2} out={116 + i * 2} />
+          <div key={i} style={{ height: LH, fontFamily: TA.font.display, fontSize: FS, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.14, color: i === 1 ? TA.ink2 : TA.ink }}>
+            <Words text={l} d={6 + i * 18} st={2.2} out={OUT + i * 2} />
           </div>
         ))}
-      </AbsoluteFill>
-      <Sequence from={128} layout="none"><F10Corpo /></Sequence>
+      </div>
+      <div style={{ position: "absolute", left: x3, top: y3 - LH / 2, whiteSpace: "nowrap", fontFamily: TA.font.display, fontSize: FS, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.14, color: TA.ink }}>
+        <Words text={l3} d={42} st={2.2} out={OUT + 4} />
+      </div>
+      <div style={{ position: "absolute", left: lx - LOGO_W / 2, top: ly - LOGO.eh / 2, width: LOGO_W, height: LOGO.eh, display: "flex", alignItems: "center", gap: LOGO.gap,
+        transform: `scale(${ls * (0.7 + 0.3 * kL)})`, opacity: Math.min(1, kL * 1.4), filter: kL < 1 ? `blur(${(1 - kL) * 10}px)` : undefined, zIndex: 5 }}>
+        <Img src={staticFile("img/seeds/emblema.png")} style={{ height: LOGO.eh }} />
+        <Img src={staticFile("img/seeds/palavra.png")} style={{ height: LOGO.ph }} />
+      </div>
+      <Sequence from={BODY} layout="none"><F10Corpo logo={false} /></Sequence>
     </Stage>
   );
 };

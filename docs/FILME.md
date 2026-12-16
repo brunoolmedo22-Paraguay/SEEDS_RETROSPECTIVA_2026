@@ -1,7 +1,19 @@
 # Filme — SEEDS · Retrospectiva de desenvolvimentos 2026
 
-**Entrega:** `ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4`. Formato 1920×1080, 30 fps, H.264 (CRF 18), áudio AAC 192 kbit/s. **Versão 2** (revisão de 16-12-2026): 6.098 frames, cerca de 3 min 23 s.
+**Entrega:** `ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4`. Formato 1920×1080, 30 fps, H.264 (CRF 18), áudio AAC 192 kbit/s. **Versão 3** (segunda revisão de 16-12-2026): 6.924 frames, cerca de 3 min 51 s.
 **Frames de controle:** `ENTREGAS/filme/frames_controle/` (um por cena, em repouso, pouco antes da transição de saída) e `ENTREGAS/filme/contato_filme.png`.
+
+## Revisão v3 — ritmo de leitura e cenas mais orgânicas
+- **Pausas:** cada frase fica na tela o tempo de ser lida. Os nexos passaram de 4 s para 6–7 s, os objetivos ganharam tempo em cada cartão, e a capa passou a 7 s. As pausas sem sentido foram retiradas: na literatura, as três linhas e as colunas entram em fluxo contínuo, e o ModelLab sai da captura mais cedo.
+- **O foco** vira o protagonista: as colunas da literatura recuam e a frase "Modelos que possam ser *implementados* em um ambiente de simulação" cresce no centro, em tamanho de título.
+- **Do papel ao ambiente virtual:**
+  - a embarcação foi refeita (`video/src/final/Embarcacao3D.tsx`) com câmera elevada, casco branco com faixa de linha d'água, convés em réguas de madeira, cabine com janelas, teto de células FV, tanques de H₂ e escotilha da bateria;
+  - a água é uma malha low-poly com ondas, reflexo do sol e névoa;
+  - depois do render, o ambiente virtual ocupa a tela, a embarcação navega com rastro, e o fluxo de energia (FV, H₂, bateria → motor) se acende.
+- **MATLAB → Python:** a frase-ponte "A implementação passou de MATLAB a Python." aparece em cima. Embaixo, o logotipo do MATLAB se desfaz em partículas que se reagrupam no logotipo do Python. As partículas são amostradas dos próprios arquivos oficiais (`video/src/final/particulas_logos.json`), e a transição termina sobre o logotipo original.
+- **Energy Multimodel → MILP–MPC:** as frases ficam mais tempo na tela. A palavra "otimizador" fica sozinha e voa até o lugar do título da cena seguinte, onde dá lugar a "EMS hierárquico MILP–MPC".
+- **SEEDS:** a frase termina com o logotipo ("…foi desenvolvido o [SEEDS]"), que depois cresce até o seu lugar no slide.
+- **TCC:** novo nexo antes do slide: "O desenvolvimento do SEEDS tornou-se o meu *Trabalho de Conclusão de Curso*."
 
 ## Revisão v2 — o que mudou e por quê
 O conteúdo estava presente, mas a sequência não se entendia. A v2 conduz o espectador pelo raciocínio **o quê → por quê → como**:
@@ -29,24 +41,25 @@ Ela é lida pelo Remotion (`src/filme/Filme.tsx`) e pelo gerador da trilha.
 
 | # | Cena | Dur. | Saída | O que conta |
 |---|---|---|---|---|
-| 1 | Capa | 120 | apple | título palavra por palavra, "2026" no gradiente das fontes |
-| 2 | Objetivos | 420 | apple | escopo original em destaque ("por quê?") → encolhe; ampliação (otimizador) em destaque → encolhe; ampliações ao longo do caminho |
-| 3 | O que a literatura oferece | 420 | apple | ampla variedade de modelos FV, eólicos e de redes; alguns de baterias (tema recente); quase nada de PEMFC (empíricos). Foco: modelos implementáveis em simulação |
-| 4 | Do papel ao ambiente virtual | 380 | apple | blocos de equação (abstratos) → código ilustrativo → embarcação conceitual em baixa poligonagem renderizada |
-| 5 | De MATLAB/Simulink a Python | 400 | apple | o logotipo do MATLAB se funde ao do Python, que voa até a aba do editor; código e curvas geradas |
-| 6 | Nexo | 120 | apple | "Estas implementações geraram resultados e produções positivas. Destacamos:" |
+| 1 | Capa | 210 | apple | título palavra por palavra, "2026" no gradiente das fontes |
+| 2 | Objetivos | 480 | apple | escopo original em destaque ("por quê?") → encolhe; ampliação (otimizador) em destaque → encolhe; ampliações ao longo do caminho |
+| 3 | O que a literatura oferece | 420 | apple | ampla variedade de modelos FV, eólicos e de redes; alguns de baterias (tema recente); quase nada de PEMFC (empíricos). Foco: modelos implementáveis em simulação, que cresce como protagonista |
+| 4 | Do papel ao ambiente virtual | 560 | apple | blocos de equação (abstratos) → código ilustrativo → embarcação renderizada → ambiente em tela cheia, navegação e fluxo de energia conceitual |
+| 5 | De MATLAB/Simulink a Python | 480 | apple | "A implementação passou de MATLAB a Python." + partículas MATLAB → Python; o logotipo voa até a aba do editor; código e curvas geradas |
+| 6 | Nexo | 200 | apple | "Estas implementações geraram resultados e produções positivas. Destacamos:" |
 | 7 | ENCOM | 300 | apple | cartão "2º melhor artigo" destacado |
 | 8 | CIM | 300 | apple | roseta "1º lugar" e reconhecimento ampliado |
-| 9 | Nexo | 120 | apple | "O uso de Python permitiu criar plataformas focadas na experiência do usuário." |
-| 10 | PEMFC ModelLab | 380 | apple | janela em destaque → curvas de polarização, calibração (Motor 1), bancadas virtuais (Motor 2), base: artigo ENCOM |
-| 11 | Energy Multimodel | 620 | cross | o cursor percorre as bancadas; os ícones vão aos cartões do MILP–MPC; frases "simular de forma *individual*" → "por isso… um *otimizador*" |
-| 12 | MILP–MPC | 480 | apple | EMS hierárquico (sem alteração) |
-| 13 | SEEDS | 330 | apple | "Para permitir que as fontes conversem entre si, integrando os modelos físicos e o otimizador, foi desenvolvido o" → logotipo |
+| 9 | Nexo | 190 | apple | "O uso de Python permitiu criar plataformas focadas na experiência do usuário." |
+| 10 | PEMFC ModelLab | 300 | apple | janela em destaque → curvas de polarização, calibração (Motor 1), bancadas virtuais (Motor 2), base: artigo ENCOM |
+| 11 | Energy Multimodel | 760 | cross | o cursor percorre as bancadas; os ícones vão aos cartões do MILP–MPC; frases "simular de forma *individual*" → "por isso… um *otimizador*", e a palavra voa até o título seguinte |
+| 12 | MILP–MPC | 480 | apple | "otimizador" dá lugar ao título "EMS hierárquico MILP–MPC" |
+| 13 | SEEDS | 370 | apple | "Para permitir que as fontes conversem entre si, integrando os modelos físicos e o otimizador, foi desenvolvido o [logotipo]" → o logotipo cresce até o slide |
 | 14–16 | SEEDS: configurar, Partitura, análise | 330 / 330 / 300 | cross / cross / apple | sem alteração |
-| 17 | TCC | 270 | apple | odômetro 10,0 |
-| 18 | Resultados | 360 | apple | C1–C6 |
-| 19 | Perspectivas | 270 | apple | entregas e próximos passos |
-| 20 | Encerramento | 300 | — | fade para preto |
+| 17 | Nexo | 190 | apple | "O desenvolvimento do SEEDS tornou-se o meu Trabalho de Conclusão de Curso." |
+| 18 | TCC | 270 | apple | odômetro 10,0 |
+| 19 | Resultados | 360 | apple | C1–C6 |
+| 20 | Perspectivas | 270 | apple | entregas e próximos passos |
+| 21 | Encerramento | 300 | — | fade para preto |
 
 **Transições** (`Filme.tsx`):
 - **apple:** desfoque e escala sutil.
@@ -57,7 +70,8 @@ Ela é lida pelo Remotion (`src/filme/Filme.tsx`) e pelo gerador da trilha.
 - **Do papel ao ambiente virtual:**
   - as equações são representadas por blocos abstratos, sem nenhuma fórmula legível;
   - o código é ilustrativo e não é o código científico;
-  - a embarcação é uma ilustração conceitual em baixa poligonagem, sem escala, e não o projeto da embarcação. As três coisas estão declaradas na tela.
+  - a embarcação é uma ilustração conceitual em baixa poligonagem, sem escala, e não o projeto da embarcação; a navegação e o fluxo de energia (FV, H₂, bateria → motor) também são conceituais e não representam resultados de simulação. Tudo isso está declarado na tela.
+- **Partículas MATLAB → Python:** são amostradas dos arquivos oficiais, só para a transição; a cena termina sobre o logotipo original do Python.
 - **Logotipos MATLAB e Python:** são os arquivos oficiais dos repositórios dos titulares (`video/public/img/logos/terceiros/manifesto.json`, com SHA-256), em uso nominativo.
 - **CIM:** o 1º lugar foi confirmado pelo responsável na revisão de 16-12-2026 e registrado em `DIRECAO/FATOS_VERIFICADOS.md`.
 - **Contagens e modal:** todos os valores finais são os dos slides aprovados. As contagens e o modal de execução interpolam só até os totais reais da rodada C4; o modal declara "execução acelerada no vídeo".

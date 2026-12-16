@@ -24,7 +24,7 @@ Em ambiente sem download do Chrome Headless Shell, defina
 Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 
 ## Composição do filme
-`Filme` (6.098 frames ≈ 3 min 23 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
+`Filme` (6.924 frames ≈ 3 min 51 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
 
 ## Composições — slides finais (missão 02)
 `F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`, cada uma com a duração da cena correspondente do filme; o still é o último frame. Mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.
@@ -46,7 +46,7 @@ Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 - `src/data/bancadas.json`: perfis de exemplo das bancadas e curvas Solar digitalizadas (gerado).
 - `src/data/c4.json`, `c5.json`, `c6.json`: despacho gravado das rodadas C4/C5 (somente leitura das instantâneas) e entradas/números oficiais do C6 (gerados).
 - `src/filme/`: o filme (`timeline.json`, `Filme.tsx` com as transições e os nexos, `S_EM.tsx` com a cena animada do Energy Multimodel).
-- `src/final/motion2.tsx`: movimento v2 (texto palavra por palavra, cartões em destaque → lugar, cena de nexo); `F_Inicio.tsx` (capa, objetivos, literatura) e `F_Implementacao.tsx` (do papel ao ambiente virtual, MATLAB → Python).
+- `src/final/motion2.tsx`: movimento v2 (texto palavra por palavra, cartões em destaque → lugar, cena de nexo); `F_Inicio.tsx` (capa, objetivos, literatura) e `F_Implementacao.tsx` (do papel ao ambiente virtual, MATLAB → Python); `Embarcacao3D.tsx` (embarcação low-poly, água, rastro e fluxo de energia em SVG); `particulas_logos.json` (partículas amostradas dos logotipos oficiais).
 - `scripts/previa_frames.mjs`: prévia rápida de vários frames com um único bundle.
 - `src/cues.json`: marcações da prova de conceito rejeitada (usado só pelo legado `gerar_trilha.py`).
 - Fontes em `public/fonts` (SIL OFL 1.1: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono); ícones `lucide-react` (ISC).

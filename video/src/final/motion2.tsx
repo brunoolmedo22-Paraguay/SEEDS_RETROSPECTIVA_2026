@@ -95,3 +95,14 @@ export const Nexo: React.FC<{ kicker?: string; lines: string[]; size?: number; d
     </Stage>
   );
 };
+
+/** Largura de um texto já com a fonte carregada (as fontes são carregadas antes do primeiro frame). */
+const _cv: { c?: CanvasRenderingContext2D | null } = {};
+export const textW = (text: string, family: string, px: number, weight: number, lsEm = 0) => {
+  if (typeof document === "undefined") return text.length * px * 0.5;
+  if (!_cv.c) _cv.c = document.createElement("canvas").getContext("2d");
+  const c = _cv.c!;
+  c.font = `${weight} ${px}px ${family}`;
+  (c as unknown as { letterSpacing: string }).letterSpacing = `${lsEm * px}px`;
+  return c.measureText(text).width;
+};

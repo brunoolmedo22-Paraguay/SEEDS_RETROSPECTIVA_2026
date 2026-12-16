@@ -9,7 +9,7 @@ import { ResIcon } from "../design/Icons";
 import { Pill } from "../design/Surface";
 import { Cursor } from "../design/Window";
 import { EMWindow, Bench } from "../design/EMApp";
-import { enter, prog } from "../design/motion";
+import { enter, prog, mix } from "../design/motion";
 import { TXT } from "../content";
 import { TC, M, useE, HeadC, Fonte } from "../final/kit";
 import { along, press } from "../final/anim";
@@ -30,6 +30,8 @@ export const SEG: { b: Bench; at: number; res: ResId; milp: number }[] = [
 ];
 export const EM_CLIQUES = SEG.slice(1).map((s) => s.at - 2);
 const D0 = 408; // início do desprendimento
+const OUT2 = 708; // as demais palavras saem e "otimizador" voa até o título
+export const OTIM_TOP = 104;
 
 const CUR: [number, number, number][] = [
   [104, 760, 960], [136, CUR_X, ITEM_Y(1)],
@@ -56,6 +58,7 @@ export const S_EM: React.FC = () => {
   };
   const [cx, cy] = along(f, CUR);
   const cOp = interpolate(f, [104, 116, 380, 398], [0, 1, 1, 0], cl);
+  const fly = prog(f, OUT2 + 6, OUT2 + 38, Easing.bezier(0.65, 0, 0.35, 1));
   return (
     <Stage t={TC}>
       <HeadC n="04" cap="Energy Multimodel" title="A primeira plataforma" sub="uma bancada de modelagem por recurso" o={1 - prog(f, 452, 464)} />
@@ -85,11 +88,16 @@ export const S_EM: React.FC = () => {
       {/* nexos: simulação individual → por isso, um otimizador */}
       <div style={{ position: "absolute", left: 640, right: 100, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
         <div style={{ position: "absolute", width: 1080, fontFamily: TC.font.display, fontSize: 60, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.12, color: TC.ink }}>
-          <Words text="Esta plataforma permite simular o comportamento das fontes de forma *individual*." d={470} st={2.2} hl={GRAD} out={540} />
+          <Words text="Esta plataforma permite simular o comportamento das fontes de forma *individual*." d={470} st={2.2} hl={GRAD} out={590} />
         </div>
-        <div style={{ position: "absolute", width: 1080, fontFamily: TC.font.display, fontSize: 60, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.12, color: TC.ink }}>
-          <Words text="Por isso, o escopo foi ampliado ao desenvolvimento de um *otimizador*." d={552} st={2.2} hl={TC.accent} out={598} />
+        <div style={{ position: "absolute", top: 380, width: 1080, fontFamily: TC.font.display, fontSize: 60, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.12, color: TC.ink }}>
+          <Words text="Por isso, o escopo foi ampliado ao desenvolvimento de um" d={600} st={2.2} out={OUT2} />
         </div>
+      </div>
+      {/* "otimizador" fica sozinho e voa até o lugar do título da cena seguinte (EMS hierárquico MILP–MPC) */}
+      <div style={{ position: "absolute", left: mix(1230, M, fly), top: mix(560, OTIM_TOP, fly), transform: `translateX(${-50 * (1 - fly)}%)`, whiteSpace: "nowrap",
+        fontFamily: TC.font.display, fontSize: mix(104, 52, fly), fontWeight: mix(780, 780, fly), letterSpacing: "-0.035em", lineHeight: 1.1 }}>
+        <Words text="*otimizador*" d={628} st={2} hl={TC.accent} />
       </div>
       {/* cada fonte isolada: um pulso por ícone enquanto a frase fala de simulação individual */}
       {f >= 478 && f < 560 && SEG.map((s, k) => {

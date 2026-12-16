@@ -248,7 +248,7 @@ const MiniPlot: React.FC<{ g: "dots" | "fit" | "sim"; f: number; d: number; w: n
 export const F07_ModelLab: React.FC = () => {
   const { e, f, fps } = useE();
   const Y = 214, HH = 712, WX = M + 1110 + 24, WW = 1800 - WX;
-  const kw = e(4, "smooth"), pw = sp(f, fps, 96, "smooth");
+  const kw = e(4, "smooth"), pw = sp(f, fps, 50, "smooth");
   const slot = { x: M, y: Y, w: 1110, h: HH };
   const cards = [
     { k: "Entrada", t: "Curvas de polarização", s: "dados do fabricante ou digitalizados", g: "dots" as const, c: TC.ink3 },
@@ -263,7 +263,7 @@ export const F07_ModelLab: React.FC = () => {
         <div style={{ transform: `translateY(${(1 - kw) * 60}px)` }}><MLWindow w={1110} h={HH} /></div>
       </div>
       {cards.map((c, i) => {
-        const d = 118 + i * 34;
+        const d = 66 + i * 24;
         return (
           <Widget key={c.t} x={WX} y={Y + i * (th + 20)} w={WW} h={th} d={d} pad={22} style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <div style={{ width: 168, height: th - 44, borderRadius: 16, background: TC.surface2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -277,7 +277,7 @@ export const F07_ModelLab: React.FC = () => {
           </Widget>
         );
       })}
-      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={226} pad={22} bg={EN.navy} style={{ display: "flex", alignItems: "center", gap: 20 }}>
+      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={142} pad={22} bg={EN.navy} style={{ display: "flex", alignItems: "center", gap: 20 }}>
         <div style={{ width: 168, height: th - 44, borderRadius: 16, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <Img src={staticFile("img/divulgacao/encom_logo.png")} style={{ height: th - 80 }} />
         </div>
@@ -287,7 +287,7 @@ export const F07_ModelLab: React.FC = () => {
           <Label t={TC} size={17} color="rgba(255,255,255,0.78)" style={{ marginTop: 3 }}>modelo eletroquímico e estimação de parâmetros</Label>
         </div>
       </Widget>
-      <div style={{ opacity: Math.min(1, e(120)) }}><Fonte t={TC} right style={{ bottom: 40 }}>Interface reconstruída a partir da versão real v0.5.0 · curvas ilustrativas</Fonte></div>
+      <div style={{ opacity: Math.min(1, e(80)) }}><Fonte t={TC} right style={{ bottom: 40 }}>Interface reconstruída a partir da versão real v0.5.0 · curvas ilustrativas</Fonte></div>
     </Stage>
   );
 };

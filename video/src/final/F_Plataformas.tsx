@@ -10,6 +10,7 @@ import { EMWindow } from "../design/EMApp";
 import { enter, prog } from "../design/motion";
 import { TXT } from "../content";
 import { TC, M, useE, Widget, HeadC, Fonte } from "./kit";
+import { Words } from "./motion2";
 
 /* ================================================================== 04 · Energy Multimodel (C) */
 export const F08_EnergyMultimodel: React.FC = () => {
@@ -39,7 +40,7 @@ const RECS: { id: ResId; nome: string; nota: string; on: boolean }[] = [
   { id: "therm", nome: "Térmica", nota: "modelo disponível · não conectado", on: false },
 ];
 
-export const F09_MILP: React.FC = () => {
+export const F09_MILP: React.FC<{ film?: boolean }> = ({ film = false }) => {
   const { e, f } = useE();
   const Y0 = 214, RW = 380, RH = 96, RG = 16;
   const core = { x: 640, y: 380, w: 320, h: 300 };
@@ -54,7 +55,12 @@ export const F09_MILP: React.FC = () => {
   ];
   return (
     <Stage t={TC}>
-      <HeadC n="05" cap="Gerenciamento energético" title="EMS hierárquico MILP–MPC" sub="das bancadas a recursos coordenados" />
+      <HeadC n="05" cap="Gerenciamento energético" title="EMS hierárquico MILP–MPC" sub="das bancadas a recursos coordenados" d={film ? 22 : 0} />
+      {film && f < 40 && (
+        <div style={{ position: "absolute", left: M, top: 104, whiteSpace: "nowrap", fontFamily: TC.font.display, fontSize: 52, fontWeight: 780, letterSpacing: "-0.035em", lineHeight: 1.1 }}>
+          <Words text="*otimizador*" d={-40} hl={TC.accent} out={20} />
+        </div>
+      )}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {RECS.map((r, i) => {
           const y = Y0 + i * (RH + RG) + RH / 2, x1 = M + RW, x2 = core.x;

@@ -16,7 +16,7 @@ import { TA, TB, TC, M, useE, Widget, HeadC, RuleB, Fonte } from "./kit";
 import { Words, GRAD, gradText, place } from "./motion2";
 import { Glyph, Tech } from "./Glyphs";
 
-/* ================================================================== 01 · Capa (A) — 4 s */
+/* ================================================================== 01 · Capa (A) — 7 s */
 export const F01_Capa: React.FC = () => {
   const { e, f } = useE();
   const t = TA;
@@ -101,8 +101,8 @@ export const F02_Objetivos: React.FC = () => {
   const s1 = { x: M, y: Y, w: W1, h: H1 }, s2 = { x: M + W1 + 24, y: Y, w: W1, h: H1 };
   const FOC = { cx: 960, cy: 512, s: 1.2 };
   // 1) escopo original em destaque → encolhe; 2) ampliação em destaque → encolhe; 3) ampliações ao longo do caminho
-  const k1 = e(4, "smooth"), p1 = sp(f, fps, 104, "smooth");
-  const k2 = e(124, "smooth"), p2 = sp(f, fps, 222, "smooth");
+  const k1 = e(4, "smooth"), p1 = sp(f, fps, 134, "smooth");
+  const k2 = e(154, "smooth"), p2 = sp(f, fps, 282, "smooth");
   const dim = k2 * (1 - p2);
   const amp = [
     { i: Code2, t: "Python", s: "implementação modular" },
@@ -119,17 +119,17 @@ export const F02_Objetivos: React.FC = () => {
   );
   return (
     <Stage t={TC}>
-      <HeadC n="01" cap="Objetivos" title="Do escopo original à ampliação" d={238} />
+      <HeadC n="01" cap="Objetivos" title="Do escopo original à ampliação" d={298} />
       {/* legendas de foco (somem quando o cartão vai para o lugar) */}
       {cap("O ponto de partida", Math.min(1, e(0) * 1.4) * (1 - Math.min(1, p1 * 2.5)), 196)}
-      {cap("Ao longo do caminho, o escopo foi ampliado", Math.min(1, e(118) * 1.4) * (1 - Math.min(1, p2 * 2.5)), 196)}
+      {cap("Ao longo do caminho, o escopo foi ampliado", Math.min(1, e(148) * 1.4) * (1 - Math.min(1, p2 * 2.5)), 196)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 848, display: "flex", justifyContent: "center", ...enter(e(44), 18, 8), opacity: Math.min(1, e(44) * 1.3) * (1 - Math.min(1, p1 * 2.5)) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 26px", borderRadius: 999, background: "#fff", boxShadow: TC.shadow.m }}>
           <Ship size={28} color={TC.accent} strokeWidth={2.2} />
           <div style={{ fontFamily: TC.font.text, fontSize: 25, color: TC.ink2 }}><b style={{ color: TC.ink }}>Por quê?</b> São a base para simular a embarcação movida a hidrogênio verde.</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 848, display: "flex", justifyContent: "center", ...enter(e(160), 18, 8), opacity: Math.min(1, e(160) * 1.3) * (1 - Math.min(1, p2 * 2.5)) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 848, display: "flex", justifyContent: "center", ...enter(e(190), 18, 8), opacity: Math.min(1, e(190) * 1.3) * (1 - Math.min(1, p2 * 2.5)) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 26px", borderRadius: 999, background: "#fff", boxShadow: TC.shadow.m }}>
           <Target size={28} color={TC.accent} strokeWidth={2.2} />
           <div style={{ fontFamily: TC.font.text, fontSize: 25, color: TC.ink2 }}>Além de <b style={{ color: TC.ink }}>simular</b> os recursos, decidir <b style={{ color: TC.ink }}>como operá-los</b>.</div>
@@ -152,7 +152,7 @@ export const F02_Objetivos: React.FC = () => {
         </div>
       </div>
       {/* conector "+" */}
-      <div style={{ position: "absolute", left: M + W1 - 14, top: Y + H1 / 2 - 26, width: 52, height: 52, borderRadius: 26, background: "#fff", boxShadow: TC.shadow.m, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 4, ...enter(e(246)), transform: `scale(${0.6 + 0.4 * e(246, "snappy")})` }}>
+      <div style={{ position: "absolute", left: M + W1 - 14, top: Y + H1 / 2 - 26, width: 52, height: 52, borderRadius: 26, background: "#fff", boxShadow: TC.shadow.m, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 4, ...enter(e(306)), transform: `scale(${0.6 + 0.4 * e(306, "snappy")})` }}>
         <Plus size={26} color={TC.accent} strokeWidth={2.6} />
       </div>
       {/* cartão 2 · ampliação */}
@@ -160,20 +160,20 @@ export const F02_Objetivos: React.FC = () => {
         <div style={{ ...cardStyle(TC.accent), width: "100%", height: "100%", position: "relative", opacity: Math.min(1, k2 * 1.4), filter: k2 < 1 ? `blur(${(1 - k2) * 8}px)` : undefined, transform: `translateY(${(1 - k2) * 40}px) scale(${0.94 + 0.06 * k2})` }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <Label t={TC} size={18} weight={650} color="rgba(255,255,255,0.72)">Ampliação do escopo</Label>
-            <div style={enter(e(150))}><Pill t={TC} size={15} bg="rgba(255,255,255,0.14)" color="#fff">Contribuição adicional</Pill></div>
+            <div style={enter(e(180))}><Pill t={TC} size={15} bg="rgba(255,255,255,0.14)" color="#fff">Contribuição adicional</Pill></div>
           </div>
           <div style={{ fontFamily: TC.font.display, fontSize: 38, fontWeight: 760, letterSpacing: "-0.03em", lineHeight: 1.12, color: "#fff", marginTop: 14 }}>
-            <Words text="Otimizador / EMS hierárquico MILP–MPC" d={130} st={2.2} hl="#fff" />
+            <Words text="Otimizador / EMS hierárquico MILP–MPC" d={160} st={2.2} hl="#fff" />
           </div>
-          <div style={{ fontFamily: TC.font.text, fontSize: 23, lineHeight: 1.4, color: "rgba(255,255,255,0.8)", marginTop: 12, maxWidth: 680, ...enter(e(142), 14, 6) }}>
+          <div style={{ fontFamily: TC.font.text, fontSize: 23, lineHeight: 1.4, color: "rgba(255,255,255,0.8)", marginTop: 12, maxWidth: 680, ...enter(e(172), 14, 6) }}>
             Determina o despacho ótimo dos recursos da configuração de microrrede.
           </div>
-          <HierarquiaMini d={150} />
+          <HierarquiaMini d={180} />
         </div>
       </div>
-      <Label t={TC} size={16} weight={650} color={TC.ink3} style={{ position: "absolute", left: M + 4, top: 712, letterSpacing: "0.06em", textTransform: "uppercase", ...enter(e(262)) }}>Ampliações ao longo do desenvolvimento</Label>
+      <Label t={TC} size={16} weight={650} color={TC.ink3} style={{ position: "absolute", left: M + 4, top: 712, letterSpacing: "0.06em", textTransform: "uppercase", ...enter(e(322)) }}>Ampliações ao longo do desenvolvimento</Label>
       {amp.map((a, i) => (
-        <Widget key={a.t} x={M + i * (tw + 24)} y={746} w={tw} h={208} d={268 + i * 7} pad={30}>
+        <Widget key={a.t} x={M + i * (tw + 24)} y={746} w={tw} h={208} d={328 + i * 7} pad={30}>
           <div style={{ display: "flex", gap: 8 }}>
             {a.r ? a.r.map((r) => <ResIcon key={r} id={r} size={54} variant="tint" />) : <Tile icon={a.i!} size={54} color={TC.accent} bg="#E6EDF7" />}
           </div>
@@ -181,7 +181,7 @@ export const F02_Objetivos: React.FC = () => {
           <Label t={TC} size={17} style={{ marginTop: 6 }}>{a.s}</Label>
         </Widget>
       ))}
-      <div style={{ opacity: Math.min(1, e(290)) }}><Fonte t={TC} right style={{ bottom: 30 }}>Fonte: matriz de resultados do projeto (ABNT v5)</Fonte></div>
+      <div style={{ opacity: Math.min(1, e(350)) }}><Fonte t={TC} right style={{ bottom: 30 }}>Fonte: matriz de resultados do projeto (ABNT v5)</Fonte></div>
     </Stage>
   );
 };
@@ -191,11 +191,11 @@ export const F02_Objetivos: React.FC = () => {
 // (tema recente); quase nula para PEMFC, cujos modelos são majoritariamente empíricos.
 type Col = { res: ResId; tech?: Tech; nome: string; tags: string[]; d: number; st: number; nota: string; gap?: number };
 const COLS: Col[] = [
-  { res: "pv", tech: "pv", nome: "Fotovoltaica", tags: ["físico", "físico", "semiempírico", "físico", "físico", "semiempírico", "físico"], d: 26, st: 6, nota: "ampla variedade" },
-  { res: "wind", tech: "wind", nome: "Eólica", tags: ["físico", "semiempírico", "físico", "físico", "semiempírico", "físico", "físico"], d: 30, st: 6, nota: "ampla variedade" },
-  { res: "grid", nome: "Redes", tags: ["físico", "físico", "físico", "semiempírico", "físico", "físico"], d: 34, st: 6, nota: "ampla variedade" },
-  { res: "bat", tech: "bat", nome: "Baterias", tags: ["físico", "semiempírico", "físico"], d: 156, st: 9, nota: "alguns · tema recente" },
-  { res: "h2", tech: "h2", nome: "PEMFC", tags: ["empírico"], d: 214, st: 9, nota: "quase nada · empíricos", gap: 2 },
+  { res: "pv", tech: "pv", nome: "Fotovoltaica", tags: ["físico", "físico", "semiempírico", "físico", "físico", "semiempírico", "físico"], d: 26, st: 5, nota: "ampla variedade" },
+  { res: "wind", tech: "wind", nome: "Eólica", tags: ["físico", "semiempírico", "físico", "físico", "semiempírico", "físico", "físico"], d: 30, st: 5, nota: "ampla variedade" },
+  { res: "grid", nome: "Redes", tags: ["físico", "físico", "físico", "semiempírico", "físico", "físico"], d: 34, st: 5, nota: "ampla variedade" },
+  { res: "bat", tech: "bat", nome: "Baterias", tags: ["físico", "semiempírico", "físico"], d: 104, st: 9, nota: "alguns · tema recente" },
+  { res: "h2", tech: "h2", nome: "PEMFC", tags: ["empírico"], d: 168, st: 9, nota: "quase nada · empíricos", gap: 2 },
 ];
 const CW = 196, CG = 18, X0 = 1800 - (5 * CW + 4 * CG), CH = 66, CGAP = 10, CY = 262;
 
@@ -222,38 +222,34 @@ export const F03_Literatura: React.FC = () => {
   const t = TB;
   const linhas: { ids: ResId[]; txt: string; d: number }[] = [
     { ids: ["pv", "wind", "grid"], txt: "Ampla variedade de modelos *fotovoltaicos, eólicos e de redes*", d: 22 },
-    { ids: ["bat"], txt: "Alguns modelos de *baterias* — um tema mais recente", d: 150 },
-    { ids: ["h2"], txt: "Para *PEMFC*, quase nada: modelos majoritariamente empíricos", d: 208 },
+    { ids: ["bat"], txt: "Alguns modelos de *baterias* — um tema mais recente", d: 98 },
+    { ids: ["h2"], txt: "Para *PEMFC*, quase nada: modelos majoritariamente empíricos", d: 162 },
   ];
-  const foco = e(272, "smooth");
+  // o foco vira protagonista: o resto da cena recua e a frase cresce no centro, em tamanho de título
+  const FOCO = 262;
+  const foco = e(FOCO, "smooth");
+  const bg: React.CSSProperties = { position: "absolute", inset: 0, opacity: 1 - 0.86 * foco, filter: foco > 0.01 ? `blur(${foco * 7}px)` : undefined, transform: `scale(${1 - 0.04 * foco})` };
   // varredura de seleção: os modelos implementáveis acendem em sequência
-  const band = (ci: number, i: number) => Math.max(0, Math.min(1, (f - 290 - ci * 6 - i * 2) / 10)) * (1 - Math.max(0, Math.min(1, (f - 330 - ci * 6 - i * 2) / 24)) * 0.6);
+  const band = (ci: number, i: number) => Math.max(0, Math.min(1, (f - 222 - ci * 5 - i * 2) / 10));
   return (
     <Stage t={t}>
+     <div style={bg}>
       <Overline t={t} color={t.accent} style={{ position: "absolute", left: M, top: 100, ...enter(e(0)) }}>02 · Fundamentação científica</Overline>
       <RuleB x={M} y={176} h={150} d={4} />
       <div style={{ position: "absolute", left: M + 44, top: 166, width: 640, fontFamily: t.font.display, fontSize: 62, fontWeight: 770, letterSpacing: "-0.035em", lineHeight: 1.06, color: t.ink }}>
         <Words text="O que a literatura oferece" d={4} st={3} />
       </div>
-      <div style={{ position: "absolute", left: M, top: 380, width: 590, display: "flex", flexDirection: "column", gap: 26 }}>
+      <div style={{ position: "absolute", left: M, top: 400, width: 590, display: "flex", flexDirection: "column", gap: 40 }}>
         {linhas.map((l) => (
           <div key={l.txt} style={{ display: "flex", alignItems: "flex-start", gap: 18 }}>
             <div style={{ display: "flex", gap: 6, flexShrink: 0, width: 132, ...enter(e(l.d), 12, 6) }}>
               {l.ids.map((id) => <ResIcon key={id} id={id} size={40} variant="solid" />)}
             </div>
-            <div style={{ fontFamily: t.font.display, fontSize: 26, fontWeight: 600, letterSpacing: "-0.015em", lineHeight: 1.25, color: t.ink, width: 440 }}>
+            <div style={{ fontFamily: t.font.display, fontSize: 28, fontWeight: 600, letterSpacing: "-0.015em", lineHeight: 1.25, color: t.ink, width: 440 }}>
               <Words text={l.txt} d={l.d + 3} st={1.6} hl={t.accent} />
             </div>
           </div>
         ))}
-      </div>
-      {/* foco: implementação */}
-      <div style={{ position: "absolute", left: M, top: 720, width: 590, padding: "28px 32px", borderRadius: 24, background: t.accent, boxSizing: "border-box",
-        boxShadow: `0 20px 50px ${t.accent}40`, opacity: Math.min(1, foco * 1.4), transform: `translateY(${(1 - foco) * 30}px) scale(${0.96 + 0.04 * foco})` }}>
-        <Label t={t} size={16} weight={700} color="rgba(255,255,255,0.72)" style={{ letterSpacing: "0.1em", textTransform: "uppercase" }}>O foco</Label>
-        <div style={{ fontFamily: t.font.display, fontSize: 31, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2, color: "#fff", marginTop: 8 }}>
-          <Words text="Modelos que possam ser *implementados* em um ambiente de simulação." d={278} st={1.8} hl="#FFD27A" />
-        </div>
       </div>
       {/* colunas por tecnologia */}
       {COLS.map((c, ci) => {
@@ -280,7 +276,14 @@ export const F03_Literatura: React.FC = () => {
           </div>
         );
       })}
-      <Label t={t} size={15} color={t.ink3} style={{ position: "absolute", left: X0, bottom: 44, opacity: Math.min(1, Math.max(0, (f - 240) / 30)) }}>
+     </div>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", pointerEvents: "none" }}>
+        <Overline t={t} color={t.accent} style={{ marginBottom: 30, opacity: Math.min(1, e(FOCO + 4) * 1.3), transform: `translateY(${(1 - e(FOCO + 4)) * 16}px)` }}>O foco</Overline>
+        <div style={{ fontFamily: t.font.display, fontSize: 92, fontWeight: 770, letterSpacing: "-0.04em", lineHeight: 1.06, color: t.ink, maxWidth: 1500 }}>
+          <Words text="Modelos que possam ser *implementados* em um ambiente de simulação." d={FOCO + 10} st={2.6} hl={GRAD} />
+        </div>
+      </AbsoluteFill>
+      <Label t={t} size={15} color={t.ink3} style={{ position: "absolute", left: X0, bottom: 44, opacity: Math.min(1, Math.max(0, (f - 200) / 30)) * (1 - 0.5 * foco) }}>
         Representação qualitativa · sem contagem de publicações · curvas típicas sem escala
       </Label>
     </Stage>
