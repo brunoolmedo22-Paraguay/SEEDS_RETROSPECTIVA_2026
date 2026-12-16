@@ -10,6 +10,7 @@ import {
 import { DIR, Tokens } from "../design/tokens";
 import { sp, enter, prog } from "../design/motion";
 import { Overline, Label } from "../design/Type";
+import { Words } from "./motion2";
 
 export const TA = DIR.A, TB = DIR.B, TC = DIR.C;
 export const M = 120; // margem lateral comum aos três papéis
@@ -30,7 +31,7 @@ export const Widget: React.FC<{
     <div style={{
       position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r ?? TC.radius.l, background: bg, padding: pad, boxSizing: "border-box", overflow: "hidden",
       boxShadow: dashed ? undefined : solid ? TC.shadow.s : `0 14px 44px ${bg}50`, border: dashed ? `2px dashed #C3C8D2` : solid ? `1px solid ${TC.hair}` : undefined,
-      opacity: Math.min(1, k * 1.4), transform: `scale(${0.95 + 0.05 * k})`, filter: k < 1 ? `blur(${(1 - k) * 8}px)` : undefined, ...style,
+      opacity: Math.min(1, k * 1.4), transform: `translateY(${(1 - k) * 28}px) scale(${0.94 + 0.06 * k})`, filter: k < 1 ? `blur(${(1 - k) * 8}px)` : undefined, ...style,
     }}>{children}</div>
   );
 };
@@ -41,9 +42,9 @@ export const HeadC: React.FC<{ n: string; cap: string; title: string; sub?: stri
   return (
     <div style={{ position: "absolute", left: M, top: y, right: M, opacity: o }}>
       <Overline t={TC} color={TC.accent} style={enter(e(d))}>{n} · {cap}</Overline>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 10, ...enter(e(d + 3), 20, 8) }}>
-        <div style={{ fontFamily: TC.font.display, fontSize: 52, fontWeight: 780, letterSpacing: "-0.035em", color: TC.ink, whiteSpace: "nowrap" }}>{title}</div>
-        {sub && <div style={{ fontFamily: TC.font.text, fontSize: 23, color: TC.ink2, letterSpacing: "-0.01em" }}>{sub}</div>}
+      <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 10 }}>
+        <div style={{ fontFamily: TC.font.display, fontSize: 52, fontWeight: 780, letterSpacing: "-0.035em", color: TC.ink, whiteSpace: "nowrap" }}><Words text={title} d={d + 2} st={2} hl={TC.accent} /></div>
+        {sub && <div style={{ fontFamily: TC.font.text, fontSize: 23, color: TC.ink2, letterSpacing: "-0.01em", ...enter(e(d + 10), 14, 6) }}>{sub}</div>}
       </div>
     </div>
   );

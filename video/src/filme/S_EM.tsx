@@ -3,7 +3,7 @@
 // posições dos cartões da cena seguinte (EMS hierárquico MILP–MPC), que entra por dissolução.
 import React from "react";
 import { interpolate, Easing } from "remotion";
-import { ResId } from "../design/tokens";
+import { ResId, RES } from "../design/tokens";
 import { Stage } from "../design/Stage";
 import { ResIcon } from "../design/Icons";
 import { Pill } from "../design/Surface";
@@ -13,6 +13,7 @@ import { enter, prog } from "../design/motion";
 import { TXT } from "../content";
 import { TC, M, useE, HeadC, Fonte } from "../final/kit";
 import { along, press } from "../final/anim";
+import { Words, GRAD } from "../final/motion2";
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // geometria medida no still da bancada (janela em M,214; barra lateral "big" 1,12×)
@@ -80,6 +81,21 @@ export const S_EM: React.FC = () => {
             <ResIcon id={s.res} size={54} variant={off ? "tint" : "solid"} />
           </div>
         );
+      })}
+      {/* nexos: simulação individual → por isso, um otimizador */}
+      <div style={{ position: "absolute", left: 640, right: 100, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
+        <div style={{ position: "absolute", width: 1080, fontFamily: TC.font.display, fontSize: 60, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.12, color: TC.ink }}>
+          <Words text="Esta plataforma permite simular o comportamento das fontes de forma *individual*." d={470} st={2.2} hl={GRAD} out={540} />
+        </div>
+        <div style={{ position: "absolute", width: 1080, fontFamily: TC.font.display, fontSize: 60, fontWeight: 760, letterSpacing: "-0.035em", lineHeight: 1.12, color: TC.ink }}>
+          <Words text="Por isso, o escopo foi ampliado ao desenvolvimento de um *otimizador*." d={552} st={2.2} hl={TC.accent} out={598} />
+        </div>
+      </div>
+      {/* cada fonte isolada: um pulso por ícone enquanto a frase fala de simulação individual */}
+      {f >= 478 && f < 560 && SEG.map((s, k) => {
+        const q = Math.max(0, Math.min(1, (f - 482 - k * 9) / 22));
+        if (q <= 0 || q >= 1) return null;
+        return <div key={s.b} style={{ position: "absolute", left: 142 + 27 - (27 + q * 26), top: 214 + s.milp * 112 + 21 + 27 - (27 + q * 26), width: 54 + q * 52, height: 54 + q * 52, borderRadius: 20 + q * 20, border: `2.5px solid ${RES[s.res].cor}`, opacity: 1 - q }} />;
       })}
       <div style={{ opacity: cOp }}><Cursor x={cx - 2} y={cy - 2} press={press(f, EM_CLIQUES)} /></div>
     </Stage>

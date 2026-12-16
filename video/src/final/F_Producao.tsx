@@ -9,7 +9,8 @@ import { Card, Pill } from "../design/Surface";
 import { Tile } from "../design/Icons";
 import { Paper } from "../design/Doc";
 import { Bars } from "../design/Charts";
-import { enter, prog } from "../design/motion";
+import { enter, prog, sp } from "../design/motion";
+import { place } from "./motion2";
 import { TXT } from "../content";
 import { TB, TC, M, useE, Widget, HeadC, RuleB, Fonte } from "./kit";
 import { Glyph } from "./Glyphs";
@@ -47,13 +48,22 @@ export const F05_ENCOM: React.FC = () => {
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: M, top: 812, display: "flex", alignItems: "baseline", gap: 20, ...enter(e(130), 24, 10) }}>
-        <div style={{ fontFamily: TB.font.display, fontSize: 150, fontWeight: 800, letterSpacing: "-0.05em", color: EN.navy, lineHeight: 0.9 }}>2º</div>
-        <div>
-          <div style={{ fontFamily: TB.font.display, fontSize: 54, fontWeight: 780, letterSpacing: "-0.03em", color: TB.ink, lineHeight: 1 }}>melhor artigo</div>
-          <Body t={TB} size={22} style={{ marginTop: 6 }}>ENCOM 2026</Body>
-        </div>
-      </div>
+      {(() => {
+        const k = e(124, "smooth"), pop = e(124, "gentle");
+        const shine = prog(f, 150, 196, (x) => x);
+        return (
+          <div style={{ position: "absolute", left: M, top: 790, width: 660, height: 200, borderRadius: 30, overflow: "hidden", boxSizing: "border-box", padding: "26px 36px",
+            background: `linear-gradient(135deg, ${EN.navy} 0%, #3B3AA6 60%, ${EN.green} 140%)`, boxShadow: `0 26px 60px ${EN.navy}55`,
+            display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, k * 1.4), transform: `translateY(${(1 - k) * 40}px) scale(${0.9 + 0.1 * pop})`, filter: k < 1 ? `blur(${(1 - k) * 8}px)` : undefined }}>
+            <div style={{ position: "absolute", top: -40, bottom: -40, width: 120, left: -160 + shine * 980, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent)", transform: "skewX(-18deg)" }} />
+            <div style={{ fontFamily: TB.font.display, fontSize: 150, fontWeight: 800, letterSpacing: "-0.05em", color: "#fff", lineHeight: 0.9 }}>2<span style={{ fontSize: 70, verticalAlign: "top", position: "relative", top: 8, marginLeft: 4 }}>º</span></div>
+            <div>
+              <div style={{ fontFamily: TB.font.display, fontSize: 54, fontWeight: 780, letterSpacing: "-0.03em", color: "#fff", lineHeight: 1 }}>melhor artigo</div>
+              <div style={{ fontFamily: TB.font.text, fontSize: 22, color: "rgba(255,255,255,0.78)", marginTop: 8 }}>ENCOM 2026</div>
+            </div>
+          </div>
+        );
+      })()}
       {/* slides oficiais da apresentação */}
       <div style={{ position: "absolute", left: 1046, top: 130, opacity: Math.min(1, c1 * 1.5), transform: `translateY(${(1 - c1) * 40}px)` }}>
         <Paper src="img/divulgacao/encom_slide_titulo.png" w={720} ratio={0.5625} rot={2.2} elev={0.8} />
@@ -73,6 +83,29 @@ const CIM = { mag: "#D6157E", stripe: ["#1E9BD7", "#3D58A8", "#7C2B8E", "#D6157E
 // Valores do resumo publicado (Olmedo et al., CIM 2026): RMSE [W] e tempo mediano amortizado por observação [µs].
 const RMSE = [18.07, 7.91, 7.89, 7.91];
 const TEMPO = [0.0125, 0.0204, 0.0381, 891.21];
+
+/** Roseta de premiação (1º lugar), cores da identidade do CIM. */
+const Roseta: React.FC<{ k: number; spin: number; f: number }> = ({ k, spin, f }) => {
+  const R = 70, n = 18;
+  const scallop = Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? R : R - 9; return `${80 + Math.cos(a) * r},${80 + Math.sin(a) * r}`; }).join(" ");
+  const sh = Math.max(0, Math.min(1, (f - 120) / 30));
+  return (
+    <svg width={160} height={210} style={{ flexShrink: 0, overflow: "visible", opacity: Math.min(1, k * 1.5), transform: `scale(${0.4 + 0.6 * k}) rotate(${(1 - spin) * -40}deg)`, transformOrigin: "80px 80px" }}>
+      <defs>
+        <linearGradient id="ros-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FFE27A" /><stop offset="55%" stopColor="#F5B21A" /><stop offset="100%" stopColor="#D98A00" /></linearGradient>
+        <linearGradient id="ros-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="rgba(255,255,255,0)" /><stop offset="50%" stopColor="rgba(255,255,255,0.7)" /><stop offset="100%" stopColor="rgba(255,255,255,0)" /></linearGradient>
+        <clipPath id="ros-c"><circle cx={80} cy={80} r={R - 9} /></clipPath>
+      </defs>
+      <path d={`M58,128 L40,${128 + 72 * k} L58,${118 + 62 * k} L72,${132 + 66 * k} L74,132 Z`} fill={CIM.mag} />
+      <path d={`M102,128 L120,${128 + 72 * k} L102,${118 + 62 * k} L88,${132 + 66 * k} L86,132 Z`} fill="#7C2B8E" />
+      <polygon points={scallop} fill="url(#ros-g)" stroke="#C47A00" strokeWidth={1.5} />
+      <circle cx={80} cy={80} r={R - 18} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth={2} />
+      <text x={80} y={88} textAnchor="middle" fontFamily={TB.font.display} fontSize={44} fontWeight={800} fill="#5A3A00" letterSpacing="-1">1º</text>
+      <text x={80} y={110} textAnchor="middle" fontFamily={TB.font.text} fontSize={13} fontWeight={800} fill="#5A3A00" letterSpacing="2">LUGAR</text>
+      <g clipPath="url(#ros-c)"><rect x={-60 + sh * 200} y={0} width={40} height={160} fill="url(#ros-s)" transform="skewX(-20)" /></g>
+    </svg>
+  );
+};
 
 export const F06_CIM: React.FC = () => {
   const { e, f } = useE();
@@ -95,8 +128,13 @@ export const F06_CIM: React.FC = () => {
         </div>
         <Title t={t} size={54} weight={760} style={{ marginTop: 42, ...enter(e(14), 24, 10) }}>Avaliação de modelos fotovoltaicos</Title>
         <Body t={t} size={27} style={{ marginTop: 10, ...enter(e(16)) }}>Quatro modelos frente a dados experimentais: exatidão × custo computacional</Body>
-        <div style={{ marginTop: 40, ...enter(e(96), 18, 8) }}>
-          <Pill t={t} bg={CIM.mag} color="#fff" size={23} style={{ padding: "16px 28px", fontWeight: 650, boxShadow: `0 10px 30px ${CIM.mag}40` }}>Reconhecimento entre os melhores trabalhos</Pill>
+        <div style={{ marginTop: 34, display: "flex", alignItems: "center", gap: 26 }}>
+          <Roseta k={e(92, "gentle")} spin={e(92, "smooth")} f={f} />
+          <div style={{ ...enter(e(104), 18, 8) }}>
+            <div style={{ padding: "20px 30px", borderRadius: 26, background: CIM.mag, color: "#fff", fontFamily: t.font.display, fontSize: 33, fontWeight: 740, letterSpacing: "-0.02em", lineHeight: 1.12, boxShadow: `0 16px 40px ${CIM.mag}45`, width: 560, boxSizing: "border-box" }}>
+              Reconhecimento entre os melhores trabalhos
+            </div>
+          </div>
         </div>
       </div>
       <div style={{ position: "absolute", left: 1190, top: 96, ...enter(e(6, "smooth"), 40, 0) }}>
@@ -183,53 +221,73 @@ const MLWindow: React.FC<{ w: number; h: number }> = ({ w, h }) => {
   );
 };
 
+/** Mini gráficos qualitativos dos cartões do ModelLab (sem escala, ilustrativos). */
+const pol = (x: number) => 0.95 - (0.2 * Math.log(1 + 60 * x)) / Math.log(61) - 0.28 * x - 0.3 * Math.pow(x, 9);
+const MiniPlot: React.FC<{ g: "dots" | "fit" | "sim"; f: number; d: number; w: number; h: number }> = ({ g, f, d, w, h }) => {
+  const n = 14, pad = 8;
+  const X = (x: number) => pad + x * (w - 2 * pad), Y = (y: number) => pad + (1 - y) * (h - 2 * pad);
+  const dots = Array.from({ length: n }, (_, j) => { const x = (j + 0.5) / n; return { x, y: pol(x) + Math.sin(j * 2.3) * 0.025 }; });
+  const ax = <path d={`M${pad},${pad} V${h - pad} H${w - pad}`} fill="none" stroke="#C3C8D0" strokeWidth={1.5} />;
+  if (g === "sim") {
+    const r = Math.max(0, Math.min(1, (f - d) / 60));
+    const pts = Array.from({ length: 80 }, (_, j) => { const x = j / 79; const load = x < 0.25 ? 0.2 : x < 0.5 ? 0.6 : x < 0.75 ? 0.35 : 0.8; return [X(x), Y(pol(load) * 0.9 + 0.05 + Math.sin(j * 1.7) * 0.008)]; });
+    const vis = pts.slice(0, Math.max(2, Math.round(r * 80)));
+    return <svg width={w} height={h}>{ax}<polyline points={vis.map((p) => p.join(",")).join(" ")} fill="none" stroke={ML.blue} strokeWidth={3} strokeLinejoin="round" />{r > 0 && r < 1 && <circle cx={vis[vis.length - 1][0]} cy={vis[vis.length - 1][1]} r={5} fill={ML.blue} />}</svg>;
+  }
+  const r = g === "fit" ? Math.max(0, Math.min(1, (f - d) / 50)) : 1;
+  const line = Array.from({ length: 60 }, (_, j) => { const x = j / 59; return `${j ? "L" : "M"}${X(x)},${Y(pol(x))}`; }).join(" ");
+  return (
+    <svg width={w} height={h}>
+      {ax}
+      {dots.map((p, j) => { const k = g === "dots" ? Math.max(0, Math.min(1, (f - d - j * 2.5) / 8)) : 1; return <circle key={j} cx={X(p.x)} cy={Y(p.y)} r={4 * k} fill="#fff" stroke={TC.ink2} strokeWidth={1.6} />; })}
+      {g === "fit" && <path d={line} fill="none" stroke={RES.h2.cor} strokeWidth={3.4} strokeDasharray={`${r * 600} 600`} strokeLinecap="round" />}
+    </svg>
+  );
+};
+
 export const F07_ModelLab: React.FC = () => {
-  const { e, f } = useE();
+  const { e, f, fps } = useE();
   const Y = 214, HH = 712, WX = M + 1110 + 24, WW = 1800 - WX;
-  const fluxo = [
-    { k: "Entrada", t: "Curvas de polarização", s: "dados do fabricante ou digitalizados", g: "dots" },
-    { k: "Motor 1", t: "Calibração", s: "identificação dos parâmetros", g: "fit" },
-    { k: "Motor 2", t: "Modelo parametrizado", s: "simulação e análise operacional", g: "box" },
+  const kw = e(4, "smooth"), pw = sp(f, fps, 96, "smooth");
+  const slot = { x: M, y: Y, w: 1110, h: HH };
+  const cards = [
+    { k: "Entrada", t: "Curvas de polarização", s: "dados do fabricante ou digitalizados", g: "dots" as const, c: TC.ink3 },
+    { k: "Motor 1 · parametrizar", t: "Calibração da célula", s: "identificação dos parâmetros", g: "fit" as const, c: RES.h2.cor },
+    { k: "Motor 2 · simular", t: "Bancadas virtuais", s: "operação da célula parametrizada", g: "sim" as const, c: ML.blue },
   ];
   const th = (HH - 3 * 20) / 4;
-  const n = 14, xs = Array.from({ length: n }, (_, i) => (i + 0.5) / n);
   return (
     <Stage t={TC}>
-      <HeadC n="03" cap="Desdobramento" title="PEMFC ModelLab" sub="Identificação, calibração e simulação de células PEM" />
-      <div style={{ position: "absolute", left: M, top: Y, ...enter(e(4, "smooth"), 50, 0) }}>
-        <MLWindow w={1110} h={HH} />
+      <HeadC n="03" cap="Desdobramento" title="PEMFC ModelLab" sub="parametrizar células PEMFC de hidrogênio e simular em bancadas virtuais" />
+      <div style={{ ...place(pw, slot, { cx: 960, cy: 600, s: 1.1 }), opacity: Math.min(1, kw * 1.4), filter: kw < 1 ? `blur(${(1 - kw) * 8}px)` : undefined }}>
+        <div style={{ transform: `translateY(${(1 - kw) * 60}px)` }}><MLWindow w={1110} h={HH} /></div>
       </div>
-      {fluxo.map((s, i) => (
-        <Widget key={s.t} x={WX} y={Y + i * (th + 20)} w={WW} h={th} d={56 + i * 26} pad={24} style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <div style={{ width: 120, height: th - 48, borderRadius: 16, background: TC.surface2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, position: "relative" }}>
-            {s.g === "box" ? <Box size={44} color={ML.blue} strokeWidth={1.8} /> : (
-              <svg width={92} height={76}>
-                {s.g === "fit" && <foreignObject x={0} y={0} width={92} height={76}><Glyph tech="h2" w={92} h={76} color={RES.h2.cor} sw={4} reveal={prog(f, 90, 140)} /></foreignObject>}
-                {xs.map((x, j) => {
-                  const y = 0.95 - (0.2 * Math.log(1 + 60 * x)) / Math.log(61) - 0.28 * x - 0.3 * Math.pow(x, 9);
-                  return <circle key={j} cx={4 + x * 84} cy={4 + (1 - y) * 68 + Math.sin(j * 2.3) * 2.5} r={3.4} fill={s.g === "fit" ? "none" : "#fff"} stroke={TC.ink2} strokeWidth={1.6} />;
-                })}
-              </svg>
-            )}
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <Label t={TC} size={15} weight={700} color={i === 2 ? ML.blue : i === 1 ? RES.h2.cor : TC.ink3} style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}>{s.k}</Label>
-            <div style={{ fontFamily: TC.font.display, fontSize: 27, fontWeight: 760, color: TC.ink, letterSpacing: "-0.02em", marginTop: 4 }}>{s.t}</div>
-            <Label t={TC} size={17} style={{ marginTop: 3 }}>{s.s}</Label>
-          </div>
-        </Widget>
-      ))}
-      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={150} pad={24} dashed bg="transparent" style={{ display: "flex", alignItems: "center", gap: 22 }}>
-        <div style={{ width: 120, height: th - 48, borderRadius: 16, border: "2px dashed #C3C8D2", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <FlaskConical size={42} color={TC.ink3} strokeWidth={1.8} />
+      {cards.map((c, i) => {
+        const d = 118 + i * 34;
+        return (
+          <Widget key={c.t} x={WX} y={Y + i * (th + 20)} w={WW} h={th} d={d} pad={22} style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div style={{ width: 168, height: th - 44, borderRadius: 16, background: TC.surface2, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <MiniPlot g={c.g} f={f} d={d + 10} w={150} h={th - 60} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <Label t={TC} size={14.5} weight={700} color={c.c} style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}>{c.k}</Label>
+              <div style={{ fontFamily: TC.font.display, fontSize: 26, fontWeight: 760, color: TC.ink, letterSpacing: "-0.02em", marginTop: 4 }}>{c.t}</div>
+              <Label t={TC} size={17} style={{ marginTop: 3 }}>{c.s}</Label>
+            </div>
+          </Widget>
+        );
+      })}
+      <Widget x={WX} y={Y + 3 * (th + 20)} w={WW} h={th} d={226} pad={22} bg={EN.navy} style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <div style={{ width: 168, height: th - 44, borderRadius: 16, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <Img src={staticFile("img/divulgacao/encom_logo.png")} style={{ height: th - 80 }} />
         </div>
         <div>
-          <Label t={TC} size={15} weight={700} color={TC.ink3} style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}>Perspectiva</Label>
-          <div style={{ fontFamily: TC.font.display, fontSize: 25, fontWeight: 740, color: TC.ink2, letterSpacing: "-0.02em", marginTop: 4 }}>Validação experimental adicional</div>
-          <Label t={TC} size={17} color={TC.ink3} style={{ marginTop: 3 }}>próxima etapa · não é resultado concluído</Label>
+          <Label t={TC} size={14.5} weight={700} color="rgba(255,255,255,0.7)" style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}>Base científica</Label>
+          <div style={{ fontFamily: TC.font.display, fontSize: 26, fontWeight: 760, color: "#fff", letterSpacing: "-0.02em", marginTop: 4 }}>Nosso artigo do ENCOM 2026</div>
+          <Label t={TC} size={17} color="rgba(255,255,255,0.78)" style={{ marginTop: 3 }}>modelo eletroquímico e estimação de parâmetros</Label>
         </div>
       </Widget>
-      <Fonte t={TC} right style={{ bottom: 40 }}>Interface reconstruída a partir da versão real v0.5.0</Fonte>
+      <div style={{ opacity: Math.min(1, e(120)) }}><Fonte t={TC} right style={{ bottom: 40 }}>Interface reconstruída a partir da versão real v0.5.0 · curvas ilustrativas</Fonte></div>
     </Stage>
   );
 };

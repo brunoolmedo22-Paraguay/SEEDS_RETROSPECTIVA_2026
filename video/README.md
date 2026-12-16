@@ -15,7 +15,7 @@ cd video && npm ci
 npx remotion studio
 npm run trilha          # trilha original do filme → public/audio/trilha_filme.wav
 npm run filme           # filme completo → ../ENTREGAS/filme/SEEDS_Retrospectiva_2026.mp4
-npm run frames          # slides finais F* → ENTREGAS/missao02_slides_finais/frames/*.png
+npm run frames          # slides F* → ENTREGAS/filme/slides/*.png
 # frames de direção R02: PAT='^[A-C]-' OUT=../ENTREGAS/missao01_r02/frames bash ../FERRAMENTAS/render_frames.sh
 ```
 Em ambiente sem download do Chrome Headless Shell, defina
@@ -24,7 +24,7 @@ Em ambiente sem download do Chrome Headless Shell, defina
 Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 
 ## Composição do filme
-`Filme` (5.210 frames ≈ 2 min 54 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
+`Filme` (6.098 frames ≈ 3 min 23 s), montada em `src/filme/Filme.tsx` a partir de `src/filme/timeline.json`. Ver `docs/FILME.md`.
 
 ## Composições — slides finais (missão 02)
 `F01-Capa` … `F17-Encerramento`, registradas em `src/final/index.ts`, cada uma com a duração da cena correspondente do filme; o still é o último frame. Mapa de papéis A/B/C e fontes em `docs/SLIDES_FINAIS.md`.
@@ -45,6 +45,8 @@ Requisitos: Node 22, Python 3 com Pillow e numpy, `pdftoppm` (poppler).
 - `src/content.ts`: textos oficiais (títulos, nome, processo CNPq) com fonte documentada.
 - `src/data/bancadas.json`: perfis de exemplo das bancadas e curvas Solar digitalizadas (gerado).
 - `src/data/c4.json`, `c5.json`, `c6.json`: despacho gravado das rodadas C4/C5 (somente leitura das instantâneas) e entradas/números oficiais do C6 (gerados).
-- `src/filme/`: o filme (`timeline.json`, `Filme.tsx` com as transições, `S_EM.tsx` com a cena animada do Energy Multimodel).
+- `src/filme/`: o filme (`timeline.json`, `Filme.tsx` com as transições e os nexos, `S_EM.tsx` com a cena animada do Energy Multimodel).
+- `src/final/motion2.tsx`: movimento v2 (texto palavra por palavra, cartões em destaque → lugar, cena de nexo); `F_Inicio.tsx` (capa, objetivos, literatura) e `F_Implementacao.tsx` (do papel ao ambiente virtual, MATLAB → Python).
+- `scripts/previa_frames.mjs`: prévia rápida de vários frames com um único bundle.
 - `src/cues.json`: marcações da prova de conceito rejeitada (usado só pelo legado `gerar_trilha.py`).
 - Fontes em `public/fonts` (SIL OFL 1.1: Inter, Manrope, Plus Jakarta Sans, JetBrains Mono); ícones `lucide-react` (ISC).

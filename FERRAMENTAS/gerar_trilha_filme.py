@@ -219,6 +219,22 @@ for c, s in zip(cenas, ini):
             pos = np.floor(30 * OUTQUINT(frames / 70))
             for j in np.nonzero(np.diff(pos) > 0)[0]:
                 add(tick(1900), fr(f0 + frames[j + 1]), 0.05, pan=0.2)
+        elif tp == "soft":
+            add(bell(midi(74), 2.4, 0.6), a, 0.07, pan=0.25)
+        elif tp == "whoosh_s":
+            add(whoosh(0.6), a - int(0.3 * SR), 0.07)
+        elif tp == "riser_s":
+            add(riser(1.0), a, 0.06)
+        elif tp == "shine":
+            add(bell(midi(88), 1.2, 0.4), a, 0.035, pan=0.4); add(bell(midi(93), 1.0, 0.3), a + int(0.08 * SR), 0.03, pan=0.5)
+        elif tp == "drops":
+            b = fr(s + h["ate"]); p = a; j = 0
+            while p < b:
+                add(tick(700 + 140 * (j % 4)) * rng.uniform(0.5, 1.0), p, 0.05, pan=-0.4 + 0.2 * (j % 5)); p += int(rng.uniform(0.09, 0.15) * SR); j += 1
+        elif tp == "bloom_s":
+            n = int(2.6 * SR); tt = np.arange(n) / SR
+            add(sum(bell(midi(m), 2.6, 0.4) for m in [69, 73, 76, 81]), a, 0.05)
+            add(np.sin(2 * np.pi * (44 + 24 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 2.6), a, 0.18)
         elif tp == "bloom":
             n = int(3.6 * SR); tt = np.arange(n) / SR
             bl = sum(bell(midi(m), 3.6, 0.5) for m in [62, 66, 69, 73, 76, 81])

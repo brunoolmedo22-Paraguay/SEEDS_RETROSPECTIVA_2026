@@ -3,12 +3,12 @@
 # As composições F* (slides finais) têm a duração da cena correspondente do filme (video/src/filme/timeline.json);
 # as demais (frames de direção R02) têm 120 frames.
 # Uso (a partir de video/):
-#   bash ../FERRAMENTAS/render_frames.sh                 → slides finais F* em ENTREGAS/missao02_slides_finais/frames
-#   bash ../FERRAMENTAS/render_frames.sh F12-SEEDS-Partitura …
+#   bash ../FERRAMENTAS/render_frames.sh                 → slides finais F* em ENTREGAS/filme/slides
+#   bash ../FERRAMENTAS/render_frames.sh F13-SEEDS-Partitura …
 #   PAT='^[A-C]-' OUT=../ENTREGAS/missao01_r02/frames bash ../FERRAMENTAS/render_frames.sh   (frames de direção R02)
 set -euo pipefail
 cd "$(dirname "$0")/../video"
-OUT=${OUT:-../ENTREGAS/missao02_slides_finais/frames}
+OUT=${OUT:-../ENTREGAS/filme/slides}
 PAT=${PAT:-'^F[0-9]'}
 mkdir -p "$OUT"
 COMPS=("$@")

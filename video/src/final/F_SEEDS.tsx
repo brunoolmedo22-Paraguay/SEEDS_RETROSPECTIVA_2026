@@ -1,7 +1,7 @@
 // Bloco 07 — SEEDS: abertura (A), configuração (C), Partitura com dados reais da rodada C4 (C),
 // comparador · desempenho · relatórios (C). O TCC (B) usa B_TCC, já aprovado na direção editorial.
 import React from "react";
-import { AbsoluteFill, Img, staticFile, interpolate } from "remotion";
+import { AbsoluteFill, Img, staticFile, interpolate, Sequence } from "remotion";
 import { ChevronRight, Plus, FileText, Download, Check } from "lucide-react";
 import { RES, ResId } from "../design/tokens";
 import { Stage } from "../design/Stage";
@@ -11,6 +11,7 @@ import { ResIcon } from "../design/Icons";
 import { Cursor } from "../design/Window";
 import { enter, prog, sp } from "../design/motion";
 import { along, press as pressAt, countStr } from "./anim";
+import { Words } from "./motion2";
 import { TXT } from "../content";
 import { TA, TC, M, useE, HeadC, SeedsWindow, SeedsTabs, Selo, fmtBR } from "./kit";
 import C4 from "../data/c4.json";
@@ -18,10 +19,10 @@ import C4 from "../data/c4.json";
 /* ================================================================== 06 · SEEDS — abertura (A) */
 const FLUXO = ["Gestor", "Recursos", "Ensaio", "EMS MILP–MPC", "Partitura", "Resultados", "Comparador", "Relatórios"];
 
-export const F10_SEEDS: React.FC = () => {
+const F10Corpo: React.FC = () => {
   const { e } = useE();
   return (
-    <Stage t={TA}>
+    <>
       <AbsoluteFill style={{ alignItems: "center", textAlign: "center" }}>
         <Overline t={TA} style={{ marginTop: 170, ...enter(e(0)) }}>06 · Principal entrega</Overline>
         <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: 56, ...enter(e(4, "smooth"), 30, 16) }}>
@@ -41,6 +42,24 @@ export const F10_SEEDS: React.FC = () => {
           ))}
         </Glass>
       </div>
+    </>
+  );
+};
+
+/** No filme, a abertura do SEEDS começa pela frase-ponte: as fontes precisam conversar entre si. */
+export const F10_SEEDS: React.FC<{ film?: boolean }> = ({ film }) => {
+  if (!film) return <Stage t={TA}><F10Corpo /></Stage>;
+  const linhas = ["Para permitir que as fontes *conversem entre si*,", "integrando os modelos físicos e o otimizador,", "foi desenvolvido o"];
+  return (
+    <Stage t={TA}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+        {linhas.map((l, i) => (
+          <div key={i} style={{ fontFamily: TA.font.display, fontSize: 68, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.14, color: i === 1 ? TA.ink2 : TA.ink }}>
+            <Words text={l} d={6 + i * 18} st={2.2} out={116 + i * 2} />
+          </div>
+        ))}
+      </AbsoluteFill>
+      <Sequence from={128} layout="none"><F10Corpo /></Sequence>
     </Stage>
   );
 };

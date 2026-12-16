@@ -13,7 +13,8 @@ t = json.load(open("video/src/filme/timeline.json"))
 s = 0; marks = []
 for i, c in enumerate(t["cenas"]):
     tr = (c.get("trans", t["trans"]) if c["saida"] else 0)
-    end = s + c["dur"] - tr - 40 if c["saida"] else s + c["dur"] - 80  # cena em repouso, antes da transição/fade final
+    # cena em repouso, antes da transição/fade final (nas cenas "cross" a última frase termina pouco antes da dissolução)
+    end = s + c["dur"] - tr - (12 if c["saida"] == "cross" else 40) if c["saida"] else s + c["dur"] - 80
     marks.append((f"{i+1:02d}_{c['id']}", end))
     s += c["dur"] - tr
 for name, fr in marks:

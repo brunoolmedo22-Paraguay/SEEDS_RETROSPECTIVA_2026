@@ -3,28 +3,33 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming, TransitionPresentation, TransitionPresentationComponentProps } from "@remotion/transitions";
-import { A_Capa } from "../frames/A";
 import { A_Encerramento } from "../frames/AExtras";
-import { F02_Objetivos, F03_Fundamentacao, F04_Computacional } from "../final/F_Abertura";
+import { F01_Capa, F02_Objetivos, F03_Literatura } from "../final/F_Inicio";
+import { F04a_PapelVirtual, F04b_MatlabPython } from "../final/F_Implementacao";
 import { F05_ENCOM, F06_CIM, F07_ModelLab } from "../final/F_Producao";
 import { F09_MILP } from "../final/F_Plataformas";
 import { F10_SEEDS, F11_SEEDS_Config, F12_SEEDS_Partitura, F13_SEEDS_Analise } from "../final/F_SEEDS";
 import { F14_TCC } from "../final/F14_TCC";
 import { F15_Resultados, F16_Perspectivas } from "../final/F_Final";
+import { Nexo } from "../final/motion2";
 import { S_EM } from "./S_EM";
 import { CENAS, TOTAL, transDe } from "./timeline";
 
+const dur = (id: string) => CENAS.find((c) => c.id === id)!.dur;
 const CENA: Record<string, React.ReactNode> = {
-  capa: <A_Capa />,
+  capa: <F01_Capa />,
   objetivos: <F02_Objetivos />,
-  fundamentacao: <F03_Fundamentacao />,
-  computacional: <F04_Computacional />,
+  literatura: <F03_Literatura />,
+  papel: <F04a_PapelVirtual />,
+  matlab: <F04b_MatlabPython />,
+  nexo_resultados: <Nexo dur={dur("nexo_resultados")} lines={["Estas implementações geraram", "resultados e produções *positivas*."]} sub="Destacamos:" />,
   encom: <F05_ENCOM />,
   cim: <F06_CIM />,
+  nexo_python: <Nexo dur={dur("nexo_python")} lines={["O uso de *Python* permitiu criar plataformas", "focadas na *experiência do usuário*."]} />,
   modellab: <F07_ModelLab />,
   em: <S_EM />,
   milp: <F09_MILP />,
-  seeds: <F10_SEEDS />,
+  seeds: <F10_SEEDS film />,
   config: <F11_SEEDS_Config film />,
   partitura: <F12_SEEDS_Partitura film cont />,
   analise: <F13_SEEDS_Analise film cont />,

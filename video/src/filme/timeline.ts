@@ -1,7 +1,7 @@
 import TL from "./timeline.json";
 
 export type Hit = { f: number; tipo: string; ate?: number };
-export type Cena = { id: string; still: string; dur: number; saida: "apple" | "cross" | null; trans?: number; drift: number; hits: Hit[] };
+export type Cena = { id: string; still: string | null; dur: number; saida: "apple" | "cross" | null; trans?: number; drift: number; hits: Hit[] };
 export const CENAS = TL.cenas as Cena[];
 export const transDe = (c: Cena) => (c.saida ? c.trans ?? TL.trans : 0);
 /** Início absoluto de cada cena (as transições se sobrepõem às cenas vizinhas). */
